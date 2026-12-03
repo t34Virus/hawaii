@@ -3,7 +3,7 @@
 // No em dashes or en dashes anywhere in the copy (Teresa's rule).
 import { readFileSync, writeFileSync, statSync } from "node:fs";
 
-const SITE = "https://whois.alohateresa.com";
+const SITE = "https://roots.alohateresa.com";
 const PORTFOLIO = "https://portfolio.alohateresa.com";
 const projects = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8"));
 

@@ -1,7 +1,7 @@
-# whois.alohateresa.com
+# roots.alohateresa.com
 
-(Moved from hawaii.alohateresa.com to maui.alohateresa.com on 2026-12-02, then to whois.alohateresa.com on
-2026-12-03, at Teresa's request.)
+(Moved from hawaii.alohateresa.com to maui.alohateresa.com on 2026-12-02, then to whois.alohateresa.com and
+roots.alohateresa.com on 2026-12-03, at Teresa's request.)
 
 Teresa Nededog's Hawaiʻi bio, photos and interactive installation work, shared by link only
 (the page tells search engines not to index it). Plain static files: no framework, no build server.
@@ -58,7 +58,7 @@ site they copy normally.
 
 1. A public GitHub repo for this folder (GitHub Pages on a free plan needs a public repo), deployed
    from the `main` branch root.
-2. In the repo's Pages settings: custom domain `whois.alohateresa.com`, then Enforce HTTPS once the
+2. In the repo's Pages settings: custom domain `roots.alohateresa.com`, then Enforce HTTPS once the
    certificate is ready.
-3. At Porkbun, a DNS record for alohateresa.com: type CNAME, host `whois`, answer `t34virus.github.io`.
+3. At Porkbun, a DNS record for alohateresa.com: type CNAME, host `roots`, answer `t34virus.github.io`.
    It takes priority over the existing `*` wildcard record.
