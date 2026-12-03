@@ -474,6 +474,7 @@
   "title": "Prismaflex",
   "madeAt": "Inhance Digital",
   "summary": "A medical sales tool for Baxter's Prismaflex system.",
+  "role": "Web Developer",
   "platform": [
    "iPad"
   ],
@@ -500,6 +501,7 @@
   "title": "Patient Journey",
   "madeAt": "Inhance Digital",
   "summary": "An interactive experience and sales tool following four patient journeys.",
+  "role": "Web Developer",
   "platform": [
    "iPad",
    "Touchscreen mural"
@@ -528,6 +530,7 @@
   "title": "Interactive Display",
   "madeAt": "Inhance Digital",
   "summary": "A services interactive for Aviall, the aircraft parts distributor and Boeing subsidiary.",
+  "role": "Web Developer",
   "platform": [
    "Touchscreen mural"
   ],
@@ -552,6 +555,7 @@
   "title": "MiniSeq Product Journey",
   "madeAt": "Inhance Digital",
   "summary": "An interactive product journey through Illumina's MiniSeq sequencer.",
+  "role": "Web Developer",
   "platform": [
    "Responsive web"
   ],
@@ -577,6 +581,7 @@
   "title": "Mosquito and Zika Awareness",
   "madeAt": "Inhance Digital",
   "summary": "An informational sales tool for mosquito control and Zika awareness.",
+  "role": "Web Developer",
   "platform": [
    "Surface Pro"
   ],
@@ -601,6 +606,7 @@
   "title": "Hacker Resilience",
   "madeAt": "Inhance Digital",
   "summary": "An interactive globe for FM Global's hacker resilience story, visualizing cyber threats and tracking weather, storms and ocean currents with NOAA data.",
+  "role": "Web Developer",
   "tech": [
    "JavaScript"
   ],
