@@ -465,7 +465,7 @@ const html = `<!doctype html>
     <section class="hero wrap" id="top">
       <p class="eyebrow">Creative technologist · Hawaiʻi roots</p>
       <h1>Teresa <span class="gradient-text">Nededog</span></h1>
-      <p class="lede">I'm a kamaʻāina software engineer and creative technologist: 10+ years in software and nearly 8 years of interactive, 3D and VR work. I've built interactive installations, VR showrooms and 3D experiences for audiences at CES, product launches and trade shows.</p>
+      <p class="lede">I'm a kamaʻāina senior software engineer and creative technologist: 10+ years in software and nearly 8 years of interactive, 3D and VR work. I've built interactive installations, VR showrooms and 3D experiences for audiences at CES, product launches and trade shows.</p>
       <div class="actions">
         <a class="button primary" href="#work">See the work</a>
         <a class="button" href="#bio">Read my bio</a>
