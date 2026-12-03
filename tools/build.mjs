@@ -173,12 +173,13 @@ const SCOPE = {
 // the top 3"); OLG ran for a live audience in Ontario, but she was not on site for its installation.
 // (The Snapchat AI Photo Booth was here briefly; Teresa removed it from this site, 2026-12-02.)
 // Teresa, 2026-12-02: FM Global "is also a permanent installation", and "the Cummins projects were all at expos as well".
+// Teresa, 2026-12-03: "VR Showroom and Zika should be one of the featured items. Replace Cummins 2.0 and IAA with these two".
 const ON_SITE = [
   "gulfstream-g400-g800-launch", "harman-ces-2020", "olg-dream-generator",
   "fm-global-hacker-resilience", "ibm-sounds-of-security",
-  "cummins-engine-interactive", "cummins-conexpo", "cummins-iaa",
+  "andersen-vr-showroom", "cummins-conexpo", "valent-biosciences",
 ];
-const NEXT = ["andersen-vr-showroom", "glossi-virtual-photo-studio", "valent-biosciences"];
+const NEXT = ["glossi-virtual-photo-studio", "cummins-engine-interactive", "cummins-iaa"];
 const bySlug = (slug) => {
   const p = projects.find((x) => x.slug === slug);
   if (!p) throw new Error("No project " + slug);
@@ -408,7 +409,7 @@ const group = (title, note, items, cls) => `
           </div>
         </div>`;
 const groupHtml =
-  group("Installations", "Physical installations, with on-site support at the Gulfstream launch and CES", onSite, "group-onsite") +
+  group("Featured work", "Installations, VR and interactive experiences, with on-site support at the Gulfstream launch and CES", onSite, "group-onsite") +
   group("More interactive work", "VR, real-time 3D, data visualization and interactive experiences", more, "group-more");
 
 const html = `<!doctype html>
