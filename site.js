@@ -239,6 +239,9 @@
     );
     list.forEach((v) => io.observe(v));
   }
+  // Community clips play while on screen, on every device.
+  const loops = [...document.querySelectorAll("video[data-loop]")];
+  if (!reduceMotion && loops.length) watch(loops);
   if (!reduceMotion) {
     const hover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (hover) {

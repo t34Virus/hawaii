@@ -41,12 +41,38 @@ const imageSize = (path) => {
 // Teresa, 2026-12-02: "I feel like it should open with my experience", then "The blurb is really long... we should
 // condense it." Experience first, then Hawaiʻi, then mentoring and leadership.
 const BIO_FULL = [
-  "Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work, much of it at the experiential agencies Inhance Digital and Spinifex Group. She has built installations and VR and 3D experiences for Gulfstream, HARMAN, Cummins, and Andersen Windows, including a permanent installation for Gulfstream that she initiated.",
+  "Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work, much of it at the experiential agencies Inhance Digital and Spinifex Group. She has built installations and VR and 3D experiences for Gulfstream, HARMAN, Cummins, and Andersen Windows, including a permanent installation for Gulfstream that she initiated. She has led an engineering team of 11 and served as acting Head of Technology for 20+ enterprise clients at Spinifex Group. She writes the documentation and product guides for the installations she builds (most extensively for Cummins), trains the presenters and staff who run them hands-on, and provides ongoing support for the permanent ones.",
   "A military dependent who finished high school in Hawaiʻi, Teresa graduated from McKinley High School in Honolulu, attended the University of Hawaiʻi at Mānoa with a McKinley Scholarship Fund award, and studied Computer Science at Hawaiʻi Pacific University. She trained at DevLeague, a Honolulu coding bootcamp, and won her first hackathon at Global Game Jam Honolulu.",
-  "Since 2015 she has mentored Hawaiʻi's students with the Kīhei-based Maui Economic Development Board's Women in Technology program, giving the keynote at the 2016 Hawaii STEM Conference on Maui and speaking to 7th and 8th grade girls at EXCITE Camp on Oʻahu. She has also managed a team of 11 and trains the staff who run the installations she builds.",
+  "Since 2015 she has mentored Hawaiʻi's students with the Kīhei-based Maui Economic Development Board's Women in Technology program, giving the keynote at the 2016 Hawaii STEM Conference on Maui and speaking to 7th and 8th grade girls at EXCITE Camp on Oʻahu. Committed to poverty alleviation and fighting drug abuse, she volunteers with River of Life Mission in downtown Honolulu whenever she's back in Hawaiʻi.",
 ];
 const BIO_SHORT = [
   "Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work. A McKinley High School graduate, she attended the University of Hawaiʻi at Mānoa and studied Computer Science at Hawaiʻi Pacific University. Since 2015 she has mentored Hawaiʻi's students with the Maui Economic Development Board's Women in Technology program.",
+];
+
+// Teresa, 2026-12-02: River of Life Mission in downtown Honolulu. "I don't get to go often because I don't live there
+// but I am committed to poverty alleviation in my community", "And fighting drug abuse". Her own photo and clips:
+// location data stripped, clips silent (other people's voices), nothing else changed.
+const COMMUNITY_PHOTO = {
+  file: "photos/teresa-nededog-river-of-life-mission-honolulu.jpg",
+  w: 1351, h: 2400,
+  alt: "Teresa with six members of the River of Life Mission team under a We Appreciate You banner",
+  caption: "Teresa with the team at River of Life Mission in downtown Honolulu.",
+};
+const COMMUNITY_CLIPS = [
+  {
+    file: "media/community/river-of-life-welcome.mp4",
+    poster: "media/community/river-of-life-welcome.jpg",
+    w: 1280, h: 720, secs: 7,
+    alt: "The River of Life Mission welcome table",
+    caption: "The welcome table at River of Life Mission.",
+  },
+  {
+    file: "media/community/river-of-life-appreciation.mp4",
+    poster: "media/community/river-of-life-appreciation.jpg",
+    w: 720, h: 1280, secs: 14,
+    alt: "People walking through a We Appreciate You archway at River of Life Mission",
+    caption: "An appreciation day at River of Life Mission.",
+  },
 ];
 
 const PHOTOS = [
@@ -159,6 +185,22 @@ const photoCard = (p, i) => `
             <button class="button primary small" type="button" data-copy-img="${p.file}" data-done="Copied">Copy photo</button>
             <button class="button small" type="button" data-copy-text="cap-${i + 1}" data-done="Copied">Copy caption</button>
             <a class="button small" href="${p.file}" download>Download</a>
+          </div>
+        </figure>`;
+
+// A silent clip in the Community section: plays while on screen; caption and file can be copied in copy mode.
+const clipCard = (c, i) => `
+        <figure class="card photo">
+          <div class="photo-frame">
+            <video src="${c.file}" poster="${c.poster}" muted loop playsinline preload="none" data-loop aria-label="${esc(c.alt)}"></video>
+          </div>
+          <figcaption>
+            <p id="clipcap-${i + 1}">${esc(c.caption)}</p>
+            <p class="meta copy-only">${c.w} × ${c.h} px · MP4, silent · ${c.secs} s · ${kb(c.file)}</p>
+          </figcaption>
+          <div class="actions copy-only">
+            <button class="button small" type="button" data-copy-text="clipcap-${i + 1}" data-done="Copied">Copy caption</button>
+            <a class="button small" href="${c.file}" download>Download</a>
           </div>
         </figure>`;
 
@@ -400,6 +442,18 @@ const html = `<!doctype html>
         <p class="hint copy-only">Copy a photo straight into a document, or download the file.</p>
       </div>
       <div class="photo-grid">${PHOTOS.map((p, i) => photoCard(p, i)).join("")}
+      </div>
+    </section>
+
+    <section class="section wrap" id="community" aria-labelledby="community-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Community</p>
+          <h2 id="community-title">River of Life Mission, Honolulu</h2>
+        </div>
+        <p class="hint">I'm committed to poverty alleviation and fighting drug abuse. Whenever I'm back in Hawaiʻi, I volunteer with River of Life Mission in downtown Honolulu.</p>
+      </div>
+      <div class="photo-grid">${photoCard(COMMUNITY_PHOTO, PHOTOS.length)}${COMMUNITY_CLIPS.map((c, i) => clipCard(c, i)).join("")}
       </div>
     </section>
 
