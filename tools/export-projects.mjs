@@ -9,7 +9,7 @@ const SITE = new URL("../", import.meta.url);
 const COMPANIES = ["Inhance Digital", "Spinifex Group"];
 // Other projects to include by slug. Teresa, 2026-12-02: "make sure to include OLG as the top 3". (The Snapchat AI
 // Photo Booth was added, then removed at her request the same day.)
-const EXTRA = ["olg-dream-generator"];
+const EXTRA = ["olg-dream-generator", "glossi-virtual-photo-studio"]; // Glossi: "for 3D work" (Teresa, 2026-12-02)
 // Projects to leave out. Teresa, 2026-12-02: "Remove the agency website from here. It's unrelated."
 const EXCLUDE = ["inhance-website"];
 

@@ -195,11 +195,88 @@
   setCopyMode(root.dataset.copy === "on", false);
   copySwitch.addEventListener("click", () => setCopyMode(root.dataset.copy !== "on", true));
 
+  // ---------- Photo viewer: a photo, clip or case-study image full screen, with its set as a carousel ----------
+  const viewer = document.getElementById("viewer");
+  const vMedia = document.getElementById("viewer-media");
+  const vCaption = document.getElementById("viewer-caption");
+  const vCount = document.getElementById("viewer-count");
+  const vPrev = document.getElementById("viewer-prev");
+  const vNext = document.getElementById("viewer-next");
+  let vItems = [];
+  let vAt = 0;
+  let vOpener = null;
+
+  function showItem(i) {
+    vAt = (i + vItems.length) % vItems.length;
+    const it = vItems[vAt];
+    let el;
+    if (it.dataset.type === "video") {
+      el = document.createElement("video");
+      el.src = it.dataset.src;
+      if (it.dataset.poster) el.poster = it.dataset.poster;
+      el.controls = true;
+      el.muted = true;
+      el.loop = true;
+      el.playsInline = true;
+    } else {
+      el = document.createElement("img");
+      el.src = it.dataset.src;
+      const thumb = it.querySelector("img");
+      el.alt = thumb ? thumb.alt : "";
+    }
+    vMedia.replaceChildren(el);
+    if (el.tagName === "VIDEO" && !reduceMotion) {
+      const p = el.play();
+      if (p) p.catch(() => {});
+    }
+    vCaption.textContent = it.dataset.caption || "";
+    vCount.textContent = vItems.length > 1 ? vAt + 1 + " / " + vItems.length : "";
+    vPrev.hidden = vItems.length < 2;
+    vNext.hidden = vItems.length < 2;
+  }
+  function openViewer(btn) {
+    // Inside an open case study, the carousel is that project's images; elsewhere, the section's set.
+    const scope = btn.closest("#case-content") || document;
+    vItems = [...scope.querySelectorAll('[data-zoom="' + btn.dataset.zoom + '"]')];
+    vOpener = btn;
+    showItem(vItems.indexOf(btn));
+    if (!viewer.open) viewer.showModal();
+    root.classList.add("locked");
+  }
+  viewer.addEventListener("close", () => {
+    vMedia.replaceChildren(); // stops a playing clip
+    if (!caseDialog.open) root.classList.remove("locked");
+    if (vOpener) vOpener.focus();
+  });
+  document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+  vPrev.addEventListener("click", () => showItem(vAt - 1));
+  vNext.addEventListener("click", () => showItem(vAt + 1));
+  // A click on the dark space around the photo closes the viewer.
+  viewer.addEventListener("click", (e) => {
+    if (e.target === viewer || e.target.id === "viewer-stage" || e.target.id === "viewer-media") viewer.close();
+  });
+  viewer.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") showItem(vAt - 1);
+    else if (e.key === "ArrowRight") showItem(vAt + 1);
+  });
+  let touchX = null;
+  viewer.addEventListener("touchstart", (e) => {
+    touchX = e.touches[0].clientX;
+  }, { passive: true });
+  viewer.addEventListener("touchend", (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50 && vItems.length > 1) showItem(vAt + (dx < 0 ? 1 : -1));
+  });
+
   // ---------- One handler for every button ----------
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("button, a");
     if (!btn) return;
-    if (btn.dataset.case) {
+    if (btn.dataset.zoom) {
+      openViewer(btn);
+    } else if (btn.dataset.case) {
       openCase(btn.dataset.case, btn);
     } else if (btn.hasAttribute("data-copy-all")) {
       copyText(btn, allSummaries(), null);

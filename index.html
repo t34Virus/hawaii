@@ -36,7 +36,7 @@
     <div class="wrap top-inner">
       <a class="mark" href="#top"><img src="icon.svg" alt="" width="26" height="26"><span>Teresa Nededog</span></a>
       <div class="top-right">
-        <nav aria-label="Sections"><a href="#bio">Bio</a><a href="#photos">Photos</a><a href="#work">Work</a></nav>
+        <nav aria-label="Sections"><a href="#bio">Bio</a><a href="#hawaii">Hawaiʻi</a><a href="#work">Work</a></nav>
         <div class="copy-toggle" id="copy-toggle">
           <button class="switch" id="copy-switch" type="button" role="switch" aria-checked="false" aria-label="Copy buttons" aria-describedby="copy-tip">
             <span class="switch-knob"></span>
@@ -51,7 +51,7 @@
     <section class="hero wrap" id="top">
       <p class="eyebrow">Creative technologist · Hawaiʻi roots</p>
       <h1>Teresa <span class="gradient-text">Nededog</span></h1>
-      <p class="lede">I'm a software engineer and creative technologist with Hawaiʻi roots: 10+ years in software and nearly 8 years of interactive, 3D and VR work. At the experiential agencies Inhance Digital and Spinifex Group, I built interactive installations, VR showrooms and 3D experiences for audiences at CES, product launches and trade shows.</p>
+      <p class="lede">I'm a kamaʻāina software engineer and creative technologist: 10+ years in software and nearly 8 years of interactive, 3D and VR work. I've built interactive installations, VR showrooms and 3D experiences for audiences at CES, product launches and trade shows.</p>
       <div class="actions">
         <a class="button primary" href="#work">See the work</a>
         <a class="button" href="#bio">Read my bio</a>
@@ -66,154 +66,171 @@
         </div>
         <p class="hint copy-only">Written in the third person, ready to paste into a proposal or an introduction.</p>
       </div>
-      <div class="bios">
-        <article class="card bio">
-          <div class="bio-head">
-            <h3>Full bio</h3>
-            <span class="count copy-only">230 words</span>
-          </div>
-          <div class="bio-text" id="bio-full">
-            <p>Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work, much of it at the experiential agencies Inhance Digital and Spinifex Group. She has built installations and VR and 3D experiences for Gulfstream, HARMAN, Cummins, and Andersen Windows, including a permanent installation for Gulfstream that she initiated. She has led an engineering team of 11 and served as acting Head of Technology for 20+ enterprise clients at Spinifex Group. She writes the documentation and product guides for the installations she builds (most extensively for Cummins), trains the presenters and staff who run them hands-on, and provides ongoing support for the permanent ones.</p>
-            <p>A military dependent who finished high school in Hawaiʻi, Teresa graduated from McKinley High School in Honolulu, attended the University of Hawaiʻi at Mānoa with a McKinley Scholarship Fund award, and studied Computer Science at Hawaiʻi Pacific University. She trained at DevLeague, a Honolulu coding bootcamp, and won her first hackathon at Global Game Jam Honolulu.</p>
-            <p>Since 2015 she has mentored Hawaiʻi's students with the Kīhei-based Maui Economic Development Board's Women in Technology program, giving the keynote at the 2016 Hawaii STEM Conference on Maui and speaking to 7th and 8th grade girls at EXCITE Camp on Oʻahu. Committed to poverty alleviation and fighting drug abuse, she volunteers with River of Life Mission in downtown Honolulu whenever she's back in Hawaiʻi.</p>
-          </div>
-          <button class="button primary copy-only" type="button" data-copy-text="bio-full" data-done="Copied">Copy full bio</button>
-        </article>
-        <article class="card bio">
-          <div class="bio-head">
-            <h3>Short bio</h3>
-            <span class="count copy-only">55 words</span>
-          </div>
-          <div class="bio-text" id="bio-short">
-            <p>Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work. A McKinley High School graduate, she attended the University of Hawaiʻi at Mānoa and studied Computer Science at Hawaiʻi Pacific University. Since 2015 she has mentored Hawaiʻi's students with the Maui Economic Development Board's Women in Technology program.</p>
-          </div>
-          <button class="button primary copy-only" type="button" data-copy-text="bio-short" data-done="Copied">Copy short bio</button>
-        </article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="photos" aria-labelledby="photos-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Photos</p>
-          <h2 id="photos-title">Headshot and Hawaiʻi STEM events</h2>
-        </div>
-        <p class="hint copy-only">Copy a photo straight into a document, or download the file.</p>
-      </div>
-      <div class="photo-grid">
+      <div class="bio-layout">
+        <div class="bio-photo">
         <figure class="card photo">
-          <div class="photo-frame">
-            <img src="photos/teresa-nededog-headshot.jpg" alt="Teresa Nededog smiling and playing a ukulele, with a plumeria in her hair" width="1600" height="2400" loading="lazy">
+          <div class="photo-frame" style="aspect-ratio: 1600 / 2400">
+            <button class="zoom" type="button" data-zoom="headshot" data-src="photos/teresa-nededog-headshot.jpg" data-type="image" data-caption="" aria-label="View larger: Teresa Nededog smiling and playing a ukulele, with a plumeria in her hair"><img src="photos/teresa-nededog-headshot.jpg" alt="Teresa Nededog smiling and playing a ukulele, with a plumeria in her hair" width="1600" height="2400" loading="lazy"></button>
           </div>
-          <figcaption>
-            <p id="cap-1">Teresa Nededog.</p>
+          <figcaption class="copy-only">
             <p class="meta copy-only">1600 × 2400 px · JPEG · 1.4 MB</p>
           </figcaption>
           <div class="actions copy-only">
             <button class="button primary small" type="button" data-copy-img="photos/teresa-nededog-headshot.jpg" data-done="Copied">Copy photo</button>
-            <button class="button small" type="button" data-copy-text="cap-1" data-done="Copied">Copy caption</button>
             <a class="button small" href="photos/teresa-nededog-headshot.jpg" download>Download</a>
           </div>
         </figure>
+        </div>
+        <div class="bios">
+        <article class="card bio">
+          <div class="bio-head">
+            <h3>Short bio</h3>
+            <span class="count copy-only">85 words</span>
+          </div>
+          <div class="bio-text" id="bio-short">
+            <p>Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work. A McKinley High School graduate, she attended the University of Hawaiʻi at Mānoa and studied Computer Science at Hawaiʻi Pacific University. Committed to community service, she has mentored Hawaiʻi's women and youth with the Maui Economic Development Board's Women in Technology program since 2015. She is a Volunteer Ambassador for the Los Angeles Mission and teams up with River of Life Mission in Downtown Honolulu when visiting Hawaiʻi.</p>
+          </div>
+          <button class="button primary copy-only" type="button" data-copy-text="bio-short" data-done="Copied">Copy short bio</button>
+        </article>
+        <article class="card bio">
+          <div class="bio-head">
+            <h3>Full bio</h3>
+            <span class="count copy-only">224 words</span>
+          </div>
+          <div class="bio-text" id="bio-full">
+            <p>Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work. She has built installations and VR and 3D experiences for Gulfstream, HARMAN, Cummins, and Andersen Windows, including a permanent installation for Gulfstream that she initiated. She has led an engineering team of 11 and served as acting Head of Technology for 20+ enterprise clients at Spinifex Group. She writes the documentation and product guides for the installations she builds, trains the presenters and staff who run them hands-on, and provides ongoing support for the permanent ones.</p>
+            <p>A military dependent who finished high school in Hawaiʻi, Teresa graduated from McKinley High School in Honolulu, attended the University of Hawaiʻi at Mānoa with a McKinley Scholarship Fund award, and studied Computer Science at Hawaiʻi Pacific University. She trained at DevLeague, a Honolulu coding bootcamp, and won her first hackathon at Global Game Jam Honolulu.</p>
+            <p>Since 2015 she has mentored Hawaiʻi's women and youth with the Kīhei-based Maui Economic Development Board's Women in Technology program, giving the keynote at the 2016 Hawaii STEM Conference on Maui and speaking to 7th and 8th grade girls at EXCITE Camp on Oʻahu. Committed to poverty alleviation and fighting addiction, she is a Volunteer Ambassador for the Los Angeles Mission and teams up with River of Life Mission in Downtown Honolulu when visiting Hawaiʻi.</p>
+          </div>
+          <button class="button primary copy-only" type="button" data-copy-text="bio-full" data-done="Copied">Copy full bio</button>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="hawaii" aria-labelledby="hawaii-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Hawaiʻi roots</p>
+          <h2 id="hawaii-title">Mentoring and service in Hawaiʻi</h2>
+        </div>
+        <p class="hint copy-only">Copy a photo straight into a document, or download the file.</p>
+      </div>
+      <div class="subgroups">
+        <div class="subgroup">
+          <h3>EXCITE Camp, Oʻahu</h3>
+          <div class="photo-grid three">
         <figure class="card photo">
           <div class="photo-frame">
-            <img src="photos/teresa-nededog-hawaii-stem-conference-2016-keynote.jpg" alt="Teresa's title slide at the 2016 Hawaii STEM Conference, beside a photo of her speaking to a full ballroom" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="excite" data-src="photos/teresa-nededog-excite-camp-oahu-talk.jpg" data-type="image" data-caption="Teresa speaking to 7th and 8th grade girls at EXCITE Camp on Oʻahu, Women in Technology's science and technology day camp. Photo: Women in Technology Hawaii." aria-label="View larger: Teresa speaking to middle school girls at EXCITE Camp on Oʻahu"><img src="photos/teresa-nededog-excite-camp-oahu-talk.jpg" alt="Teresa speaking to middle school girls at EXCITE Camp on Oʻahu" width="1056" height="1920" loading="lazy"></button>
           </div>
           <figcaption>
-            <p id="cap-2">Teresa's keynote at the 2016 Hawaii STEM Conference on Maui, hosted by the Maui Economic Development Board's Women in Technology and STEMworks programs. Photos: Women in Technology Hawaii.</p>
+            <p id="cap-excite-1">Teresa speaking to 7th and 8th grade girls at EXCITE Camp on Oʻahu, Women in Technology's science and technology day camp. Photo: Women in Technology Hawaii.</p>
+            <p class="meta copy-only">1056 × 1920 px · JPEG · 245 KB</p>
+          </figcaption>
+          <div class="actions copy-only">
+            <button class="button primary small" type="button" data-copy-img="photos/teresa-nededog-excite-camp-oahu-talk.jpg" data-done="Copied">Copy photo</button>
+            <button class="button small" type="button" data-copy-text="cap-excite-1" data-done="Copied">Copy caption</button>
+            <a class="button small" href="photos/teresa-nededog-excite-camp-oahu-talk.jpg" download>Download</a>
+          </div>
+        </figure>
+        <figure class="card photo wide">
+          <div class="photo-frame" style="aspect-ratio: 1709 / 1131">
+            <button class="zoom" type="button" data-zoom="excite" data-src="photos/teresa-nededog-excite-camp-then-and-now.jpg" data-type="image" data-caption="Years after hearing Teresa speak at EXCITE Camp on Oʻahu (left), one of the campers earned her B.S. in Computer Science from the University of Hawaiʻi at Mānoa, and Teresa was there to celebrate (right). Left photo: Women in Technology Hawaii." aria-label="View larger: Left: Teresa with a camper in glasses at EXCITE Camp on Oʻahu. Right: Teresa with the same camper years later, a university graduate wearing leis."><img src="photos/teresa-nededog-excite-camp-then-and-now.jpg" alt="Left: Teresa with a camper in glasses at EXCITE Camp on Oʻahu. Right: Teresa with the same camper years later, a university graduate wearing leis." width="1709" height="1131" loading="lazy"></button>
+          </div>
+          <figcaption>
+            <p id="cap-excite-2">Years after hearing Teresa speak at EXCITE Camp on Oʻahu (left), one of the campers earned her B.S. in Computer Science from the University of Hawaiʻi at Mānoa, and Teresa was there to celebrate (right). Left photo: Women in Technology Hawaii.</p>
+            <p class="meta copy-only">1709 × 1131 px · JPEG · 405 KB</p>
+          </figcaption>
+          <div class="actions copy-only">
+            <button class="button primary small" type="button" data-copy-img="photos/teresa-nededog-excite-camp-then-and-now.jpg" data-done="Copied">Copy photo</button>
+            <button class="button small" type="button" data-copy-text="cap-excite-2" data-done="Copied">Copy caption</button>
+            <a class="button small" href="photos/teresa-nededog-excite-camp-then-and-now.jpg" download>Download</a>
+          </div>
+        </figure>
+          </div>
+        </div>
+        <div class="subgroup">
+          <h3>2016 Hawaii STEM Conference, Maui</h3>
+          <div class="photo-grid">
+        <figure class="card photo">
+          <div class="photo-frame">
+            <button class="zoom" type="button" data-zoom="stem" data-src="photos/teresa-nededog-hawaii-stem-conference-2016-keynote.jpg" data-type="image" data-caption="Teresa's keynote at the 2016 Hawaii STEM Conference on Maui, hosted by the Maui Economic Development Board's Women in Technology and STEMworks programs. Photos: Women in Technology Hawaii." aria-label="View larger: Teresa's title slide at the 2016 Hawaii STEM Conference, beside a photo of her speaking to a full ballroom"><img src="photos/teresa-nededog-hawaii-stem-conference-2016-keynote.jpg" alt="Teresa's title slide at the 2016 Hawaii STEM Conference, beside a photo of her speaking to a full ballroom" width="1280" height="720" loading="lazy"></button>
+          </div>
+          <figcaption>
+            <p id="cap-stem-1">Teresa's keynote at the 2016 Hawaii STEM Conference on Maui, hosted by the Maui Economic Development Board's Women in Technology and STEMworks programs. Photos: Women in Technology Hawaii.</p>
             <p class="meta copy-only">1280 × 720 px · JPEG · 149 KB</p>
           </figcaption>
           <div class="actions copy-only">
             <button class="button primary small" type="button" data-copy-img="photos/teresa-nededog-hawaii-stem-conference-2016-keynote.jpg" data-done="Copied">Copy photo</button>
-            <button class="button small" type="button" data-copy-text="cap-2" data-done="Copied">Copy caption</button>
+            <button class="button small" type="button" data-copy-text="cap-stem-1" data-done="Copied">Copy caption</button>
             <a class="button small" href="photos/teresa-nededog-hawaii-stem-conference-2016-keynote.jpg" download>Download</a>
           </div>
         </figure>
         <figure class="card photo">
           <div class="photo-frame">
-            <img src="photos/teresa-nededog-excite-camp-oahu-talk.jpg" alt="Teresa speaking to middle school girls at EXCITE Camp on Oʻahu" width="1056" height="1920" loading="lazy">
+            <button class="zoom" type="button" data-zoom="stem" data-src="photos/teresa-nededog-hawaii-stem-conference-2016-maui.jpg" data-type="image" data-caption="Teresa at the 2016 Hawaii STEM Conference on Maui." aria-label="View larger: Teresa smiling at the 2016 Hawaii STEM Conference, with a flower in her hair"><img src="photos/teresa-nededog-hawaii-stem-conference-2016-maui.jpg" alt="Teresa smiling at the 2016 Hawaii STEM Conference, with a flower in her hair" width="1099" height="1920" loading="lazy"></button>
           </div>
           <figcaption>
-            <p id="cap-3">Teresa speaking to 7th and 8th grade girls at EXCITE Camp on Oʻahu, Women in Technology's science and technology day camp. Photo: Women in Technology Hawaii.</p>
-            <p class="meta copy-only">1056 × 1920 px · JPEG · 245 KB</p>
-          </figcaption>
-          <div class="actions copy-only">
-            <button class="button primary small" type="button" data-copy-img="photos/teresa-nededog-excite-camp-oahu-talk.jpg" data-done="Copied">Copy photo</button>
-            <button class="button small" type="button" data-copy-text="cap-3" data-done="Copied">Copy caption</button>
-            <a class="button small" href="photos/teresa-nededog-excite-camp-oahu-talk.jpg" download>Download</a>
-          </div>
-        </figure>
-        <figure class="card photo">
-          <div class="photo-frame">
-            <img src="photos/teresa-nededog-hawaii-stem-conference-2016-maui.jpg" alt="Teresa smiling at the 2016 Hawaii STEM Conference, with a flower in her hair" width="1099" height="1920" loading="lazy">
-          </div>
-          <figcaption>
-            <p id="cap-4">Teresa at the 2016 Hawaii STEM Conference on Maui.</p>
+            <p id="cap-stem-2">Teresa at the 2016 Hawaii STEM Conference on Maui.</p>
             <p class="meta copy-only">1099 × 1920 px · JPEG · 353 KB</p>
           </figcaption>
           <div class="actions copy-only">
             <button class="button primary small" type="button" data-copy-img="photos/teresa-nededog-hawaii-stem-conference-2016-maui.jpg" data-done="Copied">Copy photo</button>
-            <button class="button small" type="button" data-copy-text="cap-4" data-done="Copied">Copy caption</button>
+            <button class="button small" type="button" data-copy-text="cap-stem-2" data-done="Copied">Copy caption</button>
             <a class="button small" href="photos/teresa-nededog-hawaii-stem-conference-2016-maui.jpg" download>Download</a>
           </div>
         </figure>
         <figure class="card photo">
           <div class="photo-frame">
-            <img src="photos/teresa-nededog-hawaii-stem-conference-2016-devleague.jpg" alt="Teresa and two attendees, one in a DevLeague shirt, pointing at the camera at the 2016 Hawaii STEM Conference" width="1122" height="1612" loading="lazy">
+            <button class="zoom" type="button" data-zoom="stem" data-src="photos/teresa-nededog-hawaii-stem-conference-2016-devleague.jpg" data-type="image" data-caption="Teresa with DevLeague at the 2016 Hawaii STEM Conference on Maui." aria-label="View larger: Teresa and two attendees, one in a DevLeague shirt, pointing at the camera at the 2016 Hawaii STEM Conference"><img src="photos/teresa-nededog-hawaii-stem-conference-2016-devleague.jpg" alt="Teresa and two attendees, one in a DevLeague shirt, pointing at the camera at the 2016 Hawaii STEM Conference" width="1122" height="1612" loading="lazy"></button>
           </div>
           <figcaption>
-            <p id="cap-5">Teresa with DevLeague at the 2016 Hawaii STEM Conference on Maui.</p>
+            <p id="cap-stem-3">Teresa with DevLeague at the 2016 Hawaii STEM Conference on Maui.</p>
             <p class="meta copy-only">1122 × 1612 px · JPEG · 297 KB</p>
           </figcaption>
           <div class="actions copy-only">
             <button class="button primary small" type="button" data-copy-img="photos/teresa-nededog-hawaii-stem-conference-2016-devleague.jpg" data-done="Copied">Copy photo</button>
-            <button class="button small" type="button" data-copy-text="cap-5" data-done="Copied">Copy caption</button>
+            <button class="button small" type="button" data-copy-text="cap-stem-3" data-done="Copied">Copy caption</button>
             <a class="button small" href="photos/teresa-nededog-hawaii-stem-conference-2016-devleague.jpg" download>Download</a>
           </div>
         </figure>
         <figure class="card photo">
           <div class="photo-frame">
-            <img src="photos/teresa-nededog-hawaii-stem-conference-2016-thank-you-gift.jpg" alt="A gift box addressed to Teresa Nededog with an aloha tag, held up against the ocean on Maui" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="stem" data-src="photos/teresa-nededog-hawaii-stem-conference-2016-thank-you-gift.jpg" data-type="image" data-caption="The tag, from the Hawaii STEM Conference, the Maui Economic Development Board and Women in Technology, reads: &quot;Mahalo for inspiring the next generation of STEM leaders in Hawaii.&quot;" aria-label="View larger: A gift box addressed to Teresa Nededog with an aloha tag, held up against the ocean on Maui"><img src="photos/teresa-nededog-hawaii-stem-conference-2016-thank-you-gift.jpg" alt="A gift box addressed to Teresa Nededog with an aloha tag, held up against the ocean on Maui" width="1920" height="1080" loading="lazy"></button>
           </div>
           <figcaption>
-            <p id="cap-6">Teresa's thank-you gift from the 2016 Hawaii STEM Conference on Maui. The tag, from the Hawaii STEM Conference, the Maui Economic Development Board and Women in Technology, reads: &quot;Mahalo for inspiring the next generation of STEM leaders in Hawaii.&quot;</p>
-            <p class="meta copy-only">1920 × 1080 px · JPEG · 295 KB</p>
+            <p id="cap-stem-4">The tag, from the Hawaii STEM Conference, the Maui Economic Development Board and Women in Technology, reads: &quot;Mahalo for inspiring the next generation of STEM leaders in Hawaii.&quot;</p>
+            <p class="meta copy-only">1920 × 1080 px · JPEG · 293 KB</p>
           </figcaption>
           <div class="actions copy-only">
             <button class="button primary small" type="button" data-copy-img="photos/teresa-nededog-hawaii-stem-conference-2016-thank-you-gift.jpg" data-done="Copied">Copy photo</button>
-            <button class="button small" type="button" data-copy-text="cap-6" data-done="Copied">Copy caption</button>
+            <button class="button small" type="button" data-copy-text="cap-stem-4" data-done="Copied">Copy caption</button>
             <a class="button small" href="photos/teresa-nededog-hawaii-stem-conference-2016-thank-you-gift.jpg" download>Download</a>
           </div>
         </figure>
-      </div>
-    </section>
-
-    <section class="section wrap" id="community" aria-labelledby="community-title">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Community</p>
-          <h2 id="community-title">River of Life Mission, Honolulu</h2>
+          </div>
         </div>
-        <p class="hint">I'm committed to poverty alleviation and fighting drug abuse. Whenever I'm back in Hawaiʻi, I volunteer with River of Life Mission in downtown Honolulu.</p>
-      </div>
-      <div class="photo-grid">
+        <div class="subgroup">
+          <h3>River of Life Mission in Downtown Honolulu</h3>
+          <div class="photo-grid three">
         <figure class="card photo">
           <div class="photo-frame">
-            <img src="photos/teresa-nededog-river-of-life-mission-honolulu.jpg" alt="Teresa with six members of the River of Life Mission team under a We Appreciate You banner" width="1351" height="2400" loading="lazy">
+            <button class="zoom" type="button" data-zoom="community" data-src="photos/teresa-nededog-river-of-life-mission-honolulu.jpg" data-type="image" data-caption="Teresa with the team at River of Life Mission in Downtown Honolulu." aria-label="View larger: Teresa with six members of the River of Life Mission team under a We Appreciate You banner"><img src="photos/teresa-nededog-river-of-life-mission-honolulu.jpg" alt="Teresa with six members of the River of Life Mission team under a We Appreciate You banner" width="1351" height="2400" loading="lazy"></button>
           </div>
           <figcaption>
-            <p id="cap-7">Teresa with the team at River of Life Mission in downtown Honolulu.</p>
+            <p id="cap-community">Teresa with the team at River of Life Mission in Downtown Honolulu.</p>
             <p class="meta copy-only">1351 × 2400 px · JPEG · 603 KB</p>
           </figcaption>
           <div class="actions copy-only">
             <button class="button primary small" type="button" data-copy-img="photos/teresa-nededog-river-of-life-mission-honolulu.jpg" data-done="Copied">Copy photo</button>
-            <button class="button small" type="button" data-copy-text="cap-7" data-done="Copied">Copy caption</button>
+            <button class="button small" type="button" data-copy-text="cap-community" data-done="Copied">Copy caption</button>
             <a class="button small" href="photos/teresa-nededog-river-of-life-mission-honolulu.jpg" download>Download</a>
           </div>
         </figure>
         <figure class="card photo">
           <div class="photo-frame">
-            <video src="media/community/river-of-life-welcome.mp4" poster="media/community/river-of-life-welcome.jpg" muted loop playsinline preload="none" data-loop aria-label="The River of Life Mission welcome table"></video>
+            <button class="zoom" type="button" data-zoom="community" data-src="media/community/river-of-life-welcome.mp4" data-type="video" data-poster="media/community/river-of-life-welcome.jpg" data-caption="The welcome table at River of Life Mission." aria-label="View larger: The River of Life Mission welcome table"><video src="media/community/river-of-life-welcome.mp4" poster="media/community/river-of-life-welcome.jpg" muted loop playsinline preload="none" data-loop aria-hidden="true"></video></button>
           </div>
           <figcaption>
             <p id="clipcap-1">The welcome table at River of Life Mission.</p>
@@ -226,7 +243,7 @@
         </figure>
         <figure class="card photo">
           <div class="photo-frame">
-            <video src="media/community/river-of-life-appreciation.mp4" poster="media/community/river-of-life-appreciation.jpg" muted loop playsinline preload="none" data-loop aria-label="People walking through a We Appreciate You archway at River of Life Mission"></video>
+            <button class="zoom" type="button" data-zoom="community" data-src="media/community/river-of-life-appreciation.mp4" data-type="video" data-poster="media/community/river-of-life-appreciation.jpg" data-caption="An appreciation day at River of Life Mission." aria-label="View larger: People walking through a We Appreciate You archway at River of Life Mission"><video src="media/community/river-of-life-appreciation.mp4" poster="media/community/river-of-life-appreciation.jpg" muted loop playsinline preload="none" data-loop aria-hidden="true"></video></button>
           </div>
           <figcaption>
             <p id="clipcap-2">An appreciation day at River of Life Mission.</p>
@@ -237,6 +254,8 @@
             <a class="button small" href="media/community/river-of-life-appreciation.mp4" download>Download</a>
           </div>
         </figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -247,8 +266,8 @@
           <h2 id="work-title">Interactive installations and experiences</h2>
         </div>
         <div class="head-side">
-          <p class="hint">At Spinifex Group (2019 to 2022), Inhance Digital (2015 to 2019) and on contract for The Famous Group (2026). Clips play as you scroll or hover; open a case study for the full video and images.</p>
-          <button class="button small copy-only" type="button" data-copy-all data-done="Copied all 19">Copy all project summaries</button>
+          <p class="hint">At Spinifex Group (2019 to 2022), Inhance Digital (2015 to 2019), Glossi (2023 to 2024) and on contract for The Famous Group (2026). Clips play as you scroll or hover; open a case study for the full video and images.</p>
+          <button class="button small copy-only" type="button" data-copy-all data-done="Copied all 20">Copy all project summaries</button>
         </div>
       </div>
         <div class="group group-onsite">
@@ -406,7 +425,7 @@
         <div class="group group-more">
           <div class="group-head">
             <h3>More interactive work</h3>
-            <p class="eyebrow">VR, data visualization and interactive experiences</p>
+            <p class="eyebrow">VR, real-time 3D, data visualization and interactive experiences</p>
           </div>
           <div class="work-grid">
           <article class="card work">
@@ -424,6 +443,24 @@
               <div class="actions">
                 <button class="button primary small" type="button" data-vimeo="511363802" data-title="Andersen Windows VR Showroom">Watch video</button>
                 <button class="button small" type="button" data-case="andersen-vr-showroom">Case study</button>
+              </div>
+            </div>
+          </article>
+          <article class="card work">
+            <div class="clip">
+              <video src="/media/videos/glossi-virtual-photo-studio.mp4" poster="/media/posters/glossi-virtual-photo-studio.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <div class="work-body">
+              <p class="eyebrow">Glossi · Glossi</p>
+              <h4>Virtual Photo Studio Platform</h4>
+              <p class="summary">Engineering leadership for a browser-based virtual photo studio: product teams upload a 3D model and shoot stills and video, rendered in real time by Unreal Engine 5 in the cloud.</p>
+              <ul class="notes"><li class="note-pill">Real-time 3D</li></ul>
+              <p class="role">Engineering Manager, hands-on developer</p>
+              <ul class="chips" aria-label="Tech"><li>React</li><li>Next.js</li><li>GraphQL</li><li>MongoDB</li><li>AWS</li><li>Unreal Engine 5</li></ul>
+              
+              <div class="actions">
+                <button class="button primary small" type="button" data-vimeo="1247776216" data-title="Glossi Virtual Photo Studio Platform">Watch video</button>
+                <button class="button small" type="button" data-case="glossi-virtual-photo-studio">Case study</button>
               </div>
             </div>
           </article>
@@ -649,50 +686,50 @@
       <section><h3>Results</h3><ul><li>A permanent installation I initiated: the sales demo is still in use years after the launch.</li><li>More than 40,000 live viewers, and another 400,000 views afterward across Gulfstream's website and social channels.</li><li>The launch won Platinum at the 2022 MUSE Creative Awards.</li></ul></section>
       <section><h3>Images</h3><p class="credit">Photos: Spinifex Group. Launch video: George P. Johnson. On-site clips: my own footage.</p><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/gulfstream-g400-g800-launch-1.jpg" alt="Gulfstream G400 and G800 Launch, image 1" width="1600" height="1068" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-gulfstream-g400-g800-launch" data-src="/media/images/gulfstream-g400-g800-launch-1.jpg" data-type="image" data-caption="" aria-label="View larger: Gulfstream G400 and G800 Launch, image 1"><img src="/media/images/gulfstream-g400-g800-launch-1.jpg" alt="Gulfstream G400 and G800 Launch, image 1" width="1600" height="1068" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/gulfstream-g400-g800-launch-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/gulfstream-g400-g800-launch-1.jpg" download="gulfstream-g400-g800-launch-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/gulfstream-g400-g800-launch-2.jpg" alt="Gulfstream G400 and G800 Launch, image 2" width="1600" height="1067" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-gulfstream-g400-g800-launch" data-src="/media/images/gulfstream-g400-g800-launch-2.jpg" data-type="image" data-caption="" aria-label="View larger: Gulfstream G400 and G800 Launch, image 2"><img src="/media/images/gulfstream-g400-g800-launch-2.jpg" alt="Gulfstream G400 and G800 Launch, image 2" width="1600" height="1067" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/gulfstream-g400-g800-launch-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/gulfstream-g400-g800-launch-2.jpg" download="gulfstream-g400-g800-launch-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/gulfstream-g400-g800-launch-3.jpg" alt="Gulfstream G400 and G800 Launch, image 3" width="1600" height="1067" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-gulfstream-g400-g800-launch" data-src="/media/images/gulfstream-g400-g800-launch-3.jpg" data-type="image" data-caption="" aria-label="View larger: Gulfstream G400 and G800 Launch, image 3"><img src="/media/images/gulfstream-g400-g800-launch-3.jpg" alt="Gulfstream G400 and G800 Launch, image 3" width="1600" height="1067" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/gulfstream-g400-g800-launch-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/gulfstream-g400-g800-launch-3.jpg" download="gulfstream-g400-g800-launch-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/gulfstream-g400-g800-launch-4.jpg" alt="Gulfstream G400 and G800 Launch, image 4" width="1600" height="1067" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-gulfstream-g400-g800-launch" data-src="/media/images/gulfstream-g400-g800-launch-4.jpg" data-type="image" data-caption="" aria-label="View larger: Gulfstream G400 and G800 Launch, image 4"><img src="/media/images/gulfstream-g400-g800-launch-4.jpg" alt="Gulfstream G400 and G800 Launch, image 4" width="1600" height="1067" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/gulfstream-g400-g800-launch-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/gulfstream-g400-g800-launch-4.jpg" download="gulfstream-g400-g800-launch-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/gulfstream-g400-g800-launch-5.jpg" alt="Gulfstream G400 and G800 Launch, image 5" width="1600" height="1067" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-gulfstream-g400-g800-launch" data-src="/media/images/gulfstream-g400-g800-launch-5.jpg" data-type="image" data-caption="" aria-label="View larger: Gulfstream G400 and G800 Launch, image 5"><img src="/media/images/gulfstream-g400-g800-launch-5.jpg" alt="Gulfstream G400 and G800 Launch, image 5" width="1600" height="1067" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/gulfstream-g400-g800-launch-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/gulfstream-g400-g800-launch-5.jpg" download="gulfstream-g400-g800-launch-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/gulfstream-g400-g800-launch-6.jpg" alt="Gulfstream G400 and G800 Launch, image 6" width="1600" height="1067" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-gulfstream-g400-g800-launch" data-src="/media/images/gulfstream-g400-g800-launch-6.jpg" data-type="image" data-caption="" aria-label="View larger: Gulfstream G400 and G800 Launch, image 6"><img src="/media/images/gulfstream-g400-g800-launch-6.jpg" alt="Gulfstream G400 and G800 Launch, image 6" width="1600" height="1067" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/gulfstream-g400-g800-launch-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/gulfstream-g400-g800-launch-6.jpg" download="gulfstream-g400-g800-launch-6.jpg">Download</a>
             </div>
           </figure>
-          <figure class="shot"><video src="/media/videos/gulfstream-g400-g800-launch-clip-1.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-1.jpg" muted loop playsinline controls preload="none"></video><figcaption>On-site, 2021: demo content on the fuselage, run from the sales tablet</figcaption></figure>
-          <figure class="shot"><video src="/media/videos/gulfstream-g400-g800-launch-clip-2.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-2.jpg" muted loop playsinline controls preload="none"></video><figcaption>On-site, 2021: G400 range and cruise speed, run from the sales tablet</figcaption></figure>
-          <figure class="shot"><video src="/media/videos/gulfstream-g400-g800-launch-clip-3.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-3.jpg" muted loop playsinline controls preload="none"></video><figcaption>On-site, 2021: the hangar display</figcaption></figure>
+          <figure class="shot"><button class="zoom" type="button" data-zoom="case-gulfstream-g400-g800-launch" data-src="/media/videos/gulfstream-g400-g800-launch-clip-1.mp4" data-type="video" data-poster="/media/posters/gulfstream-g400-g800-launch-clip-1.jpg" data-caption="On-site, 2021: demo content on the fuselage, run from the sales tablet" aria-label="View larger: On-site, 2021: demo content on the fuselage, run from the sales tablet"><video src="/media/videos/gulfstream-g400-g800-launch-clip-1.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-1.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>On-site, 2021: demo content on the fuselage, run from the sales tablet</figcaption></figure>
+          <figure class="shot"><button class="zoom" type="button" data-zoom="case-gulfstream-g400-g800-launch" data-src="/media/videos/gulfstream-g400-g800-launch-clip-2.mp4" data-type="video" data-poster="/media/posters/gulfstream-g400-g800-launch-clip-2.jpg" data-caption="On-site, 2021: G400 range and cruise speed, run from the sales tablet" aria-label="View larger: On-site, 2021: G400 range and cruise speed, run from the sales tablet"><video src="/media/videos/gulfstream-g400-g800-launch-clip-2.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-2.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>On-site, 2021: G400 range and cruise speed, run from the sales tablet</figcaption></figure>
+          <figure class="shot"><button class="zoom" type="button" data-zoom="case-gulfstream-g400-g800-launch" data-src="/media/videos/gulfstream-g400-g800-launch-clip-3.mp4" data-type="video" data-poster="/media/posters/gulfstream-g400-g800-launch-clip-3.jpg" data-caption="On-site, 2021: the hangar display" aria-label="View larger: On-site, 2021: the hangar display"><video src="/media/videos/gulfstream-g400-g800-launch-clip-3.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-3.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>On-site, 2021: the hangar display</figcaption></figure>
         </div></section>
       <p class="case-more"><a href="https://portfolio.alohateresa.com/work/gulfstream-g400-g800-launch/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
     </div>
@@ -717,56 +754,56 @@
       <section><h3>Results</h3><ul><li>The LinkedIn Live session from the physical story space reached 14,563 unique viewers.</li></ul></section>
       <section><h3>Images</h3><p class="credit">Photos and video: George P. Johnson</p><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/harman-ces-2020-1.jpg" alt="Harman CES 2020 Experience, image 1" width="1600" height="1067" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-harman-ces-2020" data-src="/media/images/harman-ces-2020-1.jpg" data-type="image" data-caption="" aria-label="View larger: Harman CES 2020 Experience, image 1"><img src="/media/images/harman-ces-2020-1.jpg" alt="Harman CES 2020 Experience, image 1" width="1600" height="1067" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/harman-ces-2020-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/harman-ces-2020-1.jpg" download="harman-ces-2020-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/harman-ces-2020-2.jpg" alt="Harman CES 2020 Experience, image 2" width="1600" height="1067" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-harman-ces-2020" data-src="/media/images/harman-ces-2020-2.jpg" data-type="image" data-caption="" aria-label="View larger: Harman CES 2020 Experience, image 2"><img src="/media/images/harman-ces-2020-2.jpg" alt="Harman CES 2020 Experience, image 2" width="1600" height="1067" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/harman-ces-2020-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/harman-ces-2020-2.jpg" download="harman-ces-2020-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/harman-ces-2020-3.jpg" alt="Harman CES 2020 Experience, image 3" width="1600" height="1067" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-harman-ces-2020" data-src="/media/images/harman-ces-2020-3.jpg" data-type="image" data-caption="" aria-label="View larger: Harman CES 2020 Experience, image 3"><img src="/media/images/harman-ces-2020-3.jpg" alt="Harman CES 2020 Experience, image 3" width="1600" height="1067" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/harman-ces-2020-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/harman-ces-2020-3.jpg" download="harman-ces-2020-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/harman-ces-2020-4.jpg" alt="Harman CES 2020 Experience, image 4" width="1600" height="971" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-harman-ces-2020" data-src="/media/images/harman-ces-2020-4.jpg" data-type="image" data-caption="" aria-label="View larger: Harman CES 2020 Experience, image 4"><img src="/media/images/harman-ces-2020-4.jpg" alt="Harman CES 2020 Experience, image 4" width="1600" height="971" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/harman-ces-2020-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/harman-ces-2020-4.jpg" download="harman-ces-2020-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/harman-ces-2020-shot-1.jpg" alt="Harman CES 2020 Experience, image 5" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-harman-ces-2020" data-src="/media/images/harman-ces-2020-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Harman CES 2020 Experience, image 5"><img src="/media/images/harman-ces-2020-shot-1.jpg" alt="Harman CES 2020 Experience, image 5" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/harman-ces-2020-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/harman-ces-2020-shot-1.jpg" download="harman-ces-2020-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/harman-ces-2020-shot-2.jpg" alt="Harman CES 2020 Experience, image 6" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-harman-ces-2020" data-src="/media/images/harman-ces-2020-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Harman CES 2020 Experience, image 6"><img src="/media/images/harman-ces-2020-shot-2.jpg" alt="Harman CES 2020 Experience, image 6" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/harman-ces-2020-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/harman-ces-2020-shot-2.jpg" download="harman-ces-2020-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/harman-ces-2020-shot-3.jpg" alt="Harman CES 2020 Experience, image 7" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-harman-ces-2020" data-src="/media/images/harman-ces-2020-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Harman CES 2020 Experience, image 7"><img src="/media/images/harman-ces-2020-shot-3.jpg" alt="Harman CES 2020 Experience, image 7" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/harman-ces-2020-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/harman-ces-2020-shot-3.jpg" download="harman-ces-2020-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/harman-ces-2020-shot-4.jpg" alt="Harman CES 2020 Experience, image 8" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-harman-ces-2020" data-src="/media/images/harman-ces-2020-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Harman CES 2020 Experience, image 8"><img src="/media/images/harman-ces-2020-shot-4.jpg" alt="Harman CES 2020 Experience, image 8" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/harman-ces-2020-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/harman-ces-2020-shot-4.jpg" download="harman-ces-2020-shot-4.jpg">Download</a>
@@ -796,29 +833,29 @@
       <section><h3>How it works</h3><dl class="how"><dt>The kiosk</dt><dd>A Nuxt 3 app (Vue 3 and TypeScript) walks each guest through language, sign-up, dream cards, camera, generation, review and share, in English or French. It runs full screen in Chrome's kiosk mode on an on-site Windows PC, set up by a PowerShell installer.</dd><dt>Dream cards and prompts</dt><dd>The cards come from a configurable deck in the platform's Experience Builder, in categories like Health and Wellness, City, Resort and Bucket List, each card with its own image and prompt fragment. A prompt template fills in each guest's picks, so the deck can change without a new release.</dd><dt>Generating the dream</dt><dd>A NestJS backend on Fastify takes the photo and starts two generations in parallel through the client's Google Gemini pipeline: Gemini 2.5 Flash-Lite turns the guest's picks into a detailed image prompt, and Gemini 2.5 Flash Image paints the guest into the dream, as a batch of 4 for the moderator to choose from plus an accessible variant. I added a direct call to the Gemini API (Gemini 2.5 Flash Image) that takes over if the pipeline fails, and Gemini 2.5 Flash-Lite writes the dream's caption through a three-step text prompt.</dd><dt>A person in the loop</dt><dd>Two WebSocket gateways connect the kiosk to a moderator dashboard that mirrors the guest's screen, helps fill in the form, and approves the result before it goes out. Moderators sign in through Keycloak (OIDC with PKCE). If no moderator is connected for 10 seconds, the kiosk switches itself to self-serve.</dd><dt>Taking it home</dt><dd>Each result gets a QR code that opens a public share page on the guest's phone, with the image to download and the caption to copy. Guests can also print it on the spot.</dd><dt>Consent built in</dt><dd>Consent and data-retention notices, the liability release and the full privacy policy, in English and French, are part of the flow rather than an afterthought.</dd></dl></section>
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/olg-dream-generator-1.jpg" alt="OLG Dream Generator: Generative AI Photo Kiosk, image 1" width="1050" height="1400" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-olg-dream-generator" data-src="/media/images/olg-dream-generator-1.jpg" data-type="image" data-caption="" aria-label="View larger: OLG Dream Generator: Generative AI Photo Kiosk, image 1"><img src="/media/images/olg-dream-generator-1.jpg" alt="OLG Dream Generator: Generative AI Photo Kiosk, image 1" width="1050" height="1400" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/olg-dream-generator-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/olg-dream-generator-1.jpg" download="olg-dream-generator-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/olg-dream-generator-2.jpg" alt="OLG Dream Generator: Generative AI Photo Kiosk, image 2" width="1050" height="1400" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-olg-dream-generator" data-src="/media/images/olg-dream-generator-2.jpg" data-type="image" data-caption="" aria-label="View larger: OLG Dream Generator: Generative AI Photo Kiosk, image 2"><img src="/media/images/olg-dream-generator-2.jpg" alt="OLG Dream Generator: Generative AI Photo Kiosk, image 2" width="1050" height="1400" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/olg-dream-generator-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/olg-dream-generator-2.jpg" download="olg-dream-generator-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/olg-dream-generator-3.jpg" alt="OLG Dream Generator: Generative AI Photo Kiosk, image 3" width="1012" height="770" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-olg-dream-generator" data-src="/media/images/olg-dream-generator-3.jpg" data-type="image" data-caption="" aria-label="View larger: OLG Dream Generator: Generative AI Photo Kiosk, image 3"><img src="/media/images/olg-dream-generator-3.jpg" alt="OLG Dream Generator: Generative AI Photo Kiosk, image 3" width="1012" height="770" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/olg-dream-generator-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/olg-dream-generator-3.jpg" download="olg-dream-generator-3.jpg">Download</a>
             </div>
           </figure>
-          <figure class="shot"><video src="/media/videos/olg-dream-generator-landing.mp4" poster="/media/posters/olg-dream-generator-landing.jpg" muted loop playsinline controls preload="none"></video><figcaption>The landing screen's attract loop</figcaption></figure>
-          <figure class="shot"><video src="/media/videos/olg-dream-generator-selection.mp4" poster="/media/posters/olg-dream-generator-selection.jpg" muted loop playsinline controls preload="none"></video><figcaption>Choosing a dream: the operator's screen (left) and the guest's kiosk (right)</figcaption></figure>
-          <figure class="shot"><video src="/media/videos/olg-dream-generator-reveal.mp4" poster="/media/posters/olg-dream-generator-reveal.jpg" muted loop playsinline controls preload="none"></video><figcaption>The reveal: scan the QR code to save it, or print a copy</figcaption></figure>
+          <figure class="shot"><button class="zoom" type="button" data-zoom="case-olg-dream-generator" data-src="/media/videos/olg-dream-generator-landing.mp4" data-type="video" data-poster="/media/posters/olg-dream-generator-landing.jpg" data-caption="The landing screen's attract loop" aria-label="View larger: The landing screen's attract loop"><video src="/media/videos/olg-dream-generator-landing.mp4" poster="/media/posters/olg-dream-generator-landing.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>The landing screen's attract loop</figcaption></figure>
+          <figure class="shot"><button class="zoom" type="button" data-zoom="case-olg-dream-generator" data-src="/media/videos/olg-dream-generator-selection.mp4" data-type="video" data-poster="/media/posters/olg-dream-generator-selection.jpg" data-caption="Choosing a dream: the operator's screen (left) and the guest's kiosk (right)" aria-label="View larger: Choosing a dream: the operator's screen (left) and the guest's kiosk (right)"><video src="/media/videos/olg-dream-generator-selection.mp4" poster="/media/posters/olg-dream-generator-selection.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>Choosing a dream: the operator's screen (left) and the guest's kiosk (right)</figcaption></figure>
+          <figure class="shot"><button class="zoom" type="button" data-zoom="case-olg-dream-generator" data-src="/media/videos/olg-dream-generator-reveal.mp4" data-type="video" data-poster="/media/posters/olg-dream-generator-reveal.jpg" data-caption="The reveal: scan the QR code to save it, or print a copy" aria-label="View larger: The reveal: scan the QR code to save it, or print a copy"><video src="/media/videos/olg-dream-generator-reveal.mp4" poster="/media/posters/olg-dream-generator-reveal.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button><figcaption>The reveal: scan the QR code to save it, or print a copy</figcaption></figure>
         </div></section>
       <p class="case-more"><a href="https://portfolio.alohateresa.com/work/olg-dream-generator/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
     </div>
@@ -841,35 +878,35 @@
       <section><h3>Results</h3><ul><li>A permanent installation.</li></ul></section>
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/fm-global-hacker-resilience-shot-1.jpg" alt="FM Global Hacker Resilience, image 1" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-fm-global-hacker-resilience" data-src="/media/images/fm-global-hacker-resilience-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: FM Global Hacker Resilience, image 1"><img src="/media/images/fm-global-hacker-resilience-shot-1.jpg" alt="FM Global Hacker Resilience, image 1" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-1.jpg" download="fm-global-hacker-resilience-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/fm-global-hacker-resilience-shot-2.jpg" alt="FM Global Hacker Resilience, image 2" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-fm-global-hacker-resilience" data-src="/media/images/fm-global-hacker-resilience-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: FM Global Hacker Resilience, image 2"><img src="/media/images/fm-global-hacker-resilience-shot-2.jpg" alt="FM Global Hacker Resilience, image 2" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-2.jpg" download="fm-global-hacker-resilience-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/fm-global-hacker-resilience-shot-3.jpg" alt="FM Global Hacker Resilience, image 3" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-fm-global-hacker-resilience" data-src="/media/images/fm-global-hacker-resilience-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: FM Global Hacker Resilience, image 3"><img src="/media/images/fm-global-hacker-resilience-shot-3.jpg" alt="FM Global Hacker Resilience, image 3" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-3.jpg" download="fm-global-hacker-resilience-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/fm-global-hacker-resilience-shot-4.jpg" alt="FM Global Hacker Resilience, image 4" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-fm-global-hacker-resilience" data-src="/media/images/fm-global-hacker-resilience-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: FM Global Hacker Resilience, image 4"><img src="/media/images/fm-global-hacker-resilience-shot-4.jpg" alt="FM Global Hacker Resilience, image 4" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-4.jpg" download="fm-global-hacker-resilience-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/fm-global-hacker-resilience-shot-5.jpg" alt="FM Global Hacker Resilience, image 5" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-fm-global-hacker-resilience" data-src="/media/images/fm-global-hacker-resilience-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: FM Global Hacker Resilience, image 5"><img src="/media/images/fm-global-hacker-resilience-shot-5.jpg" alt="FM Global Hacker Resilience, image 5" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-5.jpg" download="fm-global-hacker-resilience-shot-5.jpg">Download</a>
@@ -897,35 +934,35 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/ibm-sounds-of-security-shot-1.jpg" alt="IBM Security Sounds of Security, image 1" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-sounds-of-security" data-src="/media/images/ibm-sounds-of-security-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Security Sounds of Security, image 1"><img src="/media/images/ibm-sounds-of-security-shot-1.jpg" alt="IBM Security Sounds of Security, image 1" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-sounds-of-security-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-sounds-of-security-shot-1.jpg" download="ibm-sounds-of-security-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-sounds-of-security-shot-2.jpg" alt="IBM Security Sounds of Security, image 2" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-sounds-of-security" data-src="/media/images/ibm-sounds-of-security-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Security Sounds of Security, image 2"><img src="/media/images/ibm-sounds-of-security-shot-2.jpg" alt="IBM Security Sounds of Security, image 2" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-sounds-of-security-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-sounds-of-security-shot-2.jpg" download="ibm-sounds-of-security-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-sounds-of-security-shot-3.jpg" alt="IBM Security Sounds of Security, image 3" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-sounds-of-security" data-src="/media/images/ibm-sounds-of-security-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Security Sounds of Security, image 3"><img src="/media/images/ibm-sounds-of-security-shot-3.jpg" alt="IBM Security Sounds of Security, image 3" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-sounds-of-security-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-sounds-of-security-shot-3.jpg" download="ibm-sounds-of-security-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-sounds-of-security-shot-4.jpg" alt="IBM Security Sounds of Security, image 4" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-sounds-of-security" data-src="/media/images/ibm-sounds-of-security-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Security Sounds of Security, image 4"><img src="/media/images/ibm-sounds-of-security-shot-4.jpg" alt="IBM Security Sounds of Security, image 4" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-sounds-of-security-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-sounds-of-security-shot-4.jpg" download="ibm-sounds-of-security-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-sounds-of-security-shot-5.jpg" alt="IBM Security Sounds of Security, image 5" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-sounds-of-security" data-src="/media/images/ibm-sounds-of-security-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Security Sounds of Security, image 5"><img src="/media/images/ibm-sounds-of-security-shot-5.jpg" alt="IBM Security Sounds of Security, image 5" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-sounds-of-security-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-sounds-of-security-shot-5.jpg" download="ibm-sounds-of-security-shot-5.jpg">Download</a>
@@ -953,49 +990,49 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/2.0.JPG" alt="Cummins 2.0 Engine Interactive, image 1" width="1408" height="797" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-engine-interactive" data-src="/media/images/2.0.JPG" data-type="image" data-caption="" aria-label="View larger: Cummins 2.0 Engine Interactive, image 1"><img src="/media/images/2.0.JPG" alt="Cummins 2.0 Engine Interactive, image 1" width="1408" height="797" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/2.0.JPG" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/2.0.JPG" download="2.0.JPG">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-1.jpg" alt="Cummins 2.0 Engine Interactive, image 2" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-engine-interactive" data-src="/media/images/cummins-engine-interactive-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins 2.0 Engine Interactive, image 2"><img src="/media/images/cummins-engine-interactive-shot-1.jpg" alt="Cummins 2.0 Engine Interactive, image 2" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-engine-interactive-shot-1.jpg" download="cummins-engine-interactive-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-2.jpg" alt="Cummins 2.0 Engine Interactive, image 3" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-engine-interactive" data-src="/media/images/cummins-engine-interactive-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins 2.0 Engine Interactive, image 3"><img src="/media/images/cummins-engine-interactive-shot-2.jpg" alt="Cummins 2.0 Engine Interactive, image 3" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-engine-interactive-shot-2.jpg" download="cummins-engine-interactive-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-3.jpg" alt="Cummins 2.0 Engine Interactive, image 4" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-engine-interactive" data-src="/media/images/cummins-engine-interactive-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins 2.0 Engine Interactive, image 4"><img src="/media/images/cummins-engine-interactive-shot-3.jpg" alt="Cummins 2.0 Engine Interactive, image 4" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-engine-interactive-shot-3.jpg" download="cummins-engine-interactive-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-4.jpg" alt="Cummins 2.0 Engine Interactive, image 5" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-engine-interactive" data-src="/media/images/cummins-engine-interactive-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins 2.0 Engine Interactive, image 5"><img src="/media/images/cummins-engine-interactive-shot-4.jpg" alt="Cummins 2.0 Engine Interactive, image 5" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-engine-interactive-shot-4.jpg" download="cummins-engine-interactive-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-5.jpg" alt="Cummins 2.0 Engine Interactive, image 6" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-engine-interactive" data-src="/media/images/cummins-engine-interactive-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins 2.0 Engine Interactive, image 6"><img src="/media/images/cummins-engine-interactive-shot-5.jpg" alt="Cummins 2.0 Engine Interactive, image 6" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-engine-interactive-shot-5.jpg" download="cummins-engine-interactive-shot-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-6.jpg" alt="Cummins 2.0 Engine Interactive, image 7" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-engine-interactive" data-src="/media/images/cummins-engine-interactive-shot-6.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins 2.0 Engine Interactive, image 7"><img src="/media/images/cummins-engine-interactive-shot-6.jpg" alt="Cummins 2.0 Engine Interactive, image 7" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-engine-interactive-shot-6.jpg" download="cummins-engine-interactive-shot-6.jpg">Download</a>
@@ -1023,49 +1060,49 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/cummins17FEB02.png" alt="Cummins ConExpo, image 1" width="1193" height="703" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-conexpo" data-src="/media/images/cummins17FEB02.png" data-type="image" data-caption="" aria-label="View larger: Cummins ConExpo, image 1"><img src="/media/images/cummins17FEB02.png" alt="Cummins ConExpo, image 1" width="1193" height="703" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins17FEB02.png" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins17FEB02.png" download="cummins17FEB02.png">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-1.jpg" alt="Cummins ConExpo, image 2" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-conexpo" data-src="/media/images/cummins-conexpo-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins ConExpo, image 2"><img src="/media/images/cummins-conexpo-shot-1.jpg" alt="Cummins ConExpo, image 2" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-conexpo-shot-1.jpg" download="cummins-conexpo-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-2.jpg" alt="Cummins ConExpo, image 3" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-conexpo" data-src="/media/images/cummins-conexpo-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins ConExpo, image 3"><img src="/media/images/cummins-conexpo-shot-2.jpg" alt="Cummins ConExpo, image 3" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-conexpo-shot-2.jpg" download="cummins-conexpo-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-3.jpg" alt="Cummins ConExpo, image 4" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-conexpo" data-src="/media/images/cummins-conexpo-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins ConExpo, image 4"><img src="/media/images/cummins-conexpo-shot-3.jpg" alt="Cummins ConExpo, image 4" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-conexpo-shot-3.jpg" download="cummins-conexpo-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-4.jpg" alt="Cummins ConExpo, image 5" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-conexpo" data-src="/media/images/cummins-conexpo-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins ConExpo, image 5"><img src="/media/images/cummins-conexpo-shot-4.jpg" alt="Cummins ConExpo, image 5" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-conexpo-shot-4.jpg" download="cummins-conexpo-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-5.jpg" alt="Cummins ConExpo, image 6" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-conexpo" data-src="/media/images/cummins-conexpo-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins ConExpo, image 6"><img src="/media/images/cummins-conexpo-shot-5.jpg" alt="Cummins ConExpo, image 6" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-conexpo-shot-5.jpg" download="cummins-conexpo-shot-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-6.jpg" alt="Cummins ConExpo, image 7" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-conexpo" data-src="/media/images/cummins-conexpo-shot-6.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins ConExpo, image 7"><img src="/media/images/cummins-conexpo-shot-6.jpg" alt="Cummins ConExpo, image 7" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-conexpo-shot-6.jpg" download="cummins-conexpo-shot-6.jpg">Download</a>
@@ -1093,49 +1130,49 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/iaa.jpg" alt="Cummins IAA, image 1" width="1411" height="794" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-iaa" data-src="/media/images/iaa.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins IAA, image 1"><img src="/media/images/iaa.jpg" alt="Cummins IAA, image 1" width="1411" height="794" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/iaa.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/iaa.jpg" download="iaa.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-1.jpg" alt="Cummins IAA, image 2" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-iaa" data-src="/media/images/cummins-iaa-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins IAA, image 2"><img src="/media/images/cummins-iaa-shot-1.jpg" alt="Cummins IAA, image 2" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-iaa-shot-1.jpg" download="cummins-iaa-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-2.jpg" alt="Cummins IAA, image 3" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-iaa" data-src="/media/images/cummins-iaa-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins IAA, image 3"><img src="/media/images/cummins-iaa-shot-2.jpg" alt="Cummins IAA, image 3" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-iaa-shot-2.jpg" download="cummins-iaa-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-3.jpg" alt="Cummins IAA, image 4" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-iaa" data-src="/media/images/cummins-iaa-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins IAA, image 4"><img src="/media/images/cummins-iaa-shot-3.jpg" alt="Cummins IAA, image 4" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-iaa-shot-3.jpg" download="cummins-iaa-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-4.jpg" alt="Cummins IAA, image 5" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-iaa" data-src="/media/images/cummins-iaa-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins IAA, image 5"><img src="/media/images/cummins-iaa-shot-4.jpg" alt="Cummins IAA, image 5" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-iaa-shot-4.jpg" download="cummins-iaa-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-5.jpg" alt="Cummins IAA, image 6" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-iaa" data-src="/media/images/cummins-iaa-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins IAA, image 6"><img src="/media/images/cummins-iaa-shot-5.jpg" alt="Cummins IAA, image 6" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-iaa-shot-5.jpg" download="cummins-iaa-shot-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-6.jpg" alt="Cummins IAA, image 7" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-cummins-iaa" data-src="/media/images/cummins-iaa-shot-6.jpg" data-type="image" data-caption="" aria-label="View larger: Cummins IAA, image 7"><img src="/media/images/cummins-iaa-shot-6.jpg" alt="Cummins IAA, image 7" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/cummins-iaa-shot-6.jpg" download="cummins-iaa-shot-6.jpg">Download</a>
@@ -1163,42 +1200,42 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/andersen-vr-showroom-shot-1.jpg" alt="Andersen Windows VR Showroom, image 1" width="1728" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-andersen-vr-showroom" data-src="/media/images/andersen-vr-showroom-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Andersen Windows VR Showroom, image 1"><img src="/media/images/andersen-vr-showroom-shot-1.jpg" alt="Andersen Windows VR Showroom, image 1" width="1728" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/andersen-vr-showroom-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/andersen-vr-showroom-shot-1.jpg" download="andersen-vr-showroom-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/andersen-vr-showroom-shot-2.jpg" alt="Andersen Windows VR Showroom, image 2" width="1728" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-andersen-vr-showroom" data-src="/media/images/andersen-vr-showroom-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Andersen Windows VR Showroom, image 2"><img src="/media/images/andersen-vr-showroom-shot-2.jpg" alt="Andersen Windows VR Showroom, image 2" width="1728" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/andersen-vr-showroom-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/andersen-vr-showroom-shot-2.jpg" download="andersen-vr-showroom-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/andersen-vr-showroom-shot-3.jpg" alt="Andersen Windows VR Showroom, image 3" width="1728" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-andersen-vr-showroom" data-src="/media/images/andersen-vr-showroom-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Andersen Windows VR Showroom, image 3"><img src="/media/images/andersen-vr-showroom-shot-3.jpg" alt="Andersen Windows VR Showroom, image 3" width="1728" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/andersen-vr-showroom-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/andersen-vr-showroom-shot-3.jpg" download="andersen-vr-showroom-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/andersen-vr-showroom-shot-4.jpg" alt="Andersen Windows VR Showroom, image 4" width="1728" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-andersen-vr-showroom" data-src="/media/images/andersen-vr-showroom-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Andersen Windows VR Showroom, image 4"><img src="/media/images/andersen-vr-showroom-shot-4.jpg" alt="Andersen Windows VR Showroom, image 4" width="1728" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/andersen-vr-showroom-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/andersen-vr-showroom-shot-4.jpg" download="andersen-vr-showroom-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/andersen-vr-showroom-shot-5.jpg" alt="Andersen Windows VR Showroom, image 5" width="1728" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-andersen-vr-showroom" data-src="/media/images/andersen-vr-showroom-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Andersen Windows VR Showroom, image 5"><img src="/media/images/andersen-vr-showroom-shot-5.jpg" alt="Andersen Windows VR Showroom, image 5" width="1728" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/andersen-vr-showroom-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/andersen-vr-showroom-shot-5.jpg" download="andersen-vr-showroom-shot-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/andersen-vr-showroom-shot-6.jpg" alt="Andersen Windows VR Showroom, image 6" width="1728" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-andersen-vr-showroom" data-src="/media/images/andersen-vr-showroom-shot-6.jpg" data-type="image" data-caption="" aria-label="View larger: Andersen Windows VR Showroom, image 6"><img src="/media/images/andersen-vr-showroom-shot-6.jpg" alt="Andersen Windows VR Showroom, image 6" width="1728" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/andersen-vr-showroom-shot-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/andersen-vr-showroom-shot-6.jpg" download="andersen-vr-showroom-shot-6.jpg">Download</a>
@@ -1206,6 +1243,64 @@
           </figure>
         </div></section>
       <p class="case-more"><a href="https://portfolio.alohateresa.com/work/andersen-vr-showroom/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
+    </div>
+  </template>
+  <template id="case-glossi-virtual-photo-studio" data-kicker="Glossi · Glossi">
+    <div class="case-media"><video src="/media/videos/glossi-virtual-photo-studio.mp4" poster="/media/posters/glossi-virtual-photo-studio.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="1247776216" data-title="Glossi Virtual Photo Studio Platform">Play full video</button></div>
+    <div class="case-body">
+      <div class="case-intro">
+        <h2 id="case-title">Virtual Photo Studio Platform</h2>
+        <p class="lede">Engineering leadership for a browser-based virtual photo studio: product teams upload a 3D model and shoot stills and video, rendered in real time by Unreal Engine 5 in the cloud.</p>
+      </div>
+      <section class="copy-box copy-only">
+        <div class="copy-head">
+          <h3>Project summary</h3>
+          <button class="button primary small" type="button" data-copy-text="copy-glossi-virtual-photo-studio" data-done="Copied">Copy summary</button>
+        </div>
+        <div class="copy-block" id="copy-glossi-virtual-photo-studio" data-join="line"><p>Glossi: Virtual Photo Studio Platform</p><p>Glossi · Engineering Manager, hands-on developer</p><p>Engineering leadership for a browser-based virtual photo studio: product teams upload a 3D model and shoot stills and video, rendered in real time by Unreal Engine 5 in the cloud.</p><p>Results: Cut monthly AWS costs by $3K (38%). Significantly fewer deployment issues and less downtime for a team of 11.</p><p>Platform: Web, Cloud-streamed Unreal Engine 5</p><p>Tech: React, Next.js, GraphQL, MongoDB, AWS, Unreal Engine 5</p><p>Video: https://vimeo.com/1247776216</p></div>
+      </section>
+      <dl class="facts"><div><dt>Built at</dt><dd>Glossi</dd></div><div><dt>Role</dt><dd>Engineering Manager, hands-on developer</dd></div><div><dt>Platform</dt><dd>Web, Cloud-streamed Unreal Engine 5</dd></div><div><dt>Tech</dt><dd>React, Next.js, GraphQL, MongoDB, AWS, Unreal Engine 5</dd></div></dl>
+      <section><h3>The challenge</h3><p>A team of 11 engineers, QA, 3D artists and front-end contractors was shipping without shared engineering standards, which showed up as deployment issues and downtime, on infrastructure that was always on and expensive.</p></section>
+      <section><h3>What I built</h3><ul><li>Introduced engineering standards where there were none: Git workflows, branching strategy, pull requests and ticketing, across GitHub and AWS CodeCommit.</li><li>Ran Unreal Engine 5 on AWS cloud instances streamed to the browser with Pixel Streaming, and moved them from always-on to on-demand auto-scaling with shared spare capacity, cutting cold-boot waits from 45 minutes to 4.</li><li>Led the platform's &quot;2.0&quot; rebuild, known that way because it replaced everything: consolidated two platforms into one AWS pipeline, ported Unreal Blueprints to C++, moved assets to S3 and retired two paid third-party services.</li><li>Stayed hands-on as a developer while acting as the engineering liaison between departments, users and stakeholders.</li></ul></section>
+      <section><h3>Results</h3><ul><li>Cut monthly AWS costs by $3K (38%).</li><li>Significantly fewer deployment issues and less downtime for a team of 11.</li></ul></section>
+      <section><h3>Images</h3><div class="case-gallery">
+          <figure class="shot">
+            <button class="zoom" type="button" data-zoom="case-glossi-virtual-photo-studio" data-src="/media/images/glossi-virtual-photo-studio-1.jpg" data-type="image" data-caption="" aria-label="View larger: Glossi Virtual Photo Studio Platform, image 1"><img src="/media/images/glossi-virtual-photo-studio-1.jpg" alt="Glossi Virtual Photo Studio Platform, image 1" width="1920" height="954" loading="lazy"></button>
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/glossi-virtual-photo-studio-1.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/glossi-virtual-photo-studio-1.jpg" download="glossi-virtual-photo-studio-1.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <button class="zoom" type="button" data-zoom="case-glossi-virtual-photo-studio" data-src="/media/images/glossi-virtual-photo-studio-2.jpg" data-type="image" data-caption="" aria-label="View larger: Glossi Virtual Photo Studio Platform, image 2"><img src="/media/images/glossi-virtual-photo-studio-2.jpg" alt="Glossi Virtual Photo Studio Platform, image 2" width="1920" height="954" loading="lazy"></button>
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/glossi-virtual-photo-studio-2.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/glossi-virtual-photo-studio-2.jpg" download="glossi-virtual-photo-studio-2.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <button class="zoom" type="button" data-zoom="case-glossi-virtual-photo-studio" data-src="/media/images/glossi-virtual-photo-studio-3.jpg" data-type="image" data-caption="" aria-label="View larger: Glossi Virtual Photo Studio Platform, image 3"><img src="/media/images/glossi-virtual-photo-studio-3.jpg" alt="Glossi Virtual Photo Studio Platform, image 3" width="1920" height="954" loading="lazy"></button>
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/glossi-virtual-photo-studio-3.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/glossi-virtual-photo-studio-3.jpg" download="glossi-virtual-photo-studio-3.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <button class="zoom" type="button" data-zoom="case-glossi-virtual-photo-studio" data-src="/media/images/glossi-virtual-photo-studio-4.jpg" data-type="image" data-caption="" aria-label="View larger: Glossi Virtual Photo Studio Platform, image 4"><img src="/media/images/glossi-virtual-photo-studio-4.jpg" alt="Glossi Virtual Photo Studio Platform, image 4" width="1920" height="954" loading="lazy"></button>
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/glossi-virtual-photo-studio-4.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/glossi-virtual-photo-studio-4.jpg" download="glossi-virtual-photo-studio-4.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <button class="zoom" type="button" data-zoom="case-glossi-virtual-photo-studio" data-src="/media/images/glossi-virtual-photo-studio-5.jpg" data-type="image" data-caption="" aria-label="View larger: Glossi Virtual Photo Studio Platform, image 5"><img src="/media/images/glossi-virtual-photo-studio-5.jpg" alt="Glossi Virtual Photo Studio Platform, image 5" width="1920" height="954" loading="lazy"></button>
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/glossi-virtual-photo-studio-5.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/glossi-virtual-photo-studio-5.jpg" download="glossi-virtual-photo-studio-5.jpg">Download</a>
+            </div>
+          </figure>
+        </div></section>
+      <p class="case-more"><a href="https://portfolio.alohateresa.com/work/glossi-virtual-photo-studio/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
     </div>
   </template>
   <template id="case-valent-biosciences" data-kicker="Valent BioSciences · Inhance Digital">
@@ -1226,42 +1321,42 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/valent.JPG" alt="Valent BioSciences Mosquito and Zika Awareness, image 1" width="1108" height="808" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-valent-biosciences" data-src="/media/images/valent.JPG" data-type="image" data-caption="" aria-label="View larger: Valent BioSciences Mosquito and Zika Awareness, image 1"><img src="/media/images/valent.JPG" alt="Valent BioSciences Mosquito and Zika Awareness, image 1" width="1108" height="808" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/valent.JPG" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/valent.JPG" download="valent.JPG">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/valent-biosciences-shot-1.jpg" alt="Valent BioSciences Mosquito and Zika Awareness, image 2" width="1068" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-valent-biosciences" data-src="/media/images/valent-biosciences-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Valent BioSciences Mosquito and Zika Awareness, image 2"><img src="/media/images/valent-biosciences-shot-1.jpg" alt="Valent BioSciences Mosquito and Zika Awareness, image 2" width="1068" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/valent-biosciences-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/valent-biosciences-shot-1.jpg" download="valent-biosciences-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/valent-biosciences-shot-2.jpg" alt="Valent BioSciences Mosquito and Zika Awareness, image 3" width="1068" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-valent-biosciences" data-src="/media/images/valent-biosciences-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Valent BioSciences Mosquito and Zika Awareness, image 3"><img src="/media/images/valent-biosciences-shot-2.jpg" alt="Valent BioSciences Mosquito and Zika Awareness, image 3" width="1068" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/valent-biosciences-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/valent-biosciences-shot-2.jpg" download="valent-biosciences-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/valent-biosciences-shot-3.jpg" alt="Valent BioSciences Mosquito and Zika Awareness, image 4" width="1068" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-valent-biosciences" data-src="/media/images/valent-biosciences-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Valent BioSciences Mosquito and Zika Awareness, image 4"><img src="/media/images/valent-biosciences-shot-3.jpg" alt="Valent BioSciences Mosquito and Zika Awareness, image 4" width="1068" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/valent-biosciences-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/valent-biosciences-shot-3.jpg" download="valent-biosciences-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/valent-biosciences-shot-4.jpg" alt="Valent BioSciences Mosquito and Zika Awareness, image 5" width="1068" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-valent-biosciences" data-src="/media/images/valent-biosciences-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Valent BioSciences Mosquito and Zika Awareness, image 5"><img src="/media/images/valent-biosciences-shot-4.jpg" alt="Valent BioSciences Mosquito and Zika Awareness, image 5" width="1068" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/valent-biosciences-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/valent-biosciences-shot-4.jpg" download="valent-biosciences-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/valent-biosciences-shot-5.jpg" alt="Valent BioSciences Mosquito and Zika Awareness, image 6" width="1068" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-valent-biosciences" data-src="/media/images/valent-biosciences-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Valent BioSciences Mosquito and Zika Awareness, image 6"><img src="/media/images/valent-biosciences-shot-5.jpg" alt="Valent BioSciences Mosquito and Zika Awareness, image 6" width="1068" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/valent-biosciences-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/valent-biosciences-shot-5.jpg" download="valent-biosciences-shot-5.jpg">Download</a>
@@ -1289,42 +1384,42 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/ibm-ripple-effect-shot-1.jpg" alt="IBM Ripple Effect, image 1" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-ripple-effect" data-src="/media/images/ibm-ripple-effect-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Ripple Effect, image 1"><img src="/media/images/ibm-ripple-effect-shot-1.jpg" alt="IBM Ripple Effect, image 1" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-ripple-effect-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-ripple-effect-shot-1.jpg" download="ibm-ripple-effect-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-ripple-effect-shot-2.jpg" alt="IBM Ripple Effect, image 2" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-ripple-effect" data-src="/media/images/ibm-ripple-effect-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Ripple Effect, image 2"><img src="/media/images/ibm-ripple-effect-shot-2.jpg" alt="IBM Ripple Effect, image 2" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-ripple-effect-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-ripple-effect-shot-2.jpg" download="ibm-ripple-effect-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-ripple-effect-shot-3.jpg" alt="IBM Ripple Effect, image 3" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-ripple-effect" data-src="/media/images/ibm-ripple-effect-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Ripple Effect, image 3"><img src="/media/images/ibm-ripple-effect-shot-3.jpg" alt="IBM Ripple Effect, image 3" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-ripple-effect-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-ripple-effect-shot-3.jpg" download="ibm-ripple-effect-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-ripple-effect-shot-4.jpg" alt="IBM Ripple Effect, image 4" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-ripple-effect" data-src="/media/images/ibm-ripple-effect-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Ripple Effect, image 4"><img src="/media/images/ibm-ripple-effect-shot-4.jpg" alt="IBM Ripple Effect, image 4" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-ripple-effect-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-ripple-effect-shot-4.jpg" download="ibm-ripple-effect-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-ripple-effect-shot-5.jpg" alt="IBM Ripple Effect, image 5" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-ripple-effect" data-src="/media/images/ibm-ripple-effect-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Ripple Effect, image 5"><img src="/media/images/ibm-ripple-effect-shot-5.jpg" alt="IBM Ripple Effect, image 5" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-ripple-effect-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-ripple-effect-shot-5.jpg" download="ibm-ripple-effect-shot-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-ripple-effect-shot-6.jpg" alt="IBM Ripple Effect, image 6" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-ripple-effect" data-src="/media/images/ibm-ripple-effect-shot-6.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Ripple Effect, image 6"><img src="/media/images/ibm-ripple-effect-shot-6.jpg" alt="IBM Ripple Effect, image 6" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-ripple-effect-shot-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-ripple-effect-shot-6.jpg" download="ibm-ripple-effect-shot-6.jpg">Download</a>
@@ -1352,35 +1447,35 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/ibm-think-city-shot-1.jpg" alt="IBM Think City, image 1" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-think-city" data-src="/media/images/ibm-think-city-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Think City, image 1"><img src="/media/images/ibm-think-city-shot-1.jpg" alt="IBM Think City, image 1" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-think-city-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-think-city-shot-1.jpg" download="ibm-think-city-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-think-city-shot-2.jpg" alt="IBM Think City, image 2" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-think-city" data-src="/media/images/ibm-think-city-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Think City, image 2"><img src="/media/images/ibm-think-city-shot-2.jpg" alt="IBM Think City, image 2" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-think-city-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-think-city-shot-2.jpg" download="ibm-think-city-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-think-city-shot-3.jpg" alt="IBM Think City, image 3" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-think-city" data-src="/media/images/ibm-think-city-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Think City, image 3"><img src="/media/images/ibm-think-city-shot-3.jpg" alt="IBM Think City, image 3" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-think-city-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-think-city-shot-3.jpg" download="ibm-think-city-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-think-city-shot-4.jpg" alt="IBM Think City, image 4" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-think-city" data-src="/media/images/ibm-think-city-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Think City, image 4"><img src="/media/images/ibm-think-city-shot-4.jpg" alt="IBM Think City, image 4" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-think-city-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-think-city-shot-4.jpg" download="ibm-think-city-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-think-city-shot-5.jpg" alt="IBM Think City, image 5" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-think-city" data-src="/media/images/ibm-think-city-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Think City, image 5"><img src="/media/images/ibm-think-city-shot-5.jpg" alt="IBM Think City, image 5" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-think-city-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-think-city-shot-5.jpg" download="ibm-think-city-shot-5.jpg">Download</a>
@@ -1408,42 +1503,42 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/ibm-quantum-shot-1.jpg" alt="IBM Quantum, image 1" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-quantum" data-src="/media/images/ibm-quantum-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Quantum, image 1"><img src="/media/images/ibm-quantum-shot-1.jpg" alt="IBM Quantum, image 1" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-quantum-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-quantum-shot-1.jpg" download="ibm-quantum-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-quantum-shot-2.jpg" alt="IBM Quantum, image 2" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-quantum" data-src="/media/images/ibm-quantum-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Quantum, image 2"><img src="/media/images/ibm-quantum-shot-2.jpg" alt="IBM Quantum, image 2" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-quantum-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-quantum-shot-2.jpg" download="ibm-quantum-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-quantum-shot-3.jpg" alt="IBM Quantum, image 3" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-quantum" data-src="/media/images/ibm-quantum-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Quantum, image 3"><img src="/media/images/ibm-quantum-shot-3.jpg" alt="IBM Quantum, image 3" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-quantum-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-quantum-shot-3.jpg" download="ibm-quantum-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-quantum-shot-4.jpg" alt="IBM Quantum, image 4" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-quantum" data-src="/media/images/ibm-quantum-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Quantum, image 4"><img src="/media/images/ibm-quantum-shot-4.jpg" alt="IBM Quantum, image 4" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-quantum-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-quantum-shot-4.jpg" download="ibm-quantum-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-quantum-shot-5.jpg" alt="IBM Quantum, image 5" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-quantum" data-src="/media/images/ibm-quantum-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Quantum, image 5"><img src="/media/images/ibm-quantum-shot-5.jpg" alt="IBM Quantum, image 5" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-quantum-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-quantum-shot-5.jpg" download="ibm-quantum-shot-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/ibm-quantum-shot-6.jpg" alt="IBM Quantum, image 6" width="1280" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-ibm-quantum" data-src="/media/images/ibm-quantum-shot-6.jpg" data-type="image" data-caption="" aria-label="View larger: IBM Quantum, image 6"><img src="/media/images/ibm-quantum-shot-6.jpg" alt="IBM Quantum, image 6" width="1280" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/ibm-quantum-shot-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/ibm-quantum-shot-6.jpg" download="ibm-quantum-shot-6.jpg">Download</a>
@@ -1471,35 +1566,35 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/adobe-platinum-club-shot-1.jpg" alt="Adobe Platinum Club, image 1" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-adobe-platinum-club" data-src="/media/images/adobe-platinum-club-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Adobe Platinum Club, image 1"><img src="/media/images/adobe-platinum-club-shot-1.jpg" alt="Adobe Platinum Club, image 1" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/adobe-platinum-club-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/adobe-platinum-club-shot-1.jpg" download="adobe-platinum-club-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/adobe-platinum-club-shot-2.jpg" alt="Adobe Platinum Club, image 2" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-adobe-platinum-club" data-src="/media/images/adobe-platinum-club-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Adobe Platinum Club, image 2"><img src="/media/images/adobe-platinum-club-shot-2.jpg" alt="Adobe Platinum Club, image 2" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/adobe-platinum-club-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/adobe-platinum-club-shot-2.jpg" download="adobe-platinum-club-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/adobe-platinum-club-shot-3.jpg" alt="Adobe Platinum Club, image 3" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-adobe-platinum-club" data-src="/media/images/adobe-platinum-club-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Adobe Platinum Club, image 3"><img src="/media/images/adobe-platinum-club-shot-3.jpg" alt="Adobe Platinum Club, image 3" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/adobe-platinum-club-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/adobe-platinum-club-shot-3.jpg" download="adobe-platinum-club-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/adobe-platinum-club-shot-4.jpg" alt="Adobe Platinum Club, image 4" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-adobe-platinum-club" data-src="/media/images/adobe-platinum-club-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Adobe Platinum Club, image 4"><img src="/media/images/adobe-platinum-club-shot-4.jpg" alt="Adobe Platinum Club, image 4" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/adobe-platinum-club-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/adobe-platinum-club-shot-4.jpg" download="adobe-platinum-club-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/adobe-platinum-club-shot-5.jpg" alt="Adobe Platinum Club, image 5" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-adobe-platinum-club" data-src="/media/images/adobe-platinum-club-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Adobe Platinum Club, image 5"><img src="/media/images/adobe-platinum-club-shot-5.jpg" alt="Adobe Platinum Club, image 5" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/adobe-platinum-club-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/adobe-platinum-club-shot-5.jpg" download="adobe-platinum-club-shot-5.jpg">Download</a>
@@ -1527,42 +1622,42 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/nissan-next-lineup-shot-1.jpg" alt="Nissan NEXT Lineup, image 1" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-nissan-next-lineup" data-src="/media/images/nissan-next-lineup-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Nissan NEXT Lineup, image 1"><img src="/media/images/nissan-next-lineup-shot-1.jpg" alt="Nissan NEXT Lineup, image 1" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/nissan-next-lineup-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/nissan-next-lineup-shot-1.jpg" download="nissan-next-lineup-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/nissan-next-lineup-shot-2.jpg" alt="Nissan NEXT Lineup, image 2" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-nissan-next-lineup" data-src="/media/images/nissan-next-lineup-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Nissan NEXT Lineup, image 2"><img src="/media/images/nissan-next-lineup-shot-2.jpg" alt="Nissan NEXT Lineup, image 2" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/nissan-next-lineup-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/nissan-next-lineup-shot-2.jpg" download="nissan-next-lineup-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/nissan-next-lineup-shot-3.jpg" alt="Nissan NEXT Lineup, image 3" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-nissan-next-lineup" data-src="/media/images/nissan-next-lineup-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Nissan NEXT Lineup, image 3"><img src="/media/images/nissan-next-lineup-shot-3.jpg" alt="Nissan NEXT Lineup, image 3" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/nissan-next-lineup-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/nissan-next-lineup-shot-3.jpg" download="nissan-next-lineup-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/nissan-next-lineup-shot-4.jpg" alt="Nissan NEXT Lineup, image 4" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-nissan-next-lineup" data-src="/media/images/nissan-next-lineup-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Nissan NEXT Lineup, image 4"><img src="/media/images/nissan-next-lineup-shot-4.jpg" alt="Nissan NEXT Lineup, image 4" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/nissan-next-lineup-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/nissan-next-lineup-shot-4.jpg" download="nissan-next-lineup-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/nissan-next-lineup-shot-5.jpg" alt="Nissan NEXT Lineup, image 5" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-nissan-next-lineup" data-src="/media/images/nissan-next-lineup-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Nissan NEXT Lineup, image 5"><img src="/media/images/nissan-next-lineup-shot-5.jpg" alt="Nissan NEXT Lineup, image 5" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/nissan-next-lineup-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/nissan-next-lineup-shot-5.jpg" download="nissan-next-lineup-shot-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/nissan-next-lineup-shot-6.jpg" alt="Nissan NEXT Lineup, image 6" width="1920" height="1080" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-nissan-next-lineup" data-src="/media/images/nissan-next-lineup-shot-6.jpg" data-type="image" data-caption="" aria-label="View larger: Nissan NEXT Lineup, image 6"><img src="/media/images/nissan-next-lineup-shot-6.jpg" alt="Nissan NEXT Lineup, image 6" width="1920" height="1080" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/nissan-next-lineup-shot-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/nissan-next-lineup-shot-6.jpg" download="nissan-next-lineup-shot-6.jpg">Download</a>
@@ -1590,49 +1685,49 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/baxter_prisma.jpg" alt="Baxter Prismaflex, image 1" width="1027" height="768" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-prismaflex" data-src="/media/images/baxter_prisma.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Prismaflex, image 1"><img src="/media/images/baxter_prisma.jpg" alt="Baxter Prismaflex, image 1" width="1027" height="768" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter_prisma.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter_prisma.jpg" download="baxter_prisma.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-prismaflex-shot-1.jpg" alt="Baxter Prismaflex, image 2" width="968" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-prismaflex" data-src="/media/images/baxter-prismaflex-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Prismaflex, image 2"><img src="/media/images/baxter-prismaflex-shot-1.jpg" alt="Baxter Prismaflex, image 2" width="968" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-prismaflex-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-prismaflex-shot-1.jpg" download="baxter-prismaflex-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-prismaflex-shot-2.jpg" alt="Baxter Prismaflex, image 3" width="968" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-prismaflex" data-src="/media/images/baxter-prismaflex-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Prismaflex, image 3"><img src="/media/images/baxter-prismaflex-shot-2.jpg" alt="Baxter Prismaflex, image 3" width="968" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-prismaflex-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-prismaflex-shot-2.jpg" download="baxter-prismaflex-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-prismaflex-shot-3.jpg" alt="Baxter Prismaflex, image 4" width="968" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-prismaflex" data-src="/media/images/baxter-prismaflex-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Prismaflex, image 4"><img src="/media/images/baxter-prismaflex-shot-3.jpg" alt="Baxter Prismaflex, image 4" width="968" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-prismaflex-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-prismaflex-shot-3.jpg" download="baxter-prismaflex-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-prismaflex-shot-4.jpg" alt="Baxter Prismaflex, image 5" width="968" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-prismaflex" data-src="/media/images/baxter-prismaflex-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Prismaflex, image 5"><img src="/media/images/baxter-prismaflex-shot-4.jpg" alt="Baxter Prismaflex, image 5" width="968" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-prismaflex-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-prismaflex-shot-4.jpg" download="baxter-prismaflex-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-prismaflex-shot-5.jpg" alt="Baxter Prismaflex, image 6" width="968" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-prismaflex" data-src="/media/images/baxter-prismaflex-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Prismaflex, image 6"><img src="/media/images/baxter-prismaflex-shot-5.jpg" alt="Baxter Prismaflex, image 6" width="968" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-prismaflex-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-prismaflex-shot-5.jpg" download="baxter-prismaflex-shot-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-prismaflex-shot-6.jpg" alt="Baxter Prismaflex, image 7" width="968" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-prismaflex" data-src="/media/images/baxter-prismaflex-shot-6.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Prismaflex, image 7"><img src="/media/images/baxter-prismaflex-shot-6.jpg" alt="Baxter Prismaflex, image 7" width="968" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-prismaflex-shot-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-prismaflex-shot-6.jpg" download="baxter-prismaflex-shot-6.jpg">Download</a>
@@ -1660,49 +1755,49 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/baxter_journey.JPG" alt="Baxter Patient Journey, image 1" width="578" height="769" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-patient-journey" data-src="/media/images/baxter_journey.JPG" data-type="image" data-caption="" aria-label="View larger: Baxter Patient Journey, image 1"><img src="/media/images/baxter_journey.JPG" alt="Baxter Patient Journey, image 1" width="578" height="769" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter_journey.JPG" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter_journey.JPG" download="baxter_journey.JPG">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-patient-journey-shot-1.jpg" alt="Baxter Patient Journey, image 2" width="540" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-patient-journey" data-src="/media/images/baxter-patient-journey-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Patient Journey, image 2"><img src="/media/images/baxter-patient-journey-shot-1.jpg" alt="Baxter Patient Journey, image 2" width="540" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-patient-journey-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-patient-journey-shot-1.jpg" download="baxter-patient-journey-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-patient-journey-shot-2.jpg" alt="Baxter Patient Journey, image 3" width="540" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-patient-journey" data-src="/media/images/baxter-patient-journey-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Patient Journey, image 3"><img src="/media/images/baxter-patient-journey-shot-2.jpg" alt="Baxter Patient Journey, image 3" width="540" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-patient-journey-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-patient-journey-shot-2.jpg" download="baxter-patient-journey-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-patient-journey-shot-3.jpg" alt="Baxter Patient Journey, image 4" width="540" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-patient-journey" data-src="/media/images/baxter-patient-journey-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Patient Journey, image 4"><img src="/media/images/baxter-patient-journey-shot-3.jpg" alt="Baxter Patient Journey, image 4" width="540" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-patient-journey-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-patient-journey-shot-3.jpg" download="baxter-patient-journey-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-patient-journey-shot-4.jpg" alt="Baxter Patient Journey, image 5" width="540" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-patient-journey" data-src="/media/images/baxter-patient-journey-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Patient Journey, image 5"><img src="/media/images/baxter-patient-journey-shot-4.jpg" alt="Baxter Patient Journey, image 5" width="540" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-patient-journey-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-patient-journey-shot-4.jpg" download="baxter-patient-journey-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-patient-journey-shot-5.jpg" alt="Baxter Patient Journey, image 6" width="540" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-patient-journey" data-src="/media/images/baxter-patient-journey-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Patient Journey, image 6"><img src="/media/images/baxter-patient-journey-shot-5.jpg" alt="Baxter Patient Journey, image 6" width="540" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-patient-journey-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-patient-journey-shot-5.jpg" download="baxter-patient-journey-shot-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/baxter-patient-journey-shot-6.jpg" alt="Baxter Patient Journey, image 7" width="540" height="720" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-baxter-patient-journey" data-src="/media/images/baxter-patient-journey-shot-6.jpg" data-type="image" data-caption="" aria-label="View larger: Baxter Patient Journey, image 7"><img src="/media/images/baxter-patient-journey-shot-6.jpg" alt="Baxter Patient Journey, image 7" width="540" height="720" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/baxter-patient-journey-shot-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/baxter-patient-journey-shot-6.jpg" download="baxter-patient-journey-shot-6.jpg">Download</a>
@@ -1730,42 +1825,42 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/aviall.jpg" alt="Boeing Aviall Interactive Display, image 1" width="1152" height="650" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-aviall-interactive-display" data-src="/media/images/aviall.jpg" data-type="image" data-caption="" aria-label="View larger: Boeing Aviall Interactive Display, image 1"><img src="/media/images/aviall.jpg" alt="Boeing Aviall Interactive Display, image 1" width="1152" height="650" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/aviall.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/aviall.jpg" download="aviall.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/aviall-interactive-display-shot-1.jpg" alt="Boeing Aviall Interactive Display, image 2" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-aviall-interactive-display" data-src="/media/images/aviall-interactive-display-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Boeing Aviall Interactive Display, image 2"><img src="/media/images/aviall-interactive-display-shot-1.jpg" alt="Boeing Aviall Interactive Display, image 2" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/aviall-interactive-display-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/aviall-interactive-display-shot-1.jpg" download="aviall-interactive-display-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/aviall-interactive-display-shot-2.jpg" alt="Boeing Aviall Interactive Display, image 3" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-aviall-interactive-display" data-src="/media/images/aviall-interactive-display-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Boeing Aviall Interactive Display, image 3"><img src="/media/images/aviall-interactive-display-shot-2.jpg" alt="Boeing Aviall Interactive Display, image 3" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/aviall-interactive-display-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/aviall-interactive-display-shot-2.jpg" download="aviall-interactive-display-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/aviall-interactive-display-shot-3.jpg" alt="Boeing Aviall Interactive Display, image 4" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-aviall-interactive-display" data-src="/media/images/aviall-interactive-display-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Boeing Aviall Interactive Display, image 4"><img src="/media/images/aviall-interactive-display-shot-3.jpg" alt="Boeing Aviall Interactive Display, image 4" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/aviall-interactive-display-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/aviall-interactive-display-shot-3.jpg" download="aviall-interactive-display-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/aviall-interactive-display-shot-4.jpg" alt="Boeing Aviall Interactive Display, image 5" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-aviall-interactive-display" data-src="/media/images/aviall-interactive-display-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Boeing Aviall Interactive Display, image 5"><img src="/media/images/aviall-interactive-display-shot-4.jpg" alt="Boeing Aviall Interactive Display, image 5" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/aviall-interactive-display-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/aviall-interactive-display-shot-4.jpg" download="aviall-interactive-display-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/aviall-interactive-display-shot-5.jpg" alt="Boeing Aviall Interactive Display, image 6" width="640" height="360" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-aviall-interactive-display" data-src="/media/images/aviall-interactive-display-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Boeing Aviall Interactive Display, image 6"><img src="/media/images/aviall-interactive-display-shot-5.jpg" alt="Boeing Aviall Interactive Display, image 6" width="640" height="360" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/aviall-interactive-display-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/aviall-interactive-display-shot-5.jpg" download="aviall-interactive-display-shot-5.jpg">Download</a>
@@ -1793,49 +1888,49 @@
       
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
-            <img src="/media/images/illumina.jpg" alt="Illumina MiniSeq Product Journey, image 1" width="1430" height="740" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-illumina-miniseq" data-src="/media/images/illumina.jpg" data-type="image" data-caption="" aria-label="View larger: Illumina MiniSeq Product Journey, image 1"><img src="/media/images/illumina.jpg" alt="Illumina MiniSeq Product Journey, image 1" width="1430" height="740" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/illumina.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/illumina.jpg" download="illumina.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/illumina-miniseq-shot-1.jpg" alt="Illumina MiniSeq Product Journey, image 2" width="1280" height="662" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-illumina-miniseq" data-src="/media/images/illumina-miniseq-shot-1.jpg" data-type="image" data-caption="" aria-label="View larger: Illumina MiniSeq Product Journey, image 2"><img src="/media/images/illumina-miniseq-shot-1.jpg" alt="Illumina MiniSeq Product Journey, image 2" width="1280" height="662" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/illumina-miniseq-shot-1.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/illumina-miniseq-shot-1.jpg" download="illumina-miniseq-shot-1.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/illumina-miniseq-shot-2.jpg" alt="Illumina MiniSeq Product Journey, image 3" width="1280" height="662" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-illumina-miniseq" data-src="/media/images/illumina-miniseq-shot-2.jpg" data-type="image" data-caption="" aria-label="View larger: Illumina MiniSeq Product Journey, image 3"><img src="/media/images/illumina-miniseq-shot-2.jpg" alt="Illumina MiniSeq Product Journey, image 3" width="1280" height="662" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/illumina-miniseq-shot-2.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/illumina-miniseq-shot-2.jpg" download="illumina-miniseq-shot-2.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/illumina-miniseq-shot-3.jpg" alt="Illumina MiniSeq Product Journey, image 4" width="1280" height="662" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-illumina-miniseq" data-src="/media/images/illumina-miniseq-shot-3.jpg" data-type="image" data-caption="" aria-label="View larger: Illumina MiniSeq Product Journey, image 4"><img src="/media/images/illumina-miniseq-shot-3.jpg" alt="Illumina MiniSeq Product Journey, image 4" width="1280" height="662" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/illumina-miniseq-shot-3.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/illumina-miniseq-shot-3.jpg" download="illumina-miniseq-shot-3.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/illumina-miniseq-shot-4.jpg" alt="Illumina MiniSeq Product Journey, image 5" width="1280" height="662" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-illumina-miniseq" data-src="/media/images/illumina-miniseq-shot-4.jpg" data-type="image" data-caption="" aria-label="View larger: Illumina MiniSeq Product Journey, image 5"><img src="/media/images/illumina-miniseq-shot-4.jpg" alt="Illumina MiniSeq Product Journey, image 5" width="1280" height="662" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/illumina-miniseq-shot-4.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/illumina-miniseq-shot-4.jpg" download="illumina-miniseq-shot-4.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/illumina-miniseq-shot-5.jpg" alt="Illumina MiniSeq Product Journey, image 6" width="1280" height="662" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-illumina-miniseq" data-src="/media/images/illumina-miniseq-shot-5.jpg" data-type="image" data-caption="" aria-label="View larger: Illumina MiniSeq Product Journey, image 6"><img src="/media/images/illumina-miniseq-shot-5.jpg" alt="Illumina MiniSeq Product Journey, image 6" width="1280" height="662" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/illumina-miniseq-shot-5.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/illumina-miniseq-shot-5.jpg" download="illumina-miniseq-shot-5.jpg">Download</a>
             </div>
           </figure>
           <figure class="shot">
-            <img src="/media/images/illumina-miniseq-shot-6.jpg" alt="Illumina MiniSeq Product Journey, image 7" width="1280" height="662" loading="lazy">
+            <button class="zoom" type="button" data-zoom="case-illumina-miniseq" data-src="/media/images/illumina-miniseq-shot-6.jpg" data-type="image" data-caption="" aria-label="View larger: Illumina MiniSeq Product Journey, image 7"><img src="/media/images/illumina-miniseq-shot-6.jpg" alt="Illumina MiniSeq Product Journey, image 7" width="1280" height="662" loading="lazy"></button>
             <div class="actions copy-only">
               <button class="button small" type="button" data-copy-img="/media/images/illumina-miniseq-shot-6.jpg" data-done="Copied">Copy image</button>
               <a class="button small" href="/media/images/illumina-miniseq-shot-6.jpg" download="illumina-miniseq-shot-6.jpg">Download</a>
@@ -1852,6 +1947,19 @@
       <button class="button small" type="button" id="player-close">Close</button>
     </div>
     <div class="player-frame" id="player-frame"></div>
+  </dialog>
+
+  <dialog class="viewer" id="viewer" aria-label="Photo viewer">
+    <div class="viewer-bar">
+      <p class="viewer-count" id="viewer-count"></p>
+      <button class="button small" type="button" id="viewer-close">Close</button>
+    </div>
+    <div class="viewer-stage" id="viewer-stage">
+      <button class="viewer-nav prev" type="button" id="viewer-prev" aria-label="Previous">‹</button>
+      <div class="viewer-media" id="viewer-media"></div>
+      <button class="viewer-nav next" type="button" id="viewer-next" aria-label="Next">›</button>
+    </div>
+    <p class="viewer-caption" id="viewer-caption"></p>
   </dialog>
 
   <p class="sr-only" id="status" aria-live="polite"></p>

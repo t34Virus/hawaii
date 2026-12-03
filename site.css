@@ -51,7 +51,15 @@ p { margin: 0; }
   padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
-.section { padding-block: clamp(48px, 7vw, 96px); border-top: 1px solid var(--line); }
+/* Sections: dividers run the full width of the screen (Teresa: "it's okay for the dividers to be end to end"), with
+   less empty space above each heading ("so much space between the divider and the text"). */
+.section { position: relative; padding-block: clamp(28px, 3.5vw, 48px); }
+.section::before {
+  content: ""; position: absolute; top: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  border-top: 1px solid var(--line);
+}
+/* The full-width dividers must never cause sideways scrolling (100vw includes a desktop scrollbar). */
+html, body { overflow-x: clip; }
 
 .skip { position: absolute; left: -999px; top: 8px; z-index: 20; }
 .skip:focus { left: 16px; background: var(--bg-raised); padding: 8px 12px; border-radius: 8px; }
@@ -124,7 +132,8 @@ html:not([data-copy="on"]) .copy-only { display: none !important; }
 }
 
 /* Hero */
-.hero { padding-block: clamp(56px, 10vw, 128px) clamp(48px, 7vw, 88px); display: grid; gap: 20px; }
+/* Less empty space above and below the top section (Teresa, 2026-12-03: "mostly the top section"). */
+.hero { padding-block: clamp(32px, 5vw, 64px) clamp(32px, 4vw, 48px); display: grid; gap: 20px; }
 
 /* Buttons */
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -162,17 +171,25 @@ html:not([data-copy="on"]) .copy-only { display: none !important; }
 .bio-text p { color: var(--blush); }
 
 /* Photos */
-/* Six photos: three across in two even rows, then two across, then one on phones. */
-.photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-@media (max-width: 900px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .photo-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Photos: four across on a laptop or wider (the headshot and STEM Conference, then EXCITE Camp, whose then-and-now
+   pair is two cards wide), two across on tablets, one on phones. Community stays three across. */
+.photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.photo-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .photo-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* The then-and-now pair spans two columns, beside the EXCITE talk photo. */
+.photo.wide { grid-column: span 2; }
+@media (max-width: 640px) { .photo.wide { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .photo-grid, .photo-grid.three { grid-template-columns: minmax(0, 1fr); } }
+/* Community's three cards go straight from three across to one, so none sits alone. */
+@media (max-width: 640px) { .photo-grid.three { grid-template-columns: minmax(0, 1fr); } }
 /* minmax(0, 1fr) keeps the 1600px photos from widening the card past its column in Chrome. */
 .photo { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; overflow: hidden; }
 .photo-frame { position: relative; aspect-ratio: 4 / 5; background: var(--bg-sunk); border-bottom: 1px solid var(--line); }
 .photo-frame img, .photo-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.photo figcaption { padding: 16px 18px 0; display: grid; gap: 8px; align-content: start; font-size: 0.92rem; }
+/* The same padding on every side of the caption, so it never sits on the card's edge when the copy buttons are hidden. */
+.photo figcaption { padding: 18px; display: grid; gap: 8px; align-content: start; font-size: 0.92rem; }
 .photo .meta { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.photo .actions { padding: 16px 18px 18px; }
+.photo .actions { padding: 0 18px 18px; }
 
 /* Work */
 .group { display: grid; gap: 20px; }
@@ -307,3 +324,53 @@ html.locked { overflow: hidden; }
   .button.small { padding: 10px 16px; }
   .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; }
 }
+
+/* Zoomable photos and clips: the whole image is the button. */
+.zoom { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: zoom-in; }
+.photo-frame .zoom { position: absolute; inset: 0; }
+.zoom:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.shot .zoom { border-radius: 10px; }
+
+/* Full-screen viewer: media centered, caption along the bottom, previous and next at the sides. */
+.viewer {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--text); overflow: hidden;
+}
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.viewer::backdrop { background: rgb(6 6 9 / 0.96); }
+.viewer-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+}
+.viewer-count { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.viewer-stage { position: relative; min-height: 0; }
+/* An absolutely placed box gives the media a definite height to fit inside, so tall photos never run off-screen. */
+.viewer-media { position: absolute; inset: 0 clamp(8px, 6vw, 72px); display: flex; align-items: center; justify-content: center; }
+.viewer-media img, .viewer-media video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+.viewer-nav {
+  /* Fixed to the screen's vertical middle, so the arrows stay put whatever the photo's shape or caption length. */
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgb(10 10 13 / 0.72); color: var(--text); font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.viewer-nav.prev { left: max(8px, env(safe-area-inset-left, 0px)); }
+.viewer-nav.next { right: max(8px, env(safe-area-inset-right, 0px)); }
+.viewer-nav:hover { border-color: var(--muted); }
+.viewer-caption {
+  max-width: 70ch; margin: 0 auto; text-align: center; color: var(--blush); font-size: 0.95rem;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.viewer-caption:empty { display: none; }
+
+/* Bio: the headshot beside the two bios (stacked); the headshot goes on top on narrow screens. */
+.bio-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 20px; align-items: start; }
+.bio-layout .bios { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 820px) {
+  .bio-layout { grid-template-columns: minmax(0, 1fr); }
+  .bio-photo { max-width: 420px; }
+}
+
+/* Hawaii roots: one section, three groups (EXCITE Camp, the STEM Conference, River of Life Mission). */
+.subgroups { display: grid; gap: clamp(36px, 5vw, 56px); }
+.subgroup { display: grid; gap: 16px; }
+.subgroup h3 { font-size: 1.2rem; }
