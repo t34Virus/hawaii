@@ -34,13 +34,19 @@ const imageSize = (path) => {
 };
 
 // The bio is third person so it can be pasted straight into a proposal or an introduction.
+// Teresa, 2026-12-02, chose "10+ years in software and nearly 8 years of interactive, 3D and VR work" as the accurate
+// count: Inhance Digital Nov 2015 to Nov 2019 (4 yrs), Spinifex Group Nov 2019 to Jan 2022 (2 yrs 2 mos), Glossi
+// Jul 2023 to Oct 2024 (Unreal Engine 3D, 1 yr 3 mos) and OLG Mar to Jul 2026 = about 7 years 9 months (Dec 2026).
+// Not "10+ years" of it: Olive AI and Bison (2022 to 2023) and Stride (2025 on) weren't interactive or 3D work.
+// Teresa, 2026-12-02: "I feel like it should open with my experience", then "The blurb is really long... we should
+// condense it." Experience first, then Hawaiʻi, then mentoring and leadership.
 const BIO_FULL = [
-  "Teresa grew up as an Army kid in Korea and North Carolina before finishing high school in Hawaiʻi. She graduated from McKinley High School in Honolulu and received a McKinley Scholarship Fund award for her first year at the University of Hawaiʻi at Mānoa, where she completed her core coursework. She then transferred to Hawaiʻi Pacific University to study Computer Science, trained at DevLeague, a Honolulu coding bootcamp, and won her first hackathon at Global Game Jam Honolulu.",
-  "Since 2015, Teresa has been a keynote speaker and mentor with Women in Technology, a program of the Kīhei-based Maui Economic Development Board that encourages women, people of color, and Hawaiʻi's youth toward science and technology. She gave the keynote at the 2016 Hawaii STEM Conference on Maui and spoke to 7th and 8th grade girls at EXCITE Camp on Oʻahu about how she got into tech: tinkering with her father and building her first website at 12.",
-  "That mentoring carries into her engineering work. She has managed a team of 11 engineers, QA testers, 3D artists, and front-end contractors, mentored junior developers, written onboarding training, and trained the presenters and staff who run the interactive installations she builds for clients including Gulfstream, HARMAN, and Cummins.",
+  "Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work, much of it at the experiential agencies Inhance Digital and Spinifex Group. She has built installations and VR and 3D experiences for Gulfstream, HARMAN, Cummins, and Andersen Windows, including a permanent installation for Gulfstream that she initiated.",
+  "A military dependent who finished high school in Hawaiʻi, Teresa graduated from McKinley High School in Honolulu, attended the University of Hawaiʻi at Mānoa with a McKinley Scholarship Fund award, and studied Computer Science at Hawaiʻi Pacific University. She trained at DevLeague, a Honolulu coding bootcamp, and won her first hackathon at Global Game Jam Honolulu.",
+  "Since 2015 she has mentored Hawaiʻi's students with the Kīhei-based Maui Economic Development Board's Women in Technology program, giving the keynote at the 2016 Hawaii STEM Conference on Maui and speaking to 7th and 8th grade girls at EXCITE Camp on Oʻahu. She has also managed a team of 11 and trains the staff who run the installations she builds.",
 ];
 const BIO_SHORT = [
-  "Teresa Nededog graduated from McKinley High School in Honolulu, attended the University of Hawaiʻi at Mānoa as a McKinley Scholarship Fund recipient, and studied Computer Science at Hawaiʻi Pacific University. Since 2015 she has mentored Hawaiʻi's students as a keynote speaker with the Maui Economic Development Board's Women in Technology program, including the keynote at the 2016 Hawaii STEM Conference on Maui.",
+  "Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work. A McKinley High School graduate, she attended the University of Hawaiʻi at Mānoa and studied Computer Science at Hawaiʻi Pacific University. Since 2015 she has mentored Hawaiʻi's students with the Maui Economic Development Board's Women in Technology program.",
 ];
 
 const PHOTOS = [
@@ -89,7 +95,13 @@ const PHOTOS = [
 
 // Teresa, 2026-12-02: "we worked with NOAA data on the FM Global project with the globe", used "to track the
 // weather, storms, ocean currents". The details are in its portfolio summary.
-const NOTES = { "fm-global-hacker-resilience": "Built with NOAA data" };
+// Teresa, 2026-12-02: "Gulfstream is a permanent installation I initiated."
+// Teresa, 2026-12-02: "Andersen VR is still in use as well."
+const NOTES = {
+  "fm-global-hacker-resilience": "Built with NOAA data",
+  "gulfstream-g400-g800-launch": "Permanent installation",
+  "andersen-vr-showroom": "Still in use",
+};
 
 // Teresa, 2026-12-02: "Put the installations on the top. Anything that required on-site installation should be
 // shown first. The Andersen VR, and Zika, mosquito project ... and the FM Global should be next."
@@ -194,7 +206,8 @@ const summaryLines = (p) => {
   // "Client: Title", or "Client · Title" when the title has its own colon (OLG's "Dream Generator: ...").
   const name = p.title.includes(":") ? p.client + " · " + p.title : p.client + ": " + p.title;
   const lines = [name, [p.madeAt, p.role].filter(Boolean).join(" · "), p.summary];
-  if (p.results?.length) lines.push("Results: " + p.results.join(" "));
+  // Results are first person on the portfolio ("I initiated"); a pasted summary reads in the third person.
+  if (p.results?.length) lines.push("Results: " + p.results.join(" ").replaceAll(" I initiated", " initiated by Teresa Nededog"));
   if (p.award) lines.push("Award: " + p.award);
   if (p.platform?.length) lines.push("Platform: " + p.platform.join(", "));
   if (p.tech?.length) lines.push("Tech: " + p.tech.join(", "));
@@ -345,7 +358,7 @@ const html = `<!doctype html>
     <section class="hero wrap" id="top">
       <p class="eyebrow">Creative technologist · Hawaiʻi roots</p>
       <h1>Teresa <span class="gradient-text">Nededog</span></h1>
-      <p class="lede">I'm a software engineer and creative technologist with Hawaiʻi roots. Since 2015 I've built interactive installations, VR showrooms and 3D experiences for audiences at CES, product launches and trade shows.</p>
+      <p class="lede">I'm a software engineer and creative technologist with Hawaiʻi roots: 10+ years in software and nearly 8 years of interactive, 3D and VR work. At the experiential agencies Inhance Digital and Spinifex Group, I built interactive installations, VR showrooms and 3D experiences for audiences at CES, product launches and trade shows.</p>
       <div class="actions">
         <a class="button primary" href="#work">See the work</a>
         <a class="button" href="#bio">Read my bio</a>
@@ -356,7 +369,7 @@ const html = `<!doctype html>
       <div class="section-head">
         <div>
           <p class="eyebrow">Bio</p>
-          <h2 id="bio-title">Hawaiʻi background and mentorship</h2>
+          <h2 id="bio-title">Experience, Hawaiʻi roots and mentorship</h2>
         </div>
         <p class="hint copy-only">Written in the third person, ready to paste into a proposal or an introduction.</p>
       </div>
