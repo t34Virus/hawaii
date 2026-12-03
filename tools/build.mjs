@@ -3,7 +3,7 @@
 // No em dashes or en dashes anywhere in the copy (Teresa's rule).
 import { readFileSync, writeFileSync, statSync } from "node:fs";
 
-const SITE = "https://maui.alohateresa.com";
+const SITE = "https://whois.alohateresa.com";
 const PORTFOLIO = "https://portfolio.alohateresa.com";
 const projects = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8"));
 
@@ -43,7 +43,7 @@ const imageSize = (path) => {
 // Teresa, 2026-12-02: "I feel like it should open with my experience", then "The blurb is really long... we should
 // condense it." Experience first, then Hawaiʻi, then mentoring and leadership.
 const BIO_FULL = [
-  "Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work. She has built installations and VR and 3D experiences for Gulfstream, HARMAN, Cummins, and Andersen Windows, including a permanent installation for Gulfstream that she initiated. She has led an engineering team of 11 and served as acting Head of Technology for 20+ enterprise clients at Spinifex Group. She writes the documentation and product guides for the installations she builds, trains the presenters and staff who run them hands-on, and provides ongoing support for the permanent ones.",
+  "Teresa Nededog brings 10+ years in software and nearly 8 years of interactive, 3D and VR work. She has built installations and VR and 3D experiences for Gulfstream, HARMAN, Cummins, and Andersen Windows, including a permanent installation for Gulfstream that she initiated. She has led an engineering team of 11 and served as acting Head of Technology for enterprise clients at Spinifex Group. She writes the documentation and product guides for the installations she builds, trains the presenters and staff who run them hands-on, and provides ongoing support for the permanent ones.",
   "A military dependent who finished high school in Hawaiʻi, Teresa graduated from McKinley High School in Honolulu, attended the University of Hawaiʻi at Mānoa with a McKinley Scholarship Fund award, and studied Computer Science at Hawaiʻi Pacific University. She trained at DevLeague, a Honolulu coding bootcamp, and won her first hackathon at Global Game Jam Honolulu.",
   "Since 2015 she has mentored Hawaiʻi's women and youth with the Kīhei-based Maui Economic Development Board's Women in Technology program, giving the keynote at the 2016 Hawaii STEM Conference on Maui and speaking to 7th and 8th grade girls at EXCITE Camp on Oʻahu. Committed to poverty alleviation and fighting addiction, she is a Volunteer Ambassador for the Los Angeles Mission and teams up with River of Life Mission in Downtown Honolulu when visiting Hawaiʻi.",
 ];
@@ -188,16 +188,24 @@ const onSite = ON_SITE.map(bySlug);
 const more = [...NEXT.map(bySlug), ...projects.filter((p) => !ON_SITE.includes(p.slug) && !NEXT.includes(p.slug))];
 const ordered = [...onSite, ...more];
 
-const bioCard = (id, title, paras) => `
-        <article class="card bio">
+// One bio card (Teresa, 2026-12-03): the Short bio shows first; "Full bio" slides the card open and fades the full text
+// in, and the button then reads "Short bio" to slide it back. The copy button follows whichever bio is showing.
+const bioText = (id, paras, hidden) =>
+  `<div class="bio-text" id="${id}"${hidden ? " hidden" : ""}>\n${paras.map((p) => `              <p>${esc(p)}</p>`).join("\n")}\n            </div>`;
+const bioPanel = () => `
+        <article class="card bio" id="bio-card" data-view="short" data-short-words="${words(BIO_SHORT)}" data-full-words="${words(BIO_FULL)}">
           <div class="bio-head">
-            <h3>${title}</h3>
-            <span class="count copy-only">${words(paras)} words</span>
+            <h3 id="bio-heading">Short bio</h3>
+            <span class="count copy-only" id="bio-count">${words(BIO_SHORT)} words</span>
           </div>
-          <div class="bio-text" id="${id}">
-${paras.map((p) => `            <p>${esc(p)}</p>`).join("\n")}
+          <div class="bio-stage" id="bio-stage">
+            ${bioText("bio-short", BIO_SHORT, false)}
+            ${bioText("bio-full", BIO_FULL, true)}
           </div>
-          <button class="button primary copy-only" type="button" data-copy-text="${id}" data-done="Copied">Copy ${title.toLowerCase()}</button>
+          <div class="bio-actions">
+            <button class="button spin-border" type="button" id="bio-toggle" aria-expanded="false" aria-controls="bio-stage">Full bio</button>
+            <button class="button primary copy-only" type="button" id="bio-copy" data-copy-text="bio-short" data-done="Copied">Copy short bio</button>
+          </div>
         </article>`;
 
 // Teresa, 2026-12-02: "Clicking on the photos should zoom into them, or reveal the carousel with the caption on the
@@ -474,7 +482,7 @@ const html = `<!doctype html>
       <div class="bio-layout">
         <div class="bio-photo">${photoCard(HEADSHOT, "cap-headshot", "headshot")}
         </div>
-        <div class="bios">${bioCard("bio-short", "Short bio", BIO_SHORT)}${bioCard("bio-full", "Full bio", BIO_FULL)}
+        <div class="bios">${bioPanel()}
         </div>
       </div>
     </section>

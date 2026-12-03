@@ -21,6 +21,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Anything marked hidden stays hidden, even when a class gives it a display (the bio texts, the viewer arrows). */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -374,3 +376,36 @@ html.locked { overflow: hidden; }
 .subgroups { display: grid; gap: clamp(36px, 5vw, 56px); }
 .subgroup { display: grid; gap: 16px; }
 .subgroup h3 { font-size: 1.2rem; }
+
+/* The bio card's Short/Full toggle: the card's height slides, and the new text fades in. */
+.bio-stage { width: 100%; overflow: hidden; transition: height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.bio-text { transition: opacity 0.4s ease 0.08s; }
+.bio-text.fading { opacity: 0; transition: none; }
+.bio-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .bio-stage, .bio-text { transition: none; } }
+
+/* Hover animation from the portfolio (Teresa, 2026-12-03, on the Full bio button): an outlined button gets a gradient
+   ring that turns slowly while hovered or focused. Hover effects apply only where a mouse can hover; on touch screens a
+   tap shows the ring while pressed. */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes spin-border { to { --spin: 360deg; } }
+:where(.spin-border) { position: relative; }
+.spin-border::after {
+  content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--spin), var(--pink), var(--blush), var(--blue), var(--blush), var(--pink));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0; transition: opacity 0.3s ease;
+  animation: spin-border 6s linear infinite paused;
+}
+.spin-border:focus-visible { border-color: transparent; }
+.spin-border:focus-visible::after { opacity: 1; animation-play-state: running; }
+@media (hover: hover) {
+  .spin-border:hover { border-color: transparent; }
+  .spin-border:hover::after { opacity: 1; animation-play-state: running; }
+}
+.spin-border:active { border-color: transparent; }
+.spin-border:active::after { opacity: 1; transition: none; }
+@media (prefers-reduced-motion: reduce) { .spin-border::after { animation: none; } }

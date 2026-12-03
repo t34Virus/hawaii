@@ -270,6 +270,71 @@
     if (Math.abs(dx) > 50 && vItems.length > 1) showItem(vAt + (dx < 0 ? 1 : -1));
   });
 
+  // ---------- Bio: Short bio first; "Full bio" slides the card open and fades the full text in ----------
+  const bioPanel = document.getElementById("bio-card");
+  if (bioPanel) {
+    const stage = document.getElementById("bio-stage");
+    const shortEl = document.getElementById("bio-short");
+    const fullEl = document.getElementById("bio-full");
+    const toggle = document.getElementById("bio-toggle");
+    const heading = document.getElementById("bio-heading");
+    const count = document.getElementById("bio-count");
+    const copyBtn = document.getElementById("bio-copy");
+    let busy = false;
+    const finish = () => {
+      stage.style.height = "";
+      busy = false;
+      // After sliding back to the short bio, make sure the card's top is on screen (phones can overshoot).
+      if (bioPanel.dataset.view === "short" && bioPanel.getBoundingClientRect().top < 0) {
+        bioPanel.scrollIntoView({ block: "start" });
+      }
+    };
+    const showBio = (full) => {
+      const from = full ? shortEl : fullEl;
+      const to = full ? fullEl : shortEl;
+      bioPanel.dataset.view = full ? "full" : "short";
+      heading.textContent = full ? "Full bio" : "Short bio";
+      toggle.textContent = full ? "Short bio" : "Full bio";
+      toggle.setAttribute("aria-expanded", full ? "true" : "false");
+      count.textContent = (full ? bioPanel.dataset.fullWords : bioPanel.dataset.shortWords) + " words";
+      copyBtn.dataset.copyText = to.id;
+      copyBtn.dataset.label = "";
+      copyBtn.textContent = full ? "Copy full bio" : "Copy short bio";
+      if (reduceMotion) {
+        from.hidden = true;
+        to.hidden = false;
+        return;
+      }
+      busy = true;
+      stage.style.height = stage.offsetHeight + "px"; // hold the current height
+      from.hidden = true;
+      to.hidden = false;
+      to.classList.add("fading");
+      const target = to.offsetHeight; // the new text's natural height
+      requestAnimationFrame(() => {
+        stage.style.height = target + "px"; // slide
+        to.classList.remove("fading"); // fade in
+      });
+      const onEnd = (e) => {
+        if (e.target !== stage || e.propertyName !== "height") return;
+        stage.removeEventListener("transitionend", onEnd);
+        finish();
+      };
+      stage.addEventListener("transitionend", onEnd);
+      setTimeout(() => {
+        stage.removeEventListener("transitionend", onEnd);
+        if (busy) finish();
+      }, 800);
+      // Going back to the short bio from far down the page: bring the card's top back into view.
+      if (!full && bioPanel.getBoundingClientRect().top < 0) {
+        bioPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+    toggle.addEventListener("click", () => {
+      if (!busy) showBio(bioPanel.dataset.view !== "full");
+    });
+  }
+
   // ---------- One handler for every button ----------
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("button, a");
