@@ -1,0 +1,573 @@
+[
+ {
+  "slug": "olg-dream-generator",
+  "client": "OLG",
+  "title": "Dream Generator: Generative AI Photo Kiosk",
+  "madeAt": "Contract for The Famous Group",
+  "summary": "A walk-up generative AI kiosk for Ontario Lottery and Gaming: guests pick the dreams that speak to them, pose for a photo, and get an AI-made portrait of themselves living that dream, to print or scan home.",
+  "role": "Full-Stack Engineer",
+  "platform": [
+   "Touchscreen kiosk (Windows)",
+   "Web moderator dashboard",
+   "Mobile share page"
+  ],
+  "tech": [
+   "NestJS",
+   "Nuxt 3",
+   "Vue 3",
+   "TypeScript",
+   "MongoDB",
+   "WebSockets",
+   "Keycloak",
+   "Google Cloud Storage",
+   "Gemini 2.5 Flash Image",
+   "Gemini 2.5 Flash-Lite",
+   "Gemini API",
+   "Jest"
+  ],
+  "challenge": "Turn generative AI into an in-person experience anyone could walk up to: in English or French, accessible, quick enough to hold a guest's attention, and with a person able to review what the AI makes before it goes out.",
+  "built": [
+   "The kiosk flow: language, sign-up, dream cards drawn from a configurable deck, camera capture, generation, review and share.",
+   "Prompts built from each guest's picks, generating 5 images per session (a batch of 4 plus an accessible variant) with Google Gemini, plus a direct Gemini API fallback for image generation.",
+   "A real-time moderator dashboard synced to the kiosk over WebSockets, with approval before results go out and a self-serve mode when no moderator is present.",
+   "A public share page reached by QR code, consent and data-retention notices, and a Windows installer that runs the kiosk full screen on the on-site PC."
+  ],
+  "howItWorks": [
+   {
+    "part": "The kiosk",
+    "detail": "A Nuxt 3 app (Vue 3 and TypeScript) walks each guest through language, sign-up, dream cards, camera, generation, review and share, in English or French. It runs full screen in Chrome's kiosk mode on an on-site Windows PC, set up by a PowerShell installer."
+   },
+   {
+    "part": "Dream cards and prompts",
+    "detail": "The cards come from a configurable deck in the platform's Experience Builder, in categories like Health and Wellness, City, Resort and Bucket List, each card with its own image and prompt fragment. A prompt template fills in each guest's picks, so the deck can change without a new release."
+   },
+   {
+    "part": "Generating the dream",
+    "detail": "A NestJS backend on Fastify takes the photo and starts two generations in parallel through the client's Google Gemini pipeline: Gemini 2.5 Flash-Lite turns the guest's picks into a detailed image prompt, and Gemini 2.5 Flash Image paints the guest into the dream, as a batch of 4 for the moderator to choose from plus an accessible variant. I added a direct call to the Gemini API (Gemini 2.5 Flash Image) that takes over if the pipeline fails, and Gemini 2.5 Flash-Lite writes the dream's caption through a three-step text prompt."
+   },
+   {
+    "part": "A person in the loop",
+    "detail": "Two WebSocket gateways connect the kiosk to a moderator dashboard that mirrors the guest's screen, helps fill in the form, and approves the result before it goes out. Moderators sign in through Keycloak (OIDC with PKCE). If no moderator is connected for 10 seconds, the kiosk switches itself to self-serve."
+   },
+   {
+    "part": "Taking it home",
+    "detail": "Each result gets a QR code that opens a public share page on the guest's phone, with the image to download and the caption to copy. Guests can also print it on the spot."
+   },
+   {
+    "part": "Consent built in",
+    "detail": "Consent and data-retention notices, the liability release and the full privacy policy, in English and French, are part of the flow rather than an afterthought."
+   }
+  ],
+  "poster": "/media/posters/olg-dream-generator.jpg",
+  "preview": "/media/videos/olg-dream-generator.mp4",
+  "vimeo": "1247757908",
+  "videoAspect": 0.5625,
+  "images": [
+   "/media/images/olg-dream-generator-1.jpg",
+   "/media/images/olg-dream-generator-2.jpg",
+   "/media/images/olg-dream-generator-3.jpg",
+   {
+    "src": "/media/videos/olg-dream-generator-landing.mp4",
+    "poster": "/media/posters/olg-dream-generator-landing.jpg",
+    "label": "The landing screen's attract loop"
+   },
+   {
+    "src": "/media/videos/olg-dream-generator-selection.mp4",
+    "poster": "/media/posters/olg-dream-generator-selection.jpg",
+    "label": "Choosing a dream: the operator's screen (left) and the guest's kiosk (right)"
+   },
+   {
+    "src": "/media/videos/olg-dream-generator-reveal.mp4",
+    "poster": "/media/posters/olg-dream-generator-reveal.jpg",
+    "label": "The reveal: scan the QR code to save it, or print a copy"
+   }
+  ]
+ },
+ {
+  "slug": "ibm-ripple-effect",
+  "client": "IBM",
+  "title": "Ripple Effect",
+  "madeAt": "Spinifex Group",
+  "summary": "An interactive web activation for IBM about people empowered by technology.",
+  "role": "Software Development Lead",
+  "tech": [
+   "Angular",
+   "Kubernetes",
+   "Python (Django)",
+   "WebGL"
+  ],
+  "poster": "/media/posters/ibm-ripple-effect.jpg",
+  "preview": "/media/videos/ibm-ripple-effect.mp4",
+  "vimeo": "511322612",
+  "images": [
+   "/media/images/ibm-ripple-effect-shot-1.jpg",
+   "/media/images/ibm-ripple-effect-shot-2.jpg",
+   "/media/images/ibm-ripple-effect-shot-3.jpg",
+   "/media/images/ibm-ripple-effect-shot-4.jpg",
+   "/media/images/ibm-ripple-effect-shot-5.jpg",
+   "/media/images/ibm-ripple-effect-shot-6.jpg"
+  ]
+ },
+ {
+  "slug": "ibm-sounds-of-security",
+  "client": "IBM Security",
+  "title": "Sounds of Security",
+  "madeAt": "Spinifex Group",
+  "summary": "An interactive audio installation that responded to a sound board, presenting cybersecurity strategy as a composition: expertise, services and technology in harmony.",
+  "role": "Software Development Lead",
+  "tech": [
+   "Angular",
+   "Kubernetes",
+   "Python (Django)",
+   "WebGL"
+  ],
+  "poster": "/media/posters/ibm-sounds-of-security.jpg",
+  "preview": "/media/videos/ibm-sounds-of-security.mp4",
+  "vimeo": "736396394",
+  "images": [
+   "/media/images/ibm-sounds-of-security-shot-1.jpg",
+   "/media/images/ibm-sounds-of-security-shot-2.jpg",
+   "/media/images/ibm-sounds-of-security-shot-3.jpg",
+   "/media/images/ibm-sounds-of-security-shot-4.jpg",
+   "/media/images/ibm-sounds-of-security-shot-5.jpg"
+  ]
+ },
+ {
+  "slug": "ibm-think-city",
+  "client": "IBM",
+  "title": "Think City",
+  "madeAt": "Spinifex Group",
+  "summary": "An explorable 3D city for an IBM event activation, showing technology across smarter living.",
+  "role": "Software Development Lead",
+  "tech": [
+   "Angular",
+   "Kubernetes",
+   "Python (Django)"
+  ],
+  "poster": "/media/posters/ibm-think-city.jpg",
+  "preview": "/media/videos/ibm-think-city.mp4",
+  "vimeo": "511260584",
+  "images": [
+   "/media/images/ibm-think-city-shot-1.jpg",
+   "/media/images/ibm-think-city-shot-2.jpg",
+   "/media/images/ibm-think-city-shot-3.jpg",
+   "/media/images/ibm-think-city-shot-4.jpg",
+   "/media/images/ibm-think-city-shot-5.jpg"
+  ]
+ },
+ {
+  "slug": "ibm-quantum",
+  "client": "IBM",
+  "title": "Quantum",
+  "madeAt": "Spinifex Group",
+  "summary": "An interactive web experience putting IBM's quantum computing story at visitors' fingertips.",
+  "role": "Software Development Lead",
+  "tech": [
+   "Angular",
+   "Kubernetes",
+   "Python (Django)"
+  ],
+  "poster": "/media/posters/ibm-quantum.jpg",
+  "preview": "/media/videos/ibm-quantum.mp4",
+  "vimeo": "511260636",
+  "images": [
+   "/media/images/ibm-quantum-shot-1.jpg",
+   "/media/images/ibm-quantum-shot-2.jpg",
+   "/media/images/ibm-quantum-shot-3.jpg",
+   "/media/images/ibm-quantum-shot-4.jpg",
+   "/media/images/ibm-quantum-shot-5.jpg",
+   "/media/images/ibm-quantum-shot-6.jpg"
+  ]
+ },
+ {
+  "slug": "adobe-platinum-club",
+  "client": "Adobe",
+  "title": "Platinum Club",
+  "madeAt": "Spinifex Group",
+  "summary": "A recognition experience celebrating the winners of Adobe's Platinum Club.",
+  "role": "Software Development Lead",
+  "tech": [
+   "Angular",
+   "Kubernetes",
+   "Python (Django)"
+  ],
+  "poster": "/media/posters/adobe-platinum-club.jpg",
+  "preview": "/media/videos/adobe-platinum-club.mp4",
+  "vimeo": "511425393",
+  "images": [
+   "/media/images/adobe-platinum-club-shot-1.jpg",
+   "/media/images/adobe-platinum-club-shot-2.jpg",
+   "/media/images/adobe-platinum-club-shot-3.jpg",
+   "/media/images/adobe-platinum-club-shot-4.jpg",
+   "/media/images/adobe-platinum-club-shot-5.jpg"
+  ]
+ },
+ {
+  "slug": "nissan-next-lineup",
+  "client": "Nissan",
+  "title": "NEXT Lineup",
+  "madeAt": "Spinifex Group",
+  "summary": "A virtual vehicle showroom for Nissan's NEXT lineup.",
+  "role": "Software Development Lead",
+  "tech": [
+   "Angular",
+   "Kubernetes",
+   "Python (Django)"
+  ],
+  "poster": "/media/posters/nissan-next-lineup.jpg",
+  "preview": "/media/videos/nissan-next-lineup.mp4",
+  "vimeo": "511425580",
+  "images": [
+   "/media/images/nissan-next-lineup-shot-1.jpg",
+   "/media/images/nissan-next-lineup-shot-2.jpg",
+   "/media/images/nissan-next-lineup-shot-3.jpg",
+   "/media/images/nissan-next-lineup-shot-4.jpg",
+   "/media/images/nissan-next-lineup-shot-5.jpg",
+   "/media/images/nissan-next-lineup-shot-6.jpg"
+  ]
+ },
+ {
+  "slug": "gulfstream-g400-g800-launch",
+  "client": "Gulfstream",
+  "title": "G400 and G800 Launch",
+  "madeAt": "Spinifex Group",
+  "summary": "A hybrid launch of Gulfstream's new G400 and G800 at its world headquarters in Savannah, Georgia, produced with George P. Johnson for the audience on site and a global livestream.",
+  "role": "Software Development Lead, on site",
+  "platform": [
+   "Surface tablet"
+  ],
+  "tech": [
+   "Angular",
+   "Electron"
+  ],
+  "challenge": "Gulfstream wanted a bold launch that reached far beyond the guests at its Savannah headquarters, to viewers around the world.",
+  "built": [
+   "A sales demo app for a Surface tablet, built in Angular inside an Electron shell. It controlled the projection mapping and the LED surface, so a salesperson could demo the aircraft's capabilities to prospective customers."
+  ],
+  "howItWorks": [
+   {
+    "part": "The sales demo",
+    "detail": "From the tablet, a salesperson ran both the projection mapping and the LED surface, walking a prospective customer through what the new aircraft can do, like the G400's range and cruise speed in my footage below."
+   },
+   {
+    "part": "Two reveals",
+    "detail": "The G400 arrived through a launch film with Hollywood-level CGI, placing Gulfstream's president in a virtual hangar with an aircraft that didn't exist yet, shot on green screen from the plane's 3D production data. Then a CGI teaser of the G800 handed off to the real jet, towed through the audience to the stage for a nose-to-nose reveal."
+   }
+  ],
+  "results": [
+   "More than 40,000 live viewers, and another 400,000 views afterward across Gulfstream's website and social channels.",
+   "The launch won Platinum at the 2022 MUSE Creative Awards."
+  ],
+  "credit": "Photos: Spinifex Group. Launch video: George P. Johnson. On-site clips: my own footage.",
+  "poster": "/media/posters/gulfstream-g400-g800-launch.jpg",
+  "preview": "/media/videos/gulfstream-g400-g800-launch.mp4",
+  "youtube": "HVmxOcritis",
+  "images": [
+   "/media/images/gulfstream-g400-g800-launch-1.jpg",
+   "/media/images/gulfstream-g400-g800-launch-2.jpg",
+   "/media/images/gulfstream-g400-g800-launch-3.jpg",
+   "/media/images/gulfstream-g400-g800-launch-4.jpg",
+   "/media/images/gulfstream-g400-g800-launch-5.jpg",
+   "/media/images/gulfstream-g400-g800-launch-6.jpg",
+   {
+    "src": "/media/videos/gulfstream-g400-g800-launch-clip-1.mp4",
+    "poster": "/media/posters/gulfstream-g400-g800-launch-clip-1.jpg",
+    "label": "On site, 2021: demo content on the fuselage, run from the sales tablet"
+   },
+   {
+    "src": "/media/videos/gulfstream-g400-g800-launch-clip-2.mp4",
+    "poster": "/media/posters/gulfstream-g400-g800-launch-clip-2.jpg",
+    "label": "On site, 2021: G400 range and cruise speed, run from the sales tablet"
+   },
+   {
+    "src": "/media/videos/gulfstream-g400-g800-launch-clip-3.mp4",
+    "poster": "/media/posters/gulfstream-g400-g800-launch-clip-3.jpg",
+    "label": "On site, 2021: the hangar display"
+   }
+  ]
+ },
+ {
+  "slug": "harman-ces-2020",
+  "client": "Harman",
+  "title": "CES 2020 Experience",
+  "madeAt": "Spinifex Group",
+  "summary": "HARMAN's automotive showcase at CES 2020, built with George P. Johnson: a physical and digital experience for its in-car audio and digital cockpit technology, with a LinkedIn Live broadcast straight from the story space.",
+  "role": "Software Development Lead, on site",
+  "tech": [
+   "Unity",
+   "JavaScript",
+   "MQTT"
+  ],
+  "challenge": "Create a CES experience that grabbed attendees' attention and imagination in person, and use the event space as a studio to test reaching a virtual audience.",
+  "results": [
+   "The LinkedIn Live session from the physical story space reached 14,563 unique viewers."
+  ],
+  "credit": "Photos and video: George P. Johnson",
+  "poster": "/media/posters/harman-ces-2020.jpg",
+  "preview": "/media/videos/harman-ces-2020.mp4",
+  "youtube": "kWbGpD6HgQo",
+  "images": [
+   "/media/images/harman-ces-2020-1.jpg",
+   "/media/images/harman-ces-2020-2.jpg",
+   "/media/images/harman-ces-2020-3.jpg",
+   "/media/images/harman-ces-2020-4.jpg",
+   "/media/images/harman-ces-2020-shot-1.jpg",
+   "/media/images/harman-ces-2020-shot-2.jpg",
+   "/media/images/harman-ces-2020-shot-3.jpg",
+   "/media/images/harman-ces-2020-shot-4.jpg"
+  ]
+ },
+ {
+  "slug": "cummins-engine-interactive",
+  "client": "Cummins",
+  "title": "2.0 Engine Interactive",
+  "madeAt": "Inhance Digital",
+  "summary": "An international interactive marketing campaign for Cummins on-highway engines.",
+  "role": "Lead developer",
+  "platform": [
+   "Touchscreen mural",
+   "Surface Pro"
+  ],
+  "tech": [
+   "JavaScript"
+  ],
+  "poster": "/media/posters/cummins-engine-interactive.jpg",
+  "preview": "/media/videos/cummins-engine-interactive.mp4",
+  "vimeo": "511260679",
+  "images": [
+   "/media/images/2.0.JPG",
+   "/media/images/cummins-engine-interactive-shot-1.jpg",
+   "/media/images/cummins-engine-interactive-shot-2.jpg",
+   "/media/images/cummins-engine-interactive-shot-3.jpg",
+   "/media/images/cummins-engine-interactive-shot-4.jpg",
+   "/media/images/cummins-engine-interactive-shot-5.jpg",
+   "/media/images/cummins-engine-interactive-shot-6.jpg"
+  ]
+ },
+ {
+  "slug": "cummins-conexpo",
+  "client": "Cummins",
+  "title": "ConExpo",
+  "madeAt": "Inhance Digital",
+  "summary": "An interactive experience and product information tool for Cummins off-highway engine components.",
+  "role": "Lead developer",
+  "platform": [
+   "Touchscreen mural",
+   "Surface Pro"
+  ],
+  "tech": [
+   "JavaScript"
+  ],
+  "poster": "/media/posters/cummins-conexpo.jpg",
+  "preview": "/media/videos/cummins-conexpo.mp4",
+  "vimeo": "511260939",
+  "images": [
+   "/media/images/cummins17FEB02.png",
+   "/media/images/cummins-conexpo-shot-1.jpg",
+   "/media/images/cummins-conexpo-shot-2.jpg",
+   "/media/images/cummins-conexpo-shot-3.jpg",
+   "/media/images/cummins-conexpo-shot-4.jpg",
+   "/media/images/cummins-conexpo-shot-5.jpg",
+   "/media/images/cummins-conexpo-shot-6.jpg"
+  ]
+ },
+ {
+  "slug": "cummins-iaa",
+  "client": "Cummins",
+  "title": "IAA",
+  "madeAt": "Inhance Digital",
+  "summary": "An interactive experience and product information tool for Cummins on-highway engine components.",
+  "role": "Lead developer",
+  "platform": [
+   "Touchscreen mural",
+   "Surface Pro"
+  ],
+  "tech": [
+   "JavaScript"
+  ],
+  "poster": "/media/posters/cummins-iaa.jpg",
+  "preview": "/media/videos/cummins-iaa.mp4",
+  "vimeo": "511261003",
+  "images": [
+   "/media/images/iaa.jpg",
+   "/media/images/cummins-iaa-shot-1.jpg",
+   "/media/images/cummins-iaa-shot-2.jpg",
+   "/media/images/cummins-iaa-shot-3.jpg",
+   "/media/images/cummins-iaa-shot-4.jpg",
+   "/media/images/cummins-iaa-shot-5.jpg",
+   "/media/images/cummins-iaa-shot-6.jpg"
+  ]
+ },
+ {
+  "slug": "andersen-vr-showroom",
+  "client": "Andersen Windows",
+  "title": "VR Showroom",
+  "madeAt": "Inhance Digital",
+  "summary": "A virtual reality showroom for Andersen Windows.",
+  "role": "Lead developer",
+  "platform": [
+   "VR"
+  ],
+  "tech": [
+   "JavaScript"
+  ],
+  "poster": "/media/posters/andersen-vr-showroom.jpg",
+  "preview": "/media/videos/andersen-vr-showroom.mp4",
+  "vimeo": "511363802",
+  "images": [
+   "/media/images/andersen-vr-showroom-shot-1.jpg",
+   "/media/images/andersen-vr-showroom-shot-2.jpg",
+   "/media/images/andersen-vr-showroom-shot-3.jpg",
+   "/media/images/andersen-vr-showroom-shot-4.jpg",
+   "/media/images/andersen-vr-showroom-shot-5.jpg",
+   "/media/images/andersen-vr-showroom-shot-6.jpg"
+  ]
+ },
+ {
+  "slug": "baxter-prismaflex",
+  "client": "Baxter",
+  "title": "Prismaflex",
+  "madeAt": "Inhance Digital",
+  "summary": "A medical sales tool for Baxter's Prismaflex system.",
+  "platform": [
+   "iPad"
+  ],
+  "tech": [
+   "JavaScript",
+   "Native iOS"
+  ],
+  "poster": "/media/posters/baxter-prismaflex.jpg",
+  "preview": "/media/videos/baxter-prismaflex.mp4",
+  "vimeo": "511260965",
+  "images": [
+   "/media/images/baxter_prisma.jpg",
+   "/media/images/baxter-prismaflex-shot-1.jpg",
+   "/media/images/baxter-prismaflex-shot-2.jpg",
+   "/media/images/baxter-prismaflex-shot-3.jpg",
+   "/media/images/baxter-prismaflex-shot-4.jpg",
+   "/media/images/baxter-prismaflex-shot-5.jpg",
+   "/media/images/baxter-prismaflex-shot-6.jpg"
+  ]
+ },
+ {
+  "slug": "baxter-patient-journey",
+  "client": "Baxter",
+  "title": "Patient Journey",
+  "madeAt": "Inhance Digital",
+  "summary": "An interactive experience and sales tool following four patient journeys.",
+  "platform": [
+   "iPad",
+   "Touchscreen mural"
+  ],
+  "tech": [
+   "JavaScript",
+   "Native iOS"
+  ],
+  "poster": "/media/posters/baxter-patient-journey.jpg",
+  "preview": "/media/videos/baxter-patient-journey.mp4",
+  "vimeo": "511260901",
+  "videoAspect": 0.75,
+  "images": [
+   "/media/images/baxter_journey.JPG",
+   "/media/images/baxter-patient-journey-shot-1.jpg",
+   "/media/images/baxter-patient-journey-shot-2.jpg",
+   "/media/images/baxter-patient-journey-shot-3.jpg",
+   "/media/images/baxter-patient-journey-shot-4.jpg",
+   "/media/images/baxter-patient-journey-shot-5.jpg",
+   "/media/images/baxter-patient-journey-shot-6.jpg"
+  ]
+ },
+ {
+  "slug": "aviall-interactive-display",
+  "client": "Boeing Aviall",
+  "title": "Interactive Display",
+  "madeAt": "Inhance Digital",
+  "summary": "A services interactive for Aviall, the aircraft parts distributor and Boeing subsidiary.",
+  "platform": [
+   "Touchscreen mural"
+  ],
+  "tech": [
+   "JavaScript"
+  ],
+  "poster": "/media/posters/aviall-interactive-display.jpg",
+  "preview": "/media/videos/aviall-interactive-display.mp4",
+  "vimeo": "511261145",
+  "images": [
+   "/media/images/aviall.jpg",
+   "/media/images/aviall-interactive-display-shot-1.jpg",
+   "/media/images/aviall-interactive-display-shot-2.jpg",
+   "/media/images/aviall-interactive-display-shot-3.jpg",
+   "/media/images/aviall-interactive-display-shot-4.jpg",
+   "/media/images/aviall-interactive-display-shot-5.jpg"
+  ]
+ },
+ {
+  "slug": "illumina-miniseq",
+  "client": "Illumina",
+  "title": "MiniSeq Product Journey",
+  "madeAt": "Inhance Digital",
+  "summary": "An interactive product journey through Illumina's MiniSeq sequencer.",
+  "platform": [
+   "Responsive web"
+  ],
+  "tech": [
+   "JavaScript"
+  ],
+  "poster": "/media/posters/illumina-miniseq.jpg",
+  "preview": "/media/videos/illumina-miniseq.mp4",
+  "vimeo": "511261054",
+  "images": [
+   "/media/images/illumina.jpg",
+   "/media/images/illumina-miniseq-shot-1.jpg",
+   "/media/images/illumina-miniseq-shot-2.jpg",
+   "/media/images/illumina-miniseq-shot-3.jpg",
+   "/media/images/illumina-miniseq-shot-4.jpg",
+   "/media/images/illumina-miniseq-shot-5.jpg",
+   "/media/images/illumina-miniseq-shot-6.jpg"
+  ]
+ },
+ {
+  "slug": "valent-biosciences",
+  "client": "Valent BioSciences",
+  "title": "Mosquito and Zika Awareness",
+  "madeAt": "Inhance Digital",
+  "summary": "An informational sales tool for mosquito control and Zika awareness.",
+  "platform": [
+   "Surface Pro"
+  ],
+  "tech": [
+   "JavaScript"
+  ],
+  "poster": "/media/posters/valent-biosciences.jpg",
+  "preview": "/media/videos/valent-biosciences.mp4",
+  "vimeo": "511261104",
+  "images": [
+   "/media/images/valent.JPG",
+   "/media/images/valent-biosciences-shot-1.jpg",
+   "/media/images/valent-biosciences-shot-2.jpg",
+   "/media/images/valent-biosciences-shot-3.jpg",
+   "/media/images/valent-biosciences-shot-4.jpg",
+   "/media/images/valent-biosciences-shot-5.jpg"
+  ]
+ },
+ {
+  "slug": "fm-global-hacker-resilience",
+  "client": "FM Global",
+  "title": "Hacker Resilience",
+  "madeAt": "Inhance Digital",
+  "summary": "An interactive globe for FM Global's hacker resilience story, visualizing cyber threats and tracking weather, storms and ocean currents with NOAA data.",
+  "tech": [
+   "JavaScript"
+  ],
+  "poster": "/media/posters/fm-global-hacker-resilience.jpg",
+  "preview": "/media/videos/fm-global-hacker-resilience.mp4",
+  "vimeo": "511263904",
+  "images": [
+   "/media/images/fm-global-hacker-resilience-shot-1.jpg",
+   "/media/images/fm-global-hacker-resilience-shot-2.jpg",
+   "/media/images/fm-global-hacker-resilience-shot-3.jpg",
+   "/media/images/fm-global-hacker-resilience-shot-4.jpg",
+   "/media/images/fm-global-hacker-resilience-shot-5.jpg"
+  ]
+ }
+]

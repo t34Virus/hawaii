@@ -1,0 +1,426 @@
+// Builds index.html from the bio text below and data/projects.json (exported from the portfolio's
+// src/content/projects.ts). Run from the site folder:  node tools/build.mjs
+// No em dashes or en dashes anywhere in the copy (Teresa's rule).
+import { readFileSync, writeFileSync, statSync } from "node:fs";
+
+const SITE = "https://hawaii.alohateresa.com";
+const PORTFOLIO = "https://portfolio.alohateresa.com";
+const projects = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8"));
+
+const esc = (s) =>
+  String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const words = (paras) => paras.join(" ").split(/\s+/).filter(Boolean).length;
+const kb = (path) => {
+  const b = statSync(new URL("../" + path, import.meta.url)).size;
+  return b > 1e6 ? (b / 1e6).toFixed(1) + " MB" : Math.round(b / 1e3) + " KB";
+};
+
+// Width and height of a JPEG or PNG, read from its header, so gallery images reserve their space.
+const imageSize = (path) => {
+  const buf = readFileSync(new URL("../" + path.replace(/^\//, ""), import.meta.url));
+  if (buf[0] === 0x89 && buf[1] === 0x50) return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  let i = 2;
+  while (i < buf.length) {
+    if (buf[i] !== 0xff) { i++; continue; }
+    const marker = buf[i + 1];
+    const len = buf.readUInt16BE(i + 2);
+    // SOF0 to SOF15 carry the size, except DHT (C4), JPG (C8) and DAC (CC).
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return { w: buf.readUInt16BE(i + 7), h: buf.readUInt16BE(i + 5) };
+    }
+    i += 2 + len;
+  }
+  throw new Error("No image size found in " + path);
+};
+
+// The bio is third person so it can be pasted straight into a proposal or an introduction.
+const BIO_FULL = [
+  "Teresa grew up as an Army kid in Korea and North Carolina before finishing high school in Hawaiʻi. She graduated from McKinley High School in Honolulu and received a McKinley Scholarship Fund award for her first year at the University of Hawaiʻi at Mānoa, where she completed her core coursework. She then transferred to Hawaiʻi Pacific University to study Computer Science, trained at DevLeague, a Honolulu coding bootcamp, and won her first hackathon at Global Game Jam Honolulu.",
+  "Since 2015, Teresa has been a keynote speaker and mentor with Women in Technology, a program of the Kīhei-based Maui Economic Development Board that encourages women, people of color, and Hawaiʻi's youth toward science and technology. She gave the keynote at the 2016 Hawaii STEM Conference on Maui and spoke to 7th and 8th grade girls at EXCITE Camp on Oʻahu about how she got into tech: tinkering with her father and building her first website at 12.",
+  "That mentoring carries into her engineering work. She has managed a team of 11 engineers, QA testers, 3D artists, and front-end contractors, mentored junior developers, written onboarding training, and trained the presenters and staff who run the interactive installations she builds for clients including Gulfstream, HARMAN, and Cummins.",
+];
+const BIO_SHORT = [
+  "Teresa Nededog graduated from McKinley High School in Honolulu, attended the University of Hawaiʻi at Mānoa as a McKinley Scholarship Fund recipient, and studied Computer Science at Hawaiʻi Pacific University. Since 2015 she has mentored Hawaiʻi's students as a keynote speaker with the Maui Economic Development Board's Women in Technology program, including the keynote at the 2016 Hawaii STEM Conference on Maui.",
+];
+
+const PHOTOS = [
+  {
+    file: "photos/teresa-nededog-headshot.jpg",
+    w: 1600, h: 2400,
+    alt: "Teresa Nededog smiling and playing a ukulele, with a plumeria in her hair",
+    caption: "Teresa Nededog.",
+  },
+  {
+    file: "photos/teresa-nededog-hawaii-stem-conference-2016-keynote.jpg",
+    w: 1280, h: 720,
+    alt: "Teresa's title slide at the 2016 Hawaii STEM Conference, beside a photo of her speaking to a full ballroom",
+    caption:
+      "Teresa's keynote at the 2016 Hawaii STEM Conference on Maui, hosted by the Maui Economic Development Board's Women in Technology and STEMworks programs. Photos: Women in Technology Hawaii.",
+  },
+  {
+    file: "photos/teresa-nededog-excite-camp-oahu-talk.jpg",
+    w: 1056, h: 1920,
+    alt: "Teresa speaking to middle school girls at EXCITE Camp on Oʻahu",
+    caption:
+      "Teresa speaking to 7th and 8th grade girls at EXCITE Camp on Oʻahu, Women in Technology's science and technology day camp. Photo: Women in Technology Hawaii.",
+  },
+  // Teresa, 2026-12-02: three more of her own photos from the 2016 conference. Resized only, no AI.
+  {
+    file: "photos/teresa-nededog-hawaii-stem-conference-2016-maui.jpg",
+    w: 1099, h: 1920,
+    alt: "Teresa smiling at the 2016 Hawaii STEM Conference, with a flower in her hair",
+    caption: "Teresa at the 2016 Hawaii STEM Conference on Maui.",
+  },
+  {
+    file: "photos/teresa-nededog-hawaii-stem-conference-2016-devleague.jpg",
+    w: 1122, h: 1612,
+    alt: "Teresa and two attendees, one in a DevLeague shirt, pointing at the camera at the 2016 Hawaii STEM Conference",
+    caption: "Teresa with DevLeague at the 2016 Hawaii STEM Conference on Maui.",
+  },
+  {
+    file: "photos/teresa-nededog-hawaii-stem-conference-2016-thank-you-gift.jpg",
+    w: 1920, h: 1080,
+    alt: "A gift box addressed to Teresa Nededog with an aloha tag, held up against the ocean on Maui",
+    // The tag carries three logos: the Hawaii STEM Conference, the Maui Economic Development Board and Women in Technology.
+    caption:
+      "Teresa's thank-you gift from the 2016 Hawaii STEM Conference on Maui. The tag, from the Hawaii STEM Conference, the Maui Economic Development Board and Women in Technology, reads: \"Mahalo for inspiring the next generation of STEM leaders in Hawaii.\"",
+  },
+];
+
+// Teresa, 2026-12-02: "we worked with NOAA data on the FM Global project with the globe", used "to track the
+// weather, storms, ocean currents". The details are in its portfolio summary.
+const NOTES = { "fm-global-hacker-resilience": "Built with NOAA data" };
+
+// Teresa, 2026-12-02: "Put the installations on the top. Anything that required on-site installation should be
+// shown first. The Andersen VR, and Zika, mosquito project ... and the FM Global should be next."
+// Installations: Gulfstream's G400 and G800 launch and HARMAN at CES 2020 (she was on site for both), and IBM Security's
+// Sounds of Security (2026-12-02: "I was not on site for Sounds of Security but it was an installation as well that
+// responded to a sound board"). She wants CES in the top 3, and OLG too (2026-12-02: "make sure to include OLG as
+// the top 3"); OLG ran for a live audience in Ontario, but she was not on site for its installation.
+// (The Snapchat AI Photo Booth was here briefly; Teresa removed it from this site, 2026-12-02.)
+const ON_SITE = ["gulfstream-g400-g800-launch", "harman-ces-2020", "olg-dream-generator", "ibm-sounds-of-security"];
+const NEXT = ["andersen-vr-showroom", "valent-biosciences", "fm-global-hacker-resilience"];
+const bySlug = (slug) => {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) throw new Error("No project " + slug);
+  return p;
+};
+const onSite = ON_SITE.map(bySlug);
+const more = [...NEXT.map(bySlug), ...projects.filter((p) => !ON_SITE.includes(p.slug) && !NEXT.includes(p.slug))];
+const ordered = [...onSite, ...more];
+
+const bioCard = (id, title, paras) => `
+        <article class="card bio">
+          <div class="bio-head">
+            <h3>${title}</h3>
+            <span class="count copy-only">${words(paras)} words</span>
+          </div>
+          <div class="bio-text" id="${id}">
+${paras.map((p) => `            <p>${esc(p)}</p>`).join("\n")}
+          </div>
+          <button class="button primary copy-only" type="button" data-copy-text="${id}" data-done="Copied">Copy ${title.toLowerCase()}</button>
+        </article>`;
+
+const photoCard = (p, i) => `
+        <figure class="card photo">
+          <div class="photo-frame">
+            <img src="${p.file}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy">
+          </div>
+          <figcaption>
+            <p id="cap-${i + 1}">${esc(p.caption)}</p>
+            <p class="meta copy-only">${p.w} × ${p.h} px · JPEG · ${kb(p.file)}</p>
+          </figcaption>
+          <div class="actions copy-only">
+            <button class="button primary small" type="button" data-copy-img="${p.file}" data-done="Copied">Copy photo</button>
+            <button class="button small" type="button" data-copy-text="cap-${i + 1}" data-done="Copied">Copy caption</button>
+            <a class="button small" href="${p.file}" download>Download</a>
+          </div>
+        </figure>`;
+
+// The full video: Vimeo when there is one, otherwise YouTube, otherwise no Watch button.
+const watchButton = (p) => {
+  let source;
+  if (p.vimeo) source = 'data-vimeo="' + esc(p.vimeo) + '"';
+  else if (p.youtube) source = 'data-youtube="' + esc(p.youtube) + '"';
+  else return "";
+  const title = esc(p.videoTitle || p.client + " " + p.title);
+  const aspect = p.videoAspect ? ' data-aspect="' + p.videoAspect + '"' : "";
+  return `<button class="button primary small" type="button" ${source} data-title="${title}"${aspect}>Watch video</button>`;
+};
+
+const workCard = (p) => {
+  const credit = p.credit ? `<p class="credit">${esc(p.credit)}</p>` : "";
+  const note = NOTES[p.slug] ? `<p class="note-pill">${esc(NOTES[p.slug])}</p>` : "";
+  const chips = (p.tech || []).map((t) => "<li>" + esc(t) + "</li>").join("");
+  const tech = chips ? `<ul class="chips" aria-label="Tech">${chips}</ul>` : "";
+  const watch = watchButton(p);
+  // The first card's clip plays on its own while on screen, so the first thing seen in Work is moving.
+  const lead = p === ordered[0] ? " data-lead" : "";
+  // A project with no footage gets a title tile, the same as on the portfolio.
+  const media = p.preview
+    ? `<video src="${p.preview}" poster="${p.poster}" muted loop playsinline preload="none" aria-hidden="true"${lead}></video>`
+    : `<div class="type-tile" aria-hidden="true"><span>${esc(p.title)}</span></div>`;
+  return `
+          <article class="card work">
+            <div class="clip">
+              ${media}
+            </div>
+            <div class="work-body">
+              <p class="eyebrow">${esc(p.client)} · ${esc(p.madeAt)}</p>
+              <h4>${esc(p.title)}</h4>
+              <p class="summary">${esc(p.summary)}</p>
+              ${note}
+              ${p.role ? `<p class="role">${esc(p.role)}</p>` : ""}
+              ${tech}
+              ${credit}
+              <div class="actions">
+                ${watch}
+                <button class="button small" type="button" data-case="${p.slug}">Case study</button>
+              </div>
+            </div>
+          </article>`;
+};
+
+// ---------- Case studies: a popup per project, so visitors stay on this site ----------
+
+const videoUrl = (p) => {
+  if (p.vimeo) return "https://vimeo.com/" + p.vimeo;
+  if (p.youtube) return "https://www.youtube.com/watch?v=" + p.youtube;
+  return "";
+};
+
+// The copy-ready summary: one fact per line, so it pastes cleanly into a document.
+const summaryLines = (p) => {
+  // "Client: Title", or "Client · Title" when the title has its own colon (OLG's "Dream Generator: ...").
+  const name = p.title.includes(":") ? p.client + " · " + p.title : p.client + ": " + p.title;
+  const lines = [name, [p.madeAt, p.role].filter(Boolean).join(" · "), p.summary];
+  if (p.results?.length) lines.push("Results: " + p.results.join(" "));
+  if (p.award) lines.push("Award: " + p.award);
+  if (p.platform?.length) lines.push("Platform: " + p.platform.join(", "));
+  if (p.tech?.length) lines.push("Tech: " + p.tech.join(", "));
+  if (videoUrl(p)) lines.push("Video: " + videoUrl(p));
+  if (p.credit) lines.push("Credit: " + p.credit);
+  return lines;
+};
+
+const list = (items) => "<ul>" + items.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ul>";
+
+const caseMedia = (p) => {
+  let source = "";
+  if (p.vimeo) source = ' data-vimeo="' + esc(p.vimeo) + '"';
+  else if (p.youtube) source = ' data-youtube="' + esc(p.youtube) + '"';
+  const aspect = p.videoAspect ? ' data-aspect="' + p.videoAspect + '"' : "";
+  const play = source
+    ? `<button class="button primary case-play" type="button" data-play-inline${source}${aspect} data-title="${esc(p.videoTitle || p.client + " " + p.title)}">Play full video</button>`
+    : "";
+  if (!p.preview) {
+    return `<div class="case-media"><div class="type-tile" aria-hidden="true"><span>${esc(p.title)}</span></div>${play}</div>`;
+  }
+  return `<div class="case-media"><video src="${p.preview}" poster="${p.poster}" muted loop playsinline aria-hidden="true"></video>${play}</div>`;
+};
+
+const shot = (p, item, n) => {
+  if (typeof item !== "string") {
+    // A silent clip from the project (Gulfstream's on-site footage): plays in place, no copy buttons.
+    return `<figure class="shot"><video src="${item.src}" poster="${item.poster}" muted loop playsinline controls preload="none"></video><figcaption>${esc(item.label)}</figcaption></figure>`;
+  }
+  const { w, h } = imageSize(item);
+  const name = item.split("/").pop();
+  return `<figure class="shot">
+            <img src="${item}" alt="${esc(p.client + " " + p.title + ", image " + n)}" width="${w}" height="${h}" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="${item}" data-done="Copied">Copy image</button>
+              <a class="button small" href="${item}" download="${name}">Download</a>
+            </div>
+          </figure>`;
+};
+
+const caseTemplate = (p) => {
+  const facts = [
+    ["Built at", p.madeAt],
+    ["Role", p.role],
+    ["Platform", p.platform?.join(", ")],
+    ["Tech", p.tech?.join(", ")],
+  ].filter(([, v]) => v);
+  const sections = [];
+  if (p.challenge) sections.push(`<section><h3>${esc(p.challengeTitle || "The challenge")}</h3><p>${esc(p.challenge)}</p></section>`);
+  if (p.built?.length) sections.push(`<section><h3>What I built</h3>${list(p.built)}</section>`);
+  if (p.howItWorks?.length) {
+    const parts = p.howItWorks.map((x) => `<dt>${esc(x.part)}</dt><dd>${esc(x.detail)}</dd>`).join("");
+    sections.push(`<section><h3>How it works</h3><dl class="how">${parts}</dl></section>`);
+  }
+  if (p.results?.length) sections.push(`<section><h3>Results</h3>${list(p.results)}</section>`);
+  if (p.award) sections.push(`<section><h3>Award</h3><p>${esc(p.award)}</p></section>`);
+  const shots = (p.images || []).map((item, i) => shot(p, item, i + 1)).join("\n          ");
+  const credit = p.credit ? `<p class="credit">${esc(p.credit)}</p>` : "";
+  return `
+  <template id="case-${p.slug}" data-kicker="${esc(p.client + " · " + p.madeAt)}">
+    ${caseMedia(p)}
+    <div class="case-body">
+      <div class="case-intro">
+        <h2 id="case-title">${esc(p.title)}</h2>
+        <p class="lede">${esc(p.summary)}</p>
+      </div>
+      <section class="copy-box copy-only">
+        <div class="copy-head">
+          <h3>Project summary</h3>
+          <button class="button primary small" type="button" data-copy-text="copy-${p.slug}" data-done="Copied">Copy summary</button>
+        </div>
+        <div class="copy-block" id="copy-${p.slug}" data-join="line">${summaryLines(p).map((l) => "<p>" + esc(l) + "</p>").join("")}</div>
+      </section>
+      <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      ${sections.join("\n      ")}
+      ${shots ? `<section><h3>Images</h3>${credit}<div class="case-gallery">
+          ${shots}
+        </div></section>` : ""}
+      <p class="case-more"><a href="${PORTFOLIO}/work/${p.slug}/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
+    </div>
+  </template>`;
+};
+
+const group = (title, note, items, cls) => `
+        <div class="group ${cls}">
+          <div class="group-head">
+            <h3>${title}</h3>
+            <p class="eyebrow">${note}</p>
+          </div>
+          <div class="work-grid">${items.map((p) => workCard(p)).join("")}
+          </div>
+        </div>`;
+const groupHtml =
+  group("Installations", "Physical installations, with on-site support at the Gulfstream launch and CES", onSite, "group-onsite") +
+  group("More interactive work", "VR, data visualization and interactive experiences", more, "group-more");
+
+const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Teresa Nededog · Hawaiʻi</title>
+  <!-- Shared by link only: kept out of search results. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Teresa Nededog's Hawaiʻi background, mentorship, photos, and interactive installation work.">
+  <meta property="og:title" content="Teresa Nededog">
+  <meta property="og:description" content="Hawaiʻi background, mentorship, photos, and interactive installation work.">
+  <meta property="og:image" content="${SITE}/${PHOTOS[0].file}">
+  <meta property="og:url" content="${SITE}/">
+  <meta name="theme-color" content="#0a0a0d">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-icon.png">
+  <link rel="stylesheet" href="site.css">
+  <!-- Copy buttons start hidden. The switch in the header turns them on; a link ending in ?copy=on opens with
+       them on. The choice is remembered in this browser. Set before the page draws, so nothing flickers. -->
+  <script>
+    (function () {
+      var on = false;
+      try {
+        var q = new URLSearchParams(location.search).get("copy");
+        if (q === "on" || q === "off") localStorage.setItem("copyMode", q);
+        on = (q || localStorage.getItem("copyMode")) === "on";
+      } catch (e) {
+        on = /[?&]copy=on\\b/.test(location.search);
+      }
+      document.documentElement.dataset.copy = on ? "on" : "off";
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="mark" href="#top"><img src="icon.svg" alt="" width="26" height="26"><span>Teresa Nededog</span></a>
+      <div class="top-right">
+        <nav aria-label="Sections"><a href="#bio">Bio</a><a href="#photos">Photos</a><a href="#work">Work</a></nav>
+        <div class="copy-toggle" id="copy-toggle">
+          <button class="switch" id="copy-switch" type="button" role="switch" aria-checked="false" aria-label="Copy buttons" aria-describedby="copy-tip">
+            <span class="switch-knob"></span>
+          </button>
+          <span class="tip" id="copy-tip" role="tooltip">Copy buttons are off. Switch on to copy the bio, photos and project summaries, and to download images.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <p class="eyebrow">Creative technologist · Hawaiʻi roots</p>
+      <h1>Teresa <span class="gradient-text">Nededog</span></h1>
+      <p class="lede">I'm a software engineer and creative technologist with Hawaiʻi roots. Since 2015 I've built interactive installations, VR showrooms and 3D experiences for audiences at CES, product launches and trade shows.</p>
+      <div class="actions">
+        <a class="button primary" href="#work">See the work</a>
+        <a class="button" href="#bio">Read my bio</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="bio" aria-labelledby="bio-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Bio</p>
+          <h2 id="bio-title">Hawaiʻi background and mentorship</h2>
+        </div>
+        <p class="hint copy-only">Written in the third person, ready to paste into a proposal or an introduction.</p>
+      </div>
+      <div class="bios">${bioCard("bio-full", "Full bio", BIO_FULL)}${bioCard("bio-short", "Short bio", BIO_SHORT)}
+      </div>
+    </section>
+
+    <section class="section wrap" id="photos" aria-labelledby="photos-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Photos</p>
+          <h2 id="photos-title">Headshot and Hawaiʻi STEM events</h2>
+        </div>
+        <p class="hint copy-only">Copy a photo straight into a document, or download the file.</p>
+      </div>
+      <div class="photo-grid">${PHOTOS.map((p, i) => photoCard(p, i)).join("")}
+      </div>
+    </section>
+
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Work</p>
+          <h2 id="work-title">Interactive installations and experiences</h2>
+        </div>
+        <div class="head-side">
+          <p class="hint">At Spinifex Group (2019 to 2022), Inhance Digital (2015 to 2019) and on contract for The Famous Group (2026). Clips play as you scroll or hover; open a case study for the full video and images.</p>
+          <button class="button small copy-only" type="button" data-copy-all data-done="Copied all ${projects.length}">Copy all project summaries</button>
+        </div>
+      </div>${groupHtml}
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <img src="icon.svg" alt="" width="22" height="22">
+      <p>More work at <a href="${PORTFOLIO}/">portfolio.alohateresa.com</a></p>
+      <p><a href="mailto:hello@alohateresa.com">hello@alohateresa.com</a></p>
+    </div>
+  </footer>
+
+  <dialog class="case" id="case" aria-labelledby="case-title">
+    <div class="case-bar">
+      <p class="eyebrow" id="case-kicker"></p>
+      <button class="button small" type="button" id="case-close">Close</button>
+    </div>
+    <div id="case-content"></div>
+  </dialog>
+${ordered.map(caseTemplate).join("")}
+
+  <dialog class="player" id="player" aria-label="Project video">
+    <div class="player-bar">
+      <p class="player-title" id="player-title"></p>
+      <button class="button small" type="button" id="player-close">Close</button>
+    </div>
+    <div class="player-frame" id="player-frame"></div>
+  </dialog>
+
+  <p class="sr-only" id="status" aria-live="polite"></p>
+  <script src="site.js"></script>
+</body>
+</html>
+`;
+
+if (/[\u2013\u2014]/.test(html)) throw new Error("An em or en dash slipped into the page copy.");
+writeFileSync(new URL("../index.html", import.meta.url), html);
+console.log(`index.html written: ${projects.length} projects, full bio ${words(BIO_FULL)} words, short bio ${words(BIO_SHORT)} words`);
