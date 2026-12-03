@@ -231,8 +231,8 @@
   "client": "Gulfstream",
   "title": "G400 and G800 Launch",
   "madeAt": "Spinifex Group",
-  "summary": "A hybrid launch of Gulfstream's new G400 and G800 at its world headquarters in Savannah, Georgia, produced with George P. Johnson for the audience on site and a global livestream.",
-  "role": "Software Development Lead, on site",
+  "summary": "A hybrid launch of Gulfstream's new G400 and G800 at its world headquarters in Savannah, Georgia, produced with George P. Johnson for the on-site audience and a global livestream.",
+  "role": "Software Development Lead, on-site",
   "platform": [
    "Surface tablet"
   ],
@@ -273,17 +273,17 @@
    {
     "src": "/media/videos/gulfstream-g400-g800-launch-clip-1.mp4",
     "poster": "/media/posters/gulfstream-g400-g800-launch-clip-1.jpg",
-    "label": "On site, 2021: demo content on the fuselage, run from the sales tablet"
+    "label": "On-site, 2021: demo content on the fuselage, run from the sales tablet"
    },
    {
     "src": "/media/videos/gulfstream-g400-g800-launch-clip-2.mp4",
     "poster": "/media/posters/gulfstream-g400-g800-launch-clip-2.jpg",
-    "label": "On site, 2021: G400 range and cruise speed, run from the sales tablet"
+    "label": "On-site, 2021: G400 range and cruise speed, run from the sales tablet"
    },
    {
     "src": "/media/videos/gulfstream-g400-g800-launch-clip-3.mp4",
     "poster": "/media/posters/gulfstream-g400-g800-launch-clip-3.jpg",
-    "label": "On site, 2021: the hangar display"
+    "label": "On-site, 2021: the hangar display"
    }
   ]
  },
@@ -293,13 +293,16 @@
   "title": "CES 2020 Experience",
   "madeAt": "Spinifex Group",
   "summary": "HARMAN's automotive showcase at CES 2020, built with George P. Johnson: a physical and digital experience for its in-car audio and digital cockpit technology, with a LinkedIn Live broadcast straight from the story space.",
-  "role": "Software Development Lead, on site",
+  "role": "Software Development Lead, on-site",
   "tech": [
    "Unity",
    "JavaScript",
    "MQTT"
   ],
   "challenge": "Create a CES experience that grabbed attendees' attention and imagination in person, and use the event space as a studio to test reaching a virtual audience.",
+  "built": [
+   "Five independent installations, one per vehicle brand, with different, interchangeable content."
+  ],
   "results": [
    "The LinkedIn Live session from the physical story space reached 14,563 unique viewers."
   ],
@@ -350,7 +353,7 @@
   "client": "Cummins",
   "title": "ConExpo",
   "madeAt": "Inhance Digital",
-  "summary": "An interactive experience and product information tool for Cummins off-highway engine components.",
+  "summary": "An interactive experience and product information tool for Cummins off-highway engine components, installed at ConExpo.",
   "role": "Lead developer",
   "platform": [
    "Touchscreen mural",
@@ -377,7 +380,7 @@
   "client": "Cummins",
   "title": "IAA",
   "madeAt": "Inhance Digital",
-  "summary": "An interactive experience and product information tool for Cummins on-highway engine components.",
+  "summary": "An interactive experience and product information tool for Cummins on-highway engine components, installed at the IAA expo.",
   "role": "Lead developer",
   "platform": [
    "Touchscreen mural",
@@ -411,9 +414,6 @@
   ],
   "tech": [
    "JavaScript"
-  ],
-  "results": [
-   "Still in use years after delivery."
   ],
   "poster": "/media/posters/andersen-vr-showroom.jpg",
   "preview": "/media/videos/andersen-vr-showroom.mp4",
@@ -562,6 +562,9 @@
   "summary": "An interactive globe for FM Global's hacker resilience story, visualizing cyber threats and tracking weather, storms and ocean currents with NOAA data.",
   "tech": [
    "JavaScript"
+  ],
+  "results": [
+   "A permanent installation."
   ],
   "poster": "/media/posters/fm-global-hacker-resilience.jpg",
   "preview": "/media/videos/fm-global-hacker-resilience.mp4",

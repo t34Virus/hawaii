@@ -3,7 +3,7 @@
 // No em dashes or en dashes anywhere in the copy (Teresa's rule).
 import { readFileSync, writeFileSync, statSync } from "node:fs";
 
-const SITE = "https://hawaii.alohateresa.com";
+const SITE = "https://maui.alohateresa.com";
 const PORTFOLIO = "https://portfolio.alohateresa.com";
 const projects = JSON.parse(readFileSync(new URL("../data/projects.json", import.meta.url), "utf8"));
 
@@ -96,11 +96,19 @@ const PHOTOS = [
 // Teresa, 2026-12-02: "we worked with NOAA data on the FM Global project with the globe", used "to track the
 // weather, storms, ocean currents". The details are in its portfolio summary.
 // Teresa, 2026-12-02: "Gulfstream is a permanent installation I initiated."
-// Teresa, 2026-12-02: "Andersen VR is still in use as well."
+// Card labels, in Teresa's words (2026-12-02): Gulfstream "is a permanent installation I initiated", "FM Global Hacker
+// Resilliance is also a permanent installation", and the globe used NOAA data. (Andersen's "Still in use" was removed
+// at her request: "Remove still in use for Andersen VR".)
 const NOTES = {
-  "fm-global-hacker-resilience": "Built with NOAA data",
-  "gulfstream-g400-g800-launch": "Permanent installation",
-  "andersen-vr-showroom": "Still in use",
+  "fm-global-hacker-resilience": ["Permanent installation", "Built with NOAA data"],
+  "gulfstream-g400-g800-launch": ["Permanent installation"],
+  // "CES Harman had 5 independent installations per vehicle brand" (Teresa, 2026-12-02).
+  "harman-ces-2020": ["5 installations, one per brand"],
+};
+
+// Extra lines for a project's copied summary.
+const SCOPE = {
+  "harman-ces-2020": "Five independent installations, one per vehicle brand, with different, interchangeable content.",
 };
 
 // Teresa, 2026-12-02: "Put the installations on the top. Anything that required on-site installation should be
@@ -110,8 +118,13 @@ const NOTES = {
 // responded to a sound board"). She wants CES in the top 3, and OLG too (2026-12-02: "make sure to include OLG as
 // the top 3"); OLG ran for a live audience in Ontario, but she was not on site for its installation.
 // (The Snapchat AI Photo Booth was here briefly; Teresa removed it from this site, 2026-12-02.)
-const ON_SITE = ["gulfstream-g400-g800-launch", "harman-ces-2020", "olg-dream-generator", "ibm-sounds-of-security"];
-const NEXT = ["andersen-vr-showroom", "valent-biosciences", "fm-global-hacker-resilience"];
+// Teresa, 2026-12-02: FM Global "is also a permanent installation", and "the Cummins projects were all at expos as well".
+const ON_SITE = [
+  "gulfstream-g400-g800-launch", "harman-ces-2020", "olg-dream-generator",
+  "fm-global-hacker-resilience", "ibm-sounds-of-security",
+  "cummins-engine-interactive", "cummins-conexpo", "cummins-iaa",
+];
+const NEXT = ["andersen-vr-showroom", "valent-biosciences"];
 const bySlug = (slug) => {
   const p = projects.find((x) => x.slug === slug);
   if (!p) throw new Error("No project " + slug);
@@ -162,7 +175,8 @@ const watchButton = (p) => {
 
 const workCard = (p) => {
   const credit = p.credit ? `<p class="credit">${esc(p.credit)}</p>` : "";
-  const note = NOTES[p.slug] ? `<p class="note-pill">${esc(NOTES[p.slug])}</p>` : "";
+  const labels = (NOTES[p.slug] || []).map((n) => `<li class="note-pill">${esc(n)}</li>`).join("");
+  const note = labels ? `<ul class="notes">${labels}</ul>` : "";
   const chips = (p.tech || []).map((t) => "<li>" + esc(t) + "</li>").join("");
   const tech = chips ? `<ul class="chips" aria-label="Tech">${chips}</ul>` : "";
   const watch = watchButton(p);
@@ -206,6 +220,7 @@ const summaryLines = (p) => {
   // "Client: Title", or "Client · Title" when the title has its own colon (OLG's "Dream Generator: ...").
   const name = p.title.includes(":") ? p.client + " · " + p.title : p.client + ": " + p.title;
   const lines = [name, [p.madeAt, p.role].filter(Boolean).join(" · "), p.summary];
+  if (SCOPE[p.slug]) lines.push("Scope: " + SCOPE[p.slug]);
   // Results are first person on the portfolio ("I initiated"); a pasted summary reads in the third person.
   if (p.results?.length) lines.push("Results: " + p.results.join(" ").replaceAll(" I initiated", " initiated by Teresa Nededog"));
   if (p.award) lines.push("Award: " + p.award);
@@ -321,17 +336,16 @@ const html = `<!doctype html>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-icon.png">
   <link rel="stylesheet" href="site.css">
-  <!-- Copy buttons start hidden. The switch in the header turns them on; a link ending in ?copy=on opens with
-       them on. The choice is remembered in this browser. Set before the page draws, so nothing flickers. -->
+  <!-- Copy buttons start hidden. The switch in the header turns them on, and this browser remembers the choice
+       (localStorage), so a refresh keeps it. Set before the page draws, so nothing flickers. (Teresa, 2026-12-02:
+       the setting lives in localStorage only; the address no longer turns it on or off.) -->
   <script>
     (function () {
       var on = false;
       try {
-        var q = new URLSearchParams(location.search).get("copy");
-        if (q === "on" || q === "off") localStorage.setItem("copyMode", q);
-        on = (q || localStorage.getItem("copyMode")) === "on";
+        on = localStorage.getItem("copyMode") === "on";
       } catch (e) {
-        on = /[?&]copy=on\\b/.test(location.search);
+        // Storage blocked (some private windows): copy buttons stay hidden until the switch is used.
       }
       document.documentElement.dataset.copy = on ? "on" : "off";
     })();

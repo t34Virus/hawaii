@@ -179,7 +179,7 @@ html:not([data-copy="on"]) .copy-only { display: none !important; }
 .group + .group { margin-top: clamp(40px, 6vw, 64px); }
 .group-head { display: grid; gap: 4px; }
 .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-/* Installations: the four lead projects two across, larger than the rest, in two even rows. */
+/* Installations: the eight lead projects two across, larger than the rest, in four even rows. */
 .group-onsite .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 640px) { .group-onsite .work-grid { grid-template-columns: minmax(0, 1fr); } }
 /* The other sixteen: four across on a laptop or wider, so the rows come out even. */
@@ -202,6 +202,7 @@ html:not([data-copy="on"]) .copy-only { display: none !important; }
 .summary { color: var(--blush); font-size: 0.95rem; }
 .role { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
 .credit { font-size: 0.8rem; color: var(--muted); }
+.notes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .note-pill {
   justify-self: start; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.04em;
   padding: 4px 10px; border-radius: 999px; background: var(--gradient); color: #121218; font-weight: 600;

@@ -9,23 +9,22 @@
   <meta name="description" content="Teresa Nededog's Hawaiʻi background, mentorship, photos, and interactive installation work.">
   <meta property="og:title" content="Teresa Nededog">
   <meta property="og:description" content="Hawaiʻi background, mentorship, photos, and interactive installation work.">
-  <meta property="og:image" content="https://hawaii.alohateresa.com/photos/teresa-nededog-headshot.jpg">
-  <meta property="og:url" content="https://hawaii.alohateresa.com/">
+  <meta property="og:image" content="https://maui.alohateresa.com/photos/teresa-nededog-headshot.jpg">
+  <meta property="og:url" content="https://maui.alohateresa.com/">
   <meta name="theme-color" content="#0a0a0d">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-icon.png">
   <link rel="stylesheet" href="site.css">
-  <!-- Copy buttons start hidden. The switch in the header turns them on; a link ending in ?copy=on opens with
-       them on. The choice is remembered in this browser. Set before the page draws, so nothing flickers. -->
+  <!-- Copy buttons start hidden. The switch in the header turns them on, and this browser remembers the choice
+       (localStorage), so a refresh keeps it. Set before the page draws, so nothing flickers. (Teresa, 2026-12-02:
+       the setting lives in localStorage only; the address no longer turns it on or off.) -->
   <script>
     (function () {
       var on = false;
       try {
-        var q = new URLSearchParams(location.search).get("copy");
-        if (q === "on" || q === "off") localStorage.setItem("copyMode", q);
-        on = (q || localStorage.getItem("copyMode")) === "on";
+        on = localStorage.getItem("copyMode") === "on";
       } catch (e) {
-        on = /[?&]copy=on\b/.test(location.search);
+        // Storage blocked (some private windows): copy buttons stay hidden until the switch is used.
       }
       document.documentElement.dataset.copy = on ? "on" : "off";
     })();
@@ -213,9 +212,9 @@
             <div class="work-body">
               <p class="eyebrow">Gulfstream · Spinifex Group</p>
               <h4>G400 and G800 Launch</h4>
-              <p class="summary">A hybrid launch of Gulfstream's new G400 and G800 at its world headquarters in Savannah, Georgia, produced with George P. Johnson for the audience on site and a global livestream.</p>
-              <p class="note-pill">Permanent installation</p>
-              <p class="role">Software Development Lead, on site</p>
+              <p class="summary">A hybrid launch of Gulfstream's new G400 and G800 at its world headquarters in Savannah, Georgia, produced with George P. Johnson for the on-site audience and a global livestream.</p>
+              <ul class="notes"><li class="note-pill">Permanent installation</li></ul>
+              <p class="role">Software Development Lead, on-site</p>
               <ul class="chips" aria-label="Tech"><li>Angular</li><li>Electron</li></ul>
               <p class="credit">Photos: Spinifex Group. Launch video: George P. Johnson. On-site clips: my own footage.</p>
               <div class="actions">
@@ -232,8 +231,8 @@
               <p class="eyebrow">Harman · Spinifex Group</p>
               <h4>CES 2020 Experience</h4>
               <p class="summary">HARMAN's automotive showcase at CES 2020, built with George P. Johnson: a physical and digital experience for its in-car audio and digital cockpit technology, with a LinkedIn Live broadcast straight from the story space.</p>
-              
-              <p class="role">Software Development Lead, on site</p>
+              <ul class="notes"><li class="note-pill">5 installations, one per brand</li></ul>
+              <p class="role">Software Development Lead, on-site</p>
               <ul class="chips" aria-label="Tech"><li>Unity</li><li>JavaScript</li><li>MQTT</li></ul>
               <p class="credit">Photos and video: George P. Johnson</p>
               <div class="actions">
@@ -262,6 +261,24 @@
           </article>
           <article class="card work">
             <div class="clip">
+              <video src="/media/videos/fm-global-hacker-resilience.mp4" poster="/media/posters/fm-global-hacker-resilience.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <div class="work-body">
+              <p class="eyebrow">FM Global · Inhance Digital</p>
+              <h4>Hacker Resilience</h4>
+              <p class="summary">An interactive globe for FM Global's hacker resilience story, visualizing cyber threats and tracking weather, storms and ocean currents with NOAA data.</p>
+              <ul class="notes"><li class="note-pill">Permanent installation</li><li class="note-pill">Built with NOAA data</li></ul>
+              
+              <ul class="chips" aria-label="Tech"><li>JavaScript</li></ul>
+              
+              <div class="actions">
+                <button class="button primary small" type="button" data-vimeo="511263904" data-title="FM Global Hacker Resilience">Watch video</button>
+                <button class="button small" type="button" data-case="fm-global-hacker-resilience">Case study</button>
+              </div>
+            </div>
+          </article>
+          <article class="card work">
+            <div class="clip">
               <video src="/media/videos/ibm-sounds-of-security.mp4" poster="/media/posters/ibm-sounds-of-security.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
             </div>
             <div class="work-body">
@@ -275,6 +292,60 @@
               <div class="actions">
                 <button class="button primary small" type="button" data-vimeo="736396394" data-title="IBM Security Sounds of Security">Watch video</button>
                 <button class="button small" type="button" data-case="ibm-sounds-of-security">Case study</button>
+              </div>
+            </div>
+          </article>
+          <article class="card work">
+            <div class="clip">
+              <video src="/media/videos/cummins-engine-interactive.mp4" poster="/media/posters/cummins-engine-interactive.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <div class="work-body">
+              <p class="eyebrow">Cummins · Inhance Digital</p>
+              <h4>2.0 Engine Interactive</h4>
+              <p class="summary">An international interactive marketing campaign for Cummins on-highway engines.</p>
+              
+              <p class="role">Lead developer</p>
+              <ul class="chips" aria-label="Tech"><li>JavaScript</li></ul>
+              
+              <div class="actions">
+                <button class="button primary small" type="button" data-vimeo="511260679" data-title="Cummins 2.0 Engine Interactive">Watch video</button>
+                <button class="button small" type="button" data-case="cummins-engine-interactive">Case study</button>
+              </div>
+            </div>
+          </article>
+          <article class="card work">
+            <div class="clip">
+              <video src="/media/videos/cummins-conexpo.mp4" poster="/media/posters/cummins-conexpo.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <div class="work-body">
+              <p class="eyebrow">Cummins · Inhance Digital</p>
+              <h4>ConExpo</h4>
+              <p class="summary">An interactive experience and product information tool for Cummins off-highway engine components, installed at ConExpo.</p>
+              
+              <p class="role">Lead developer</p>
+              <ul class="chips" aria-label="Tech"><li>JavaScript</li></ul>
+              
+              <div class="actions">
+                <button class="button primary small" type="button" data-vimeo="511260939" data-title="Cummins ConExpo">Watch video</button>
+                <button class="button small" type="button" data-case="cummins-conexpo">Case study</button>
+              </div>
+            </div>
+          </article>
+          <article class="card work">
+            <div class="clip">
+              <video src="/media/videos/cummins-iaa.mp4" poster="/media/posters/cummins-iaa.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </div>
+            <div class="work-body">
+              <p class="eyebrow">Cummins · Inhance Digital</p>
+              <h4>IAA</h4>
+              <p class="summary">An interactive experience and product information tool for Cummins on-highway engine components, installed at the IAA expo.</p>
+              
+              <p class="role">Lead developer</p>
+              <ul class="chips" aria-label="Tech"><li>JavaScript</li></ul>
+              
+              <div class="actions">
+                <button class="button primary small" type="button" data-vimeo="511261003" data-title="Cummins IAA">Watch video</button>
+                <button class="button small" type="button" data-case="cummins-iaa">Case study</button>
               </div>
             </div>
           </article>
@@ -294,7 +365,7 @@
               <p class="eyebrow">Andersen Windows · Inhance Digital</p>
               <h4>VR Showroom</h4>
               <p class="summary">A virtual reality showroom for Andersen Windows.</p>
-              <p class="note-pill">Still in use</p>
+              
               <p class="role">Lead developer</p>
               <ul class="chips" aria-label="Tech"><li>JavaScript</li></ul>
               
@@ -319,24 +390,6 @@
               <div class="actions">
                 <button class="button primary small" type="button" data-vimeo="511261104" data-title="Valent BioSciences Mosquito and Zika Awareness">Watch video</button>
                 <button class="button small" type="button" data-case="valent-biosciences">Case study</button>
-              </div>
-            </div>
-          </article>
-          <article class="card work">
-            <div class="clip">
-              <video src="/media/videos/fm-global-hacker-resilience.mp4" poster="/media/posters/fm-global-hacker-resilience.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-            </div>
-            <div class="work-body">
-              <p class="eyebrow">FM Global · Inhance Digital</p>
-              <h4>Hacker Resilience</h4>
-              <p class="summary">An interactive globe for FM Global's hacker resilience story, visualizing cyber threats and tracking weather, storms and ocean currents with NOAA data.</p>
-              <p class="note-pill">Built with NOAA data</p>
-              
-              <ul class="chips" aria-label="Tech"><li>JavaScript</li></ul>
-              
-              <div class="actions">
-                <button class="button primary small" type="button" data-vimeo="511263904" data-title="FM Global Hacker Resilience">Watch video</button>
-                <button class="button small" type="button" data-case="fm-global-hacker-resilience">Case study</button>
               </div>
             </div>
           </article>
@@ -427,60 +480,6 @@
               <div class="actions">
                 <button class="button primary small" type="button" data-vimeo="511425580" data-title="Nissan NEXT Lineup">Watch video</button>
                 <button class="button small" type="button" data-case="nissan-next-lineup">Case study</button>
-              </div>
-            </div>
-          </article>
-          <article class="card work">
-            <div class="clip">
-              <video src="/media/videos/cummins-engine-interactive.mp4" poster="/media/posters/cummins-engine-interactive.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-            </div>
-            <div class="work-body">
-              <p class="eyebrow">Cummins · Inhance Digital</p>
-              <h4>2.0 Engine Interactive</h4>
-              <p class="summary">An international interactive marketing campaign for Cummins on-highway engines.</p>
-              
-              <p class="role">Lead developer</p>
-              <ul class="chips" aria-label="Tech"><li>JavaScript</li></ul>
-              
-              <div class="actions">
-                <button class="button primary small" type="button" data-vimeo="511260679" data-title="Cummins 2.0 Engine Interactive">Watch video</button>
-                <button class="button small" type="button" data-case="cummins-engine-interactive">Case study</button>
-              </div>
-            </div>
-          </article>
-          <article class="card work">
-            <div class="clip">
-              <video src="/media/videos/cummins-conexpo.mp4" poster="/media/posters/cummins-conexpo.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-            </div>
-            <div class="work-body">
-              <p class="eyebrow">Cummins · Inhance Digital</p>
-              <h4>ConExpo</h4>
-              <p class="summary">An interactive experience and product information tool for Cummins off-highway engine components.</p>
-              
-              <p class="role">Lead developer</p>
-              <ul class="chips" aria-label="Tech"><li>JavaScript</li></ul>
-              
-              <div class="actions">
-                <button class="button primary small" type="button" data-vimeo="511260939" data-title="Cummins ConExpo">Watch video</button>
-                <button class="button small" type="button" data-case="cummins-conexpo">Case study</button>
-              </div>
-            </div>
-          </article>
-          <article class="card work">
-            <div class="clip">
-              <video src="/media/videos/cummins-iaa.mp4" poster="/media/posters/cummins-iaa.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-            </div>
-            <div class="work-body">
-              <p class="eyebrow">Cummins · Inhance Digital</p>
-              <h4>IAA</h4>
-              <p class="summary">An interactive experience and product information tool for Cummins on-highway engine components.</p>
-              
-              <p class="role">Lead developer</p>
-              <ul class="chips" aria-label="Tech"><li>JavaScript</li></ul>
-              
-              <div class="actions">
-                <button class="button primary small" type="button" data-vimeo="511261003" data-title="Cummins IAA">Watch video</button>
-                <button class="button small" type="button" data-case="cummins-iaa">Case study</button>
               </div>
             </div>
           </article>
@@ -582,16 +581,16 @@
     <div class="case-body">
       <div class="case-intro">
         <h2 id="case-title">G400 and G800 Launch</h2>
-        <p class="lede">A hybrid launch of Gulfstream's new G400 and G800 at its world headquarters in Savannah, Georgia, produced with George P. Johnson for the audience on site and a global livestream.</p>
+        <p class="lede">A hybrid launch of Gulfstream's new G400 and G800 at its world headquarters in Savannah, Georgia, produced with George P. Johnson for the on-site audience and a global livestream.</p>
       </div>
       <section class="copy-box copy-only">
         <div class="copy-head">
           <h3>Project summary</h3>
           <button class="button primary small" type="button" data-copy-text="copy-gulfstream-g400-g800-launch" data-done="Copied">Copy summary</button>
         </div>
-        <div class="copy-block" id="copy-gulfstream-g400-g800-launch" data-join="line"><p>Gulfstream: G400 and G800 Launch</p><p>Spinifex Group · Software Development Lead, on site</p><p>A hybrid launch of Gulfstream's new G400 and G800 at its world headquarters in Savannah, Georgia, produced with George P. Johnson for the audience on site and a global livestream.</p><p>Results: A permanent installation initiated by Teresa Nededog: the sales demo is still in use years after the launch. More than 40,000 live viewers, and another 400,000 views afterward across Gulfstream's website and social channels. The launch won Platinum at the 2022 MUSE Creative Awards.</p><p>Platform: Surface tablet</p><p>Tech: Angular, Electron</p><p>Video: https://www.youtube.com/watch?v=HVmxOcritis</p><p>Credit: Photos: Spinifex Group. Launch video: George P. Johnson. On-site clips: my own footage.</p></div>
+        <div class="copy-block" id="copy-gulfstream-g400-g800-launch" data-join="line"><p>Gulfstream: G400 and G800 Launch</p><p>Spinifex Group · Software Development Lead, on-site</p><p>A hybrid launch of Gulfstream's new G400 and G800 at its world headquarters in Savannah, Georgia, produced with George P. Johnson for the on-site audience and a global livestream.</p><p>Results: A permanent installation initiated by Teresa Nededog: the sales demo is still in use years after the launch. More than 40,000 live viewers, and another 400,000 views afterward across Gulfstream's website and social channels. The launch won Platinum at the 2022 MUSE Creative Awards.</p><p>Platform: Surface tablet</p><p>Tech: Angular, Electron</p><p>Video: https://www.youtube.com/watch?v=HVmxOcritis</p><p>Credit: Photos: Spinifex Group. Launch video: George P. Johnson. On-site clips: my own footage.</p></div>
       </section>
-      <dl class="facts"><div><dt>Built at</dt><dd>Spinifex Group</dd></div><div><dt>Role</dt><dd>Software Development Lead, on site</dd></div><div><dt>Platform</dt><dd>Surface tablet</dd></div><div><dt>Tech</dt><dd>Angular, Electron</dd></div></dl>
+      <dl class="facts"><div><dt>Built at</dt><dd>Spinifex Group</dd></div><div><dt>Role</dt><dd>Software Development Lead, on-site</dd></div><div><dt>Platform</dt><dd>Surface tablet</dd></div><div><dt>Tech</dt><dd>Angular, Electron</dd></div></dl>
       <section><h3>The challenge</h3><p>Gulfstream wanted a bold launch that reached far beyond the guests at its Savannah headquarters, to viewers around the world.</p></section>
       <section><h3>What I built</h3><ul><li>A sales demo app for a Surface tablet, built in Angular inside an Electron shell. It controlled the projection mapping and the LED surface, so a salesperson could demo the aircraft's capabilities to prospective customers.</li></ul></section>
       <section><h3>How it works</h3><dl class="how"><dt>The sales demo</dt><dd>From the tablet, a salesperson ran both the projection mapping and the LED surface, walking a prospective customer through what the new aircraft can do, like the G400's range and cruise speed in my footage below.</dd><dt>Two reveals</dt><dd>The G400 arrived through a launch film with Hollywood-level CGI, placing Gulfstream's president in a virtual hangar with an aircraft that didn't exist yet, shot on green screen from the plane's 3D production data. Then a CGI teaser of the G800 handed off to the real jet, towed through the audience to the stage for a nose-to-nose reveal.</dd></dl></section>
@@ -639,9 +638,9 @@
               <a class="button small" href="/media/images/gulfstream-g400-g800-launch-6.jpg" download="gulfstream-g400-g800-launch-6.jpg">Download</a>
             </div>
           </figure>
-          <figure class="shot"><video src="/media/videos/gulfstream-g400-g800-launch-clip-1.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-1.jpg" muted loop playsinline controls preload="none"></video><figcaption>On site, 2021: demo content on the fuselage, run from the sales tablet</figcaption></figure>
-          <figure class="shot"><video src="/media/videos/gulfstream-g400-g800-launch-clip-2.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-2.jpg" muted loop playsinline controls preload="none"></video><figcaption>On site, 2021: G400 range and cruise speed, run from the sales tablet</figcaption></figure>
-          <figure class="shot"><video src="/media/videos/gulfstream-g400-g800-launch-clip-3.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-3.jpg" muted loop playsinline controls preload="none"></video><figcaption>On site, 2021: the hangar display</figcaption></figure>
+          <figure class="shot"><video src="/media/videos/gulfstream-g400-g800-launch-clip-1.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-1.jpg" muted loop playsinline controls preload="none"></video><figcaption>On-site, 2021: demo content on the fuselage, run from the sales tablet</figcaption></figure>
+          <figure class="shot"><video src="/media/videos/gulfstream-g400-g800-launch-clip-2.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-2.jpg" muted loop playsinline controls preload="none"></video><figcaption>On-site, 2021: G400 range and cruise speed, run from the sales tablet</figcaption></figure>
+          <figure class="shot"><video src="/media/videos/gulfstream-g400-g800-launch-clip-3.mp4" poster="/media/posters/gulfstream-g400-g800-launch-clip-3.jpg" muted loop playsinline controls preload="none"></video><figcaption>On-site, 2021: the hangar display</figcaption></figure>
         </div></section>
       <p class="case-more"><a href="https://portfolio.alohateresa.com/work/gulfstream-g400-g800-launch/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
     </div>
@@ -658,10 +657,11 @@
           <h3>Project summary</h3>
           <button class="button primary small" type="button" data-copy-text="copy-harman-ces-2020" data-done="Copied">Copy summary</button>
         </div>
-        <div class="copy-block" id="copy-harman-ces-2020" data-join="line"><p>Harman: CES 2020 Experience</p><p>Spinifex Group · Software Development Lead, on site</p><p>HARMAN's automotive showcase at CES 2020, built with George P. Johnson: a physical and digital experience for its in-car audio and digital cockpit technology, with a LinkedIn Live broadcast straight from the story space.</p><p>Results: The LinkedIn Live session from the physical story space reached 14,563 unique viewers.</p><p>Tech: Unity, JavaScript, MQTT</p><p>Video: https://www.youtube.com/watch?v=kWbGpD6HgQo</p><p>Credit: Photos and video: George P. Johnson</p></div>
+        <div class="copy-block" id="copy-harman-ces-2020" data-join="line"><p>Harman: CES 2020 Experience</p><p>Spinifex Group · Software Development Lead, on-site</p><p>HARMAN's automotive showcase at CES 2020, built with George P. Johnson: a physical and digital experience for its in-car audio and digital cockpit technology, with a LinkedIn Live broadcast straight from the story space.</p><p>Scope: Five independent installations, one per vehicle brand, with different, interchangeable content.</p><p>Results: The LinkedIn Live session from the physical story space reached 14,563 unique viewers.</p><p>Tech: Unity, JavaScript, MQTT</p><p>Video: https://www.youtube.com/watch?v=kWbGpD6HgQo</p><p>Credit: Photos and video: George P. Johnson</p></div>
       </section>
-      <dl class="facts"><div><dt>Built at</dt><dd>Spinifex Group</dd></div><div><dt>Role</dt><dd>Software Development Lead, on site</dd></div><div><dt>Tech</dt><dd>Unity, JavaScript, MQTT</dd></div></dl>
+      <dl class="facts"><div><dt>Built at</dt><dd>Spinifex Group</dd></div><div><dt>Role</dt><dd>Software Development Lead, on-site</dd></div><div><dt>Tech</dt><dd>Unity, JavaScript, MQTT</dd></div></dl>
       <section><h3>The challenge</h3><p>Create a CES experience that grabbed attendees' attention and imagination in person, and use the event space as a studio to test reaching a virtual audience.</p></section>
+      <section><h3>What I built</h3><ul><li>Five independent installations, one per vehicle brand, with different, interchangeable content.</li></ul></section>
       <section><h3>Results</h3><ul><li>The LinkedIn Live session from the physical story space reached 14,563 unique viewers.</li></ul></section>
       <section><h3>Images</h3><p class="credit">Photos and video: George P. Johnson</p><div class="case-gallery">
           <figure class="shot">
@@ -771,6 +771,62 @@
       <p class="case-more"><a href="https://portfolio.alohateresa.com/work/olg-dream-generator/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
     </div>
   </template>
+  <template id="case-fm-global-hacker-resilience" data-kicker="FM Global · Inhance Digital">
+    <div class="case-media"><video src="/media/videos/fm-global-hacker-resilience.mp4" poster="/media/posters/fm-global-hacker-resilience.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="511263904" data-title="FM Global Hacker Resilience">Play full video</button></div>
+    <div class="case-body">
+      <div class="case-intro">
+        <h2 id="case-title">Hacker Resilience</h2>
+        <p class="lede">An interactive globe for FM Global's hacker resilience story, visualizing cyber threats and tracking weather, storms and ocean currents with NOAA data.</p>
+      </div>
+      <section class="copy-box copy-only">
+        <div class="copy-head">
+          <h3>Project summary</h3>
+          <button class="button primary small" type="button" data-copy-text="copy-fm-global-hacker-resilience" data-done="Copied">Copy summary</button>
+        </div>
+        <div class="copy-block" id="copy-fm-global-hacker-resilience" data-join="line"><p>FM Global: Hacker Resilience</p><p>Inhance Digital</p><p>An interactive globe for FM Global's hacker resilience story, visualizing cyber threats and tracking weather, storms and ocean currents with NOAA data.</p><p>Results: A permanent installation.</p><p>Tech: JavaScript</p><p>Video: https://vimeo.com/511263904</p></div>
+      </section>
+      <dl class="facts"><div><dt>Built at</dt><dd>Inhance Digital</dd></div><div><dt>Tech</dt><dd>JavaScript</dd></div></dl>
+      <section><h3>Results</h3><ul><li>A permanent installation.</li></ul></section>
+      <section><h3>Images</h3><div class="case-gallery">
+          <figure class="shot">
+            <img src="/media/images/fm-global-hacker-resilience-shot-1.jpg" alt="FM Global Hacker Resilience, image 1" width="1920" height="1080" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-1.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-1.jpg" download="fm-global-hacker-resilience-shot-1.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/fm-global-hacker-resilience-shot-2.jpg" alt="FM Global Hacker Resilience, image 2" width="1920" height="1080" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-2.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-2.jpg" download="fm-global-hacker-resilience-shot-2.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/fm-global-hacker-resilience-shot-3.jpg" alt="FM Global Hacker Resilience, image 3" width="1920" height="1080" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-3.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-3.jpg" download="fm-global-hacker-resilience-shot-3.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/fm-global-hacker-resilience-shot-4.jpg" alt="FM Global Hacker Resilience, image 4" width="1920" height="1080" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-4.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-4.jpg" download="fm-global-hacker-resilience-shot-4.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/fm-global-hacker-resilience-shot-5.jpg" alt="FM Global Hacker Resilience, image 5" width="1920" height="1080" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-5.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-5.jpg" download="fm-global-hacker-resilience-shot-5.jpg">Download</a>
+            </div>
+          </figure>
+        </div></section>
+      <p class="case-more"><a href="https://portfolio.alohateresa.com/work/fm-global-hacker-resilience/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
+    </div>
+  </template>
   <template id="case-ibm-sounds-of-security" data-kicker="IBM Security · Spinifex Group">
     <div class="case-media"><video src="/media/videos/ibm-sounds-of-security.mp4" poster="/media/posters/ibm-sounds-of-security.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="736396394" data-title="IBM Security Sounds of Security">Play full video</button></div>
     <div class="case-body">
@@ -827,6 +883,216 @@
       <p class="case-more"><a href="https://portfolio.alohateresa.com/work/ibm-sounds-of-security/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
     </div>
   </template>
+  <template id="case-cummins-engine-interactive" data-kicker="Cummins · Inhance Digital">
+    <div class="case-media"><video src="/media/videos/cummins-engine-interactive.mp4" poster="/media/posters/cummins-engine-interactive.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="511260679" data-title="Cummins 2.0 Engine Interactive">Play full video</button></div>
+    <div class="case-body">
+      <div class="case-intro">
+        <h2 id="case-title">2.0 Engine Interactive</h2>
+        <p class="lede">An international interactive marketing campaign for Cummins on-highway engines.</p>
+      </div>
+      <section class="copy-box copy-only">
+        <div class="copy-head">
+          <h3>Project summary</h3>
+          <button class="button primary small" type="button" data-copy-text="copy-cummins-engine-interactive" data-done="Copied">Copy summary</button>
+        </div>
+        <div class="copy-block" id="copy-cummins-engine-interactive" data-join="line"><p>Cummins: 2.0 Engine Interactive</p><p>Inhance Digital · Lead developer</p><p>An international interactive marketing campaign for Cummins on-highway engines.</p><p>Platform: Touchscreen mural, Surface Pro</p><p>Tech: JavaScript</p><p>Video: https://vimeo.com/511260679</p></div>
+      </section>
+      <dl class="facts"><div><dt>Built at</dt><dd>Inhance Digital</dd></div><div><dt>Role</dt><dd>Lead developer</dd></div><div><dt>Platform</dt><dd>Touchscreen mural, Surface Pro</dd></div><div><dt>Tech</dt><dd>JavaScript</dd></div></dl>
+      
+      <section><h3>Images</h3><div class="case-gallery">
+          <figure class="shot">
+            <img src="/media/images/2.0.JPG" alt="Cummins 2.0 Engine Interactive, image 1" width="1408" height="797" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/2.0.JPG" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/2.0.JPG" download="2.0.JPG">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-engine-interactive-shot-1.jpg" alt="Cummins 2.0 Engine Interactive, image 2" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-1.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-engine-interactive-shot-1.jpg" download="cummins-engine-interactive-shot-1.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-engine-interactive-shot-2.jpg" alt="Cummins 2.0 Engine Interactive, image 3" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-2.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-engine-interactive-shot-2.jpg" download="cummins-engine-interactive-shot-2.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-engine-interactive-shot-3.jpg" alt="Cummins 2.0 Engine Interactive, image 4" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-3.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-engine-interactive-shot-3.jpg" download="cummins-engine-interactive-shot-3.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-engine-interactive-shot-4.jpg" alt="Cummins 2.0 Engine Interactive, image 5" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-4.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-engine-interactive-shot-4.jpg" download="cummins-engine-interactive-shot-4.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-engine-interactive-shot-5.jpg" alt="Cummins 2.0 Engine Interactive, image 6" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-5.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-engine-interactive-shot-5.jpg" download="cummins-engine-interactive-shot-5.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-engine-interactive-shot-6.jpg" alt="Cummins 2.0 Engine Interactive, image 7" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-6.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-engine-interactive-shot-6.jpg" download="cummins-engine-interactive-shot-6.jpg">Download</a>
+            </div>
+          </figure>
+        </div></section>
+      <p class="case-more"><a href="https://portfolio.alohateresa.com/work/cummins-engine-interactive/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
+    </div>
+  </template>
+  <template id="case-cummins-conexpo" data-kicker="Cummins · Inhance Digital">
+    <div class="case-media"><video src="/media/videos/cummins-conexpo.mp4" poster="/media/posters/cummins-conexpo.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="511260939" data-title="Cummins ConExpo">Play full video</button></div>
+    <div class="case-body">
+      <div class="case-intro">
+        <h2 id="case-title">ConExpo</h2>
+        <p class="lede">An interactive experience and product information tool for Cummins off-highway engine components, installed at ConExpo.</p>
+      </div>
+      <section class="copy-box copy-only">
+        <div class="copy-head">
+          <h3>Project summary</h3>
+          <button class="button primary small" type="button" data-copy-text="copy-cummins-conexpo" data-done="Copied">Copy summary</button>
+        </div>
+        <div class="copy-block" id="copy-cummins-conexpo" data-join="line"><p>Cummins: ConExpo</p><p>Inhance Digital · Lead developer</p><p>An interactive experience and product information tool for Cummins off-highway engine components, installed at ConExpo.</p><p>Platform: Touchscreen mural, Surface Pro</p><p>Tech: JavaScript</p><p>Video: https://vimeo.com/511260939</p></div>
+      </section>
+      <dl class="facts"><div><dt>Built at</dt><dd>Inhance Digital</dd></div><div><dt>Role</dt><dd>Lead developer</dd></div><div><dt>Platform</dt><dd>Touchscreen mural, Surface Pro</dd></div><div><dt>Tech</dt><dd>JavaScript</dd></div></dl>
+      
+      <section><h3>Images</h3><div class="case-gallery">
+          <figure class="shot">
+            <img src="/media/images/cummins17FEB02.png" alt="Cummins ConExpo, image 1" width="1193" height="703" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins17FEB02.png" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins17FEB02.png" download="cummins17FEB02.png">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-conexpo-shot-1.jpg" alt="Cummins ConExpo, image 2" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-1.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-conexpo-shot-1.jpg" download="cummins-conexpo-shot-1.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-conexpo-shot-2.jpg" alt="Cummins ConExpo, image 3" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-2.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-conexpo-shot-2.jpg" download="cummins-conexpo-shot-2.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-conexpo-shot-3.jpg" alt="Cummins ConExpo, image 4" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-3.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-conexpo-shot-3.jpg" download="cummins-conexpo-shot-3.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-conexpo-shot-4.jpg" alt="Cummins ConExpo, image 5" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-4.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-conexpo-shot-4.jpg" download="cummins-conexpo-shot-4.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-conexpo-shot-5.jpg" alt="Cummins ConExpo, image 6" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-5.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-conexpo-shot-5.jpg" download="cummins-conexpo-shot-5.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-conexpo-shot-6.jpg" alt="Cummins ConExpo, image 7" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-6.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-conexpo-shot-6.jpg" download="cummins-conexpo-shot-6.jpg">Download</a>
+            </div>
+          </figure>
+        </div></section>
+      <p class="case-more"><a href="https://portfolio.alohateresa.com/work/cummins-conexpo/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
+    </div>
+  </template>
+  <template id="case-cummins-iaa" data-kicker="Cummins · Inhance Digital">
+    <div class="case-media"><video src="/media/videos/cummins-iaa.mp4" poster="/media/posters/cummins-iaa.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="511261003" data-title="Cummins IAA">Play full video</button></div>
+    <div class="case-body">
+      <div class="case-intro">
+        <h2 id="case-title">IAA</h2>
+        <p class="lede">An interactive experience and product information tool for Cummins on-highway engine components, installed at the IAA expo.</p>
+      </div>
+      <section class="copy-box copy-only">
+        <div class="copy-head">
+          <h3>Project summary</h3>
+          <button class="button primary small" type="button" data-copy-text="copy-cummins-iaa" data-done="Copied">Copy summary</button>
+        </div>
+        <div class="copy-block" id="copy-cummins-iaa" data-join="line"><p>Cummins: IAA</p><p>Inhance Digital · Lead developer</p><p>An interactive experience and product information tool for Cummins on-highway engine components, installed at the IAA expo.</p><p>Platform: Touchscreen mural, Surface Pro</p><p>Tech: JavaScript</p><p>Video: https://vimeo.com/511261003</p></div>
+      </section>
+      <dl class="facts"><div><dt>Built at</dt><dd>Inhance Digital</dd></div><div><dt>Role</dt><dd>Lead developer</dd></div><div><dt>Platform</dt><dd>Touchscreen mural, Surface Pro</dd></div><div><dt>Tech</dt><dd>JavaScript</dd></div></dl>
+      
+      <section><h3>Images</h3><div class="case-gallery">
+          <figure class="shot">
+            <img src="/media/images/iaa.jpg" alt="Cummins IAA, image 1" width="1411" height="794" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/iaa.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/iaa.jpg" download="iaa.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-iaa-shot-1.jpg" alt="Cummins IAA, image 2" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-1.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-iaa-shot-1.jpg" download="cummins-iaa-shot-1.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-iaa-shot-2.jpg" alt="Cummins IAA, image 3" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-2.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-iaa-shot-2.jpg" download="cummins-iaa-shot-2.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-iaa-shot-3.jpg" alt="Cummins IAA, image 4" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-3.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-iaa-shot-3.jpg" download="cummins-iaa-shot-3.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-iaa-shot-4.jpg" alt="Cummins IAA, image 5" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-4.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-iaa-shot-4.jpg" download="cummins-iaa-shot-4.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-iaa-shot-5.jpg" alt="Cummins IAA, image 6" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-5.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-iaa-shot-5.jpg" download="cummins-iaa-shot-5.jpg">Download</a>
+            </div>
+          </figure>
+          <figure class="shot">
+            <img src="/media/images/cummins-iaa-shot-6.jpg" alt="Cummins IAA, image 7" width="640" height="360" loading="lazy">
+            <div class="actions copy-only">
+              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-6.jpg" data-done="Copied">Copy image</button>
+              <a class="button small" href="/media/images/cummins-iaa-shot-6.jpg" download="cummins-iaa-shot-6.jpg">Download</a>
+            </div>
+          </figure>
+        </div></section>
+      <p class="case-more"><a href="https://portfolio.alohateresa.com/work/cummins-iaa/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
+    </div>
+  </template>
   <template id="case-andersen-vr-showroom" data-kicker="Andersen Windows · Inhance Digital">
     <div class="case-media"><video src="/media/videos/andersen-vr-showroom.mp4" poster="/media/posters/andersen-vr-showroom.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="511363802" data-title="Andersen Windows VR Showroom">Play full video</button></div>
     <div class="case-body">
@@ -839,10 +1105,10 @@
           <h3>Project summary</h3>
           <button class="button primary small" type="button" data-copy-text="copy-andersen-vr-showroom" data-done="Copied">Copy summary</button>
         </div>
-        <div class="copy-block" id="copy-andersen-vr-showroom" data-join="line"><p>Andersen Windows: VR Showroom</p><p>Inhance Digital · Lead developer</p><p>A virtual reality showroom for Andersen Windows.</p><p>Results: Still in use years after delivery.</p><p>Platform: VR</p><p>Tech: JavaScript</p><p>Video: https://vimeo.com/511363802</p></div>
+        <div class="copy-block" id="copy-andersen-vr-showroom" data-join="line"><p>Andersen Windows: VR Showroom</p><p>Inhance Digital · Lead developer</p><p>A virtual reality showroom for Andersen Windows.</p><p>Platform: VR</p><p>Tech: JavaScript</p><p>Video: https://vimeo.com/511363802</p></div>
       </section>
       <dl class="facts"><div><dt>Built at</dt><dd>Inhance Digital</dd></div><div><dt>Role</dt><dd>Lead developer</dd></div><div><dt>Platform</dt><dd>VR</dd></div><div><dt>Tech</dt><dd>JavaScript</dd></div></dl>
-      <section><h3>Results</h3><ul><li>Still in use years after delivery.</li></ul></section>
+      
       <section><h3>Images</h3><div class="case-gallery">
           <figure class="shot">
             <img src="/media/images/andersen-vr-showroom-shot-1.jpg" alt="Andersen Windows VR Showroom, image 1" width="1728" height="1080" loading="lazy">
@@ -951,62 +1217,6 @@
           </figure>
         </div></section>
       <p class="case-more"><a href="https://portfolio.alohateresa.com/work/valent-biosciences/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
-    </div>
-  </template>
-  <template id="case-fm-global-hacker-resilience" data-kicker="FM Global · Inhance Digital">
-    <div class="case-media"><video src="/media/videos/fm-global-hacker-resilience.mp4" poster="/media/posters/fm-global-hacker-resilience.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="511263904" data-title="FM Global Hacker Resilience">Play full video</button></div>
-    <div class="case-body">
-      <div class="case-intro">
-        <h2 id="case-title">Hacker Resilience</h2>
-        <p class="lede">An interactive globe for FM Global's hacker resilience story, visualizing cyber threats and tracking weather, storms and ocean currents with NOAA data.</p>
-      </div>
-      <section class="copy-box copy-only">
-        <div class="copy-head">
-          <h3>Project summary</h3>
-          <button class="button primary small" type="button" data-copy-text="copy-fm-global-hacker-resilience" data-done="Copied">Copy summary</button>
-        </div>
-        <div class="copy-block" id="copy-fm-global-hacker-resilience" data-join="line"><p>FM Global: Hacker Resilience</p><p>Inhance Digital</p><p>An interactive globe for FM Global's hacker resilience story, visualizing cyber threats and tracking weather, storms and ocean currents with NOAA data.</p><p>Tech: JavaScript</p><p>Video: https://vimeo.com/511263904</p></div>
-      </section>
-      <dl class="facts"><div><dt>Built at</dt><dd>Inhance Digital</dd></div><div><dt>Tech</dt><dd>JavaScript</dd></div></dl>
-      
-      <section><h3>Images</h3><div class="case-gallery">
-          <figure class="shot">
-            <img src="/media/images/fm-global-hacker-resilience-shot-1.jpg" alt="FM Global Hacker Resilience, image 1" width="1920" height="1080" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-1.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-1.jpg" download="fm-global-hacker-resilience-shot-1.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/fm-global-hacker-resilience-shot-2.jpg" alt="FM Global Hacker Resilience, image 2" width="1920" height="1080" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-2.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-2.jpg" download="fm-global-hacker-resilience-shot-2.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/fm-global-hacker-resilience-shot-3.jpg" alt="FM Global Hacker Resilience, image 3" width="1920" height="1080" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-3.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-3.jpg" download="fm-global-hacker-resilience-shot-3.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/fm-global-hacker-resilience-shot-4.jpg" alt="FM Global Hacker Resilience, image 4" width="1920" height="1080" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-4.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-4.jpg" download="fm-global-hacker-resilience-shot-4.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/fm-global-hacker-resilience-shot-5.jpg" alt="FM Global Hacker Resilience, image 5" width="1920" height="1080" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/fm-global-hacker-resilience-shot-5.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/fm-global-hacker-resilience-shot-5.jpg" download="fm-global-hacker-resilience-shot-5.jpg">Download</a>
-            </div>
-          </figure>
-        </div></section>
-      <p class="case-more"><a href="https://portfolio.alohateresa.com/work/fm-global-hacker-resilience/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
     </div>
   </template>
   <template id="case-ibm-ripple-effect" data-kicker="IBM · Spinifex Group">
@@ -1308,216 +1518,6 @@
           </figure>
         </div></section>
       <p class="case-more"><a href="https://portfolio.alohateresa.com/work/nissan-next-lineup/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
-    </div>
-  </template>
-  <template id="case-cummins-engine-interactive" data-kicker="Cummins · Inhance Digital">
-    <div class="case-media"><video src="/media/videos/cummins-engine-interactive.mp4" poster="/media/posters/cummins-engine-interactive.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="511260679" data-title="Cummins 2.0 Engine Interactive">Play full video</button></div>
-    <div class="case-body">
-      <div class="case-intro">
-        <h2 id="case-title">2.0 Engine Interactive</h2>
-        <p class="lede">An international interactive marketing campaign for Cummins on-highway engines.</p>
-      </div>
-      <section class="copy-box copy-only">
-        <div class="copy-head">
-          <h3>Project summary</h3>
-          <button class="button primary small" type="button" data-copy-text="copy-cummins-engine-interactive" data-done="Copied">Copy summary</button>
-        </div>
-        <div class="copy-block" id="copy-cummins-engine-interactive" data-join="line"><p>Cummins: 2.0 Engine Interactive</p><p>Inhance Digital · Lead developer</p><p>An international interactive marketing campaign for Cummins on-highway engines.</p><p>Platform: Touchscreen mural, Surface Pro</p><p>Tech: JavaScript</p><p>Video: https://vimeo.com/511260679</p></div>
-      </section>
-      <dl class="facts"><div><dt>Built at</dt><dd>Inhance Digital</dd></div><div><dt>Role</dt><dd>Lead developer</dd></div><div><dt>Platform</dt><dd>Touchscreen mural, Surface Pro</dd></div><div><dt>Tech</dt><dd>JavaScript</dd></div></dl>
-      
-      <section><h3>Images</h3><div class="case-gallery">
-          <figure class="shot">
-            <img src="/media/images/2.0.JPG" alt="Cummins 2.0 Engine Interactive, image 1" width="1408" height="797" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/2.0.JPG" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/2.0.JPG" download="2.0.JPG">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-1.jpg" alt="Cummins 2.0 Engine Interactive, image 2" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-1.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-engine-interactive-shot-1.jpg" download="cummins-engine-interactive-shot-1.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-2.jpg" alt="Cummins 2.0 Engine Interactive, image 3" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-2.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-engine-interactive-shot-2.jpg" download="cummins-engine-interactive-shot-2.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-3.jpg" alt="Cummins 2.0 Engine Interactive, image 4" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-3.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-engine-interactive-shot-3.jpg" download="cummins-engine-interactive-shot-3.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-4.jpg" alt="Cummins 2.0 Engine Interactive, image 5" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-4.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-engine-interactive-shot-4.jpg" download="cummins-engine-interactive-shot-4.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-5.jpg" alt="Cummins 2.0 Engine Interactive, image 6" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-5.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-engine-interactive-shot-5.jpg" download="cummins-engine-interactive-shot-5.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-engine-interactive-shot-6.jpg" alt="Cummins 2.0 Engine Interactive, image 7" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-engine-interactive-shot-6.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-engine-interactive-shot-6.jpg" download="cummins-engine-interactive-shot-6.jpg">Download</a>
-            </div>
-          </figure>
-        </div></section>
-      <p class="case-more"><a href="https://portfolio.alohateresa.com/work/cummins-engine-interactive/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
-    </div>
-  </template>
-  <template id="case-cummins-conexpo" data-kicker="Cummins · Inhance Digital">
-    <div class="case-media"><video src="/media/videos/cummins-conexpo.mp4" poster="/media/posters/cummins-conexpo.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="511260939" data-title="Cummins ConExpo">Play full video</button></div>
-    <div class="case-body">
-      <div class="case-intro">
-        <h2 id="case-title">ConExpo</h2>
-        <p class="lede">An interactive experience and product information tool for Cummins off-highway engine components.</p>
-      </div>
-      <section class="copy-box copy-only">
-        <div class="copy-head">
-          <h3>Project summary</h3>
-          <button class="button primary small" type="button" data-copy-text="copy-cummins-conexpo" data-done="Copied">Copy summary</button>
-        </div>
-        <div class="copy-block" id="copy-cummins-conexpo" data-join="line"><p>Cummins: ConExpo</p><p>Inhance Digital · Lead developer</p><p>An interactive experience and product information tool for Cummins off-highway engine components.</p><p>Platform: Touchscreen mural, Surface Pro</p><p>Tech: JavaScript</p><p>Video: https://vimeo.com/511260939</p></div>
-      </section>
-      <dl class="facts"><div><dt>Built at</dt><dd>Inhance Digital</dd></div><div><dt>Role</dt><dd>Lead developer</dd></div><div><dt>Platform</dt><dd>Touchscreen mural, Surface Pro</dd></div><div><dt>Tech</dt><dd>JavaScript</dd></div></dl>
-      
-      <section><h3>Images</h3><div class="case-gallery">
-          <figure class="shot">
-            <img src="/media/images/cummins17FEB02.png" alt="Cummins ConExpo, image 1" width="1193" height="703" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins17FEB02.png" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins17FEB02.png" download="cummins17FEB02.png">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-1.jpg" alt="Cummins ConExpo, image 2" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-1.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-conexpo-shot-1.jpg" download="cummins-conexpo-shot-1.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-2.jpg" alt="Cummins ConExpo, image 3" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-2.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-conexpo-shot-2.jpg" download="cummins-conexpo-shot-2.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-3.jpg" alt="Cummins ConExpo, image 4" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-3.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-conexpo-shot-3.jpg" download="cummins-conexpo-shot-3.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-4.jpg" alt="Cummins ConExpo, image 5" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-4.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-conexpo-shot-4.jpg" download="cummins-conexpo-shot-4.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-5.jpg" alt="Cummins ConExpo, image 6" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-5.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-conexpo-shot-5.jpg" download="cummins-conexpo-shot-5.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-conexpo-shot-6.jpg" alt="Cummins ConExpo, image 7" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-conexpo-shot-6.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-conexpo-shot-6.jpg" download="cummins-conexpo-shot-6.jpg">Download</a>
-            </div>
-          </figure>
-        </div></section>
-      <p class="case-more"><a href="https://portfolio.alohateresa.com/work/cummins-conexpo/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
-    </div>
-  </template>
-  <template id="case-cummins-iaa" data-kicker="Cummins · Inhance Digital">
-    <div class="case-media"><video src="/media/videos/cummins-iaa.mp4" poster="/media/posters/cummins-iaa.jpg" muted loop playsinline aria-hidden="true"></video><button class="button primary case-play" type="button" data-play-inline data-vimeo="511261003" data-title="Cummins IAA">Play full video</button></div>
-    <div class="case-body">
-      <div class="case-intro">
-        <h2 id="case-title">IAA</h2>
-        <p class="lede">An interactive experience and product information tool for Cummins on-highway engine components.</p>
-      </div>
-      <section class="copy-box copy-only">
-        <div class="copy-head">
-          <h3>Project summary</h3>
-          <button class="button primary small" type="button" data-copy-text="copy-cummins-iaa" data-done="Copied">Copy summary</button>
-        </div>
-        <div class="copy-block" id="copy-cummins-iaa" data-join="line"><p>Cummins: IAA</p><p>Inhance Digital · Lead developer</p><p>An interactive experience and product information tool for Cummins on-highway engine components.</p><p>Platform: Touchscreen mural, Surface Pro</p><p>Tech: JavaScript</p><p>Video: https://vimeo.com/511261003</p></div>
-      </section>
-      <dl class="facts"><div><dt>Built at</dt><dd>Inhance Digital</dd></div><div><dt>Role</dt><dd>Lead developer</dd></div><div><dt>Platform</dt><dd>Touchscreen mural, Surface Pro</dd></div><div><dt>Tech</dt><dd>JavaScript</dd></div></dl>
-      
-      <section><h3>Images</h3><div class="case-gallery">
-          <figure class="shot">
-            <img src="/media/images/iaa.jpg" alt="Cummins IAA, image 1" width="1411" height="794" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/iaa.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/iaa.jpg" download="iaa.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-1.jpg" alt="Cummins IAA, image 2" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-1.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-iaa-shot-1.jpg" download="cummins-iaa-shot-1.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-2.jpg" alt="Cummins IAA, image 3" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-2.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-iaa-shot-2.jpg" download="cummins-iaa-shot-2.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-3.jpg" alt="Cummins IAA, image 4" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-3.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-iaa-shot-3.jpg" download="cummins-iaa-shot-3.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-4.jpg" alt="Cummins IAA, image 5" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-4.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-iaa-shot-4.jpg" download="cummins-iaa-shot-4.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-5.jpg" alt="Cummins IAA, image 6" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-5.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-iaa-shot-5.jpg" download="cummins-iaa-shot-5.jpg">Download</a>
-            </div>
-          </figure>
-          <figure class="shot">
-            <img src="/media/images/cummins-iaa-shot-6.jpg" alt="Cummins IAA, image 7" width="640" height="360" loading="lazy">
-            <div class="actions copy-only">
-              <button class="button small" type="button" data-copy-img="/media/images/cummins-iaa-shot-6.jpg" data-done="Copied">Copy image</button>
-              <a class="button small" href="/media/images/cummins-iaa-shot-6.jpg" download="cummins-iaa-shot-6.jpg">Download</a>
-            </div>
-          </figure>
-        </div></section>
-      <p class="case-more"><a href="https://portfolio.alohateresa.com/work/cummins-iaa/" target="_blank" rel="noopener">This project on portfolio.alohateresa.com</a></p>
     </div>
   </template>
   <template id="case-baxter-prismaflex" data-kicker="Baxter · Inhance Digital">

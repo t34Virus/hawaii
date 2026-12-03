@@ -1,4 +1,6 @@
-# hawaii.alohateresa.com
+# maui.alohateresa.com
+
+(Moved from hawaii.alohateresa.com on 2026-12-02 at Teresa's request.)
 
 Teresa Nededog's Hawaiʻi bio, photos and interactive installation work, shared by link only
 (the page tells search engines not to index it). Plain static files: no framework, no build server.
@@ -17,14 +19,15 @@ Teresa Nededog's Hawaiʻi bio, photos and interactive installation work, shared 
 ## Copy mode
 
 All copy and download controls are hidden until the red/green switch at the top right is turned on (green).
-Hovering it, or tapping it on a phone, explains what it does. The choice is remembered in that browser.
-A link ending in `?copy=on` opens the site with copy mode on (handy to send to whoever is assembling a
-proposal), and `?copy=off` turns it back off. Anything marked with the `copy-only` class follows the switch.
+Hovering it, or tapping it on a phone, explains what it does. The choice is saved in that browser's
+localStorage (`copyMode`), so refreshing or coming back keeps it; the address doesn't change it.
+Anything marked with the `copy-only` class follows the switch.
 
 ## Project order
 
-On-site installations come first, then Andersen VR, the Zika and mosquito project and FM Global, then the rest
-(Teresa, 2026-12-02). The lists are `ON_SITE` and `NEXT` in `tools/build.mjs`.
+Installations come first: Gulfstream, HARMAN CES and OLG (her top three), then FM Global, Sounds of Security and
+the Cummins work. Then Andersen VR and the Zika and mosquito project, then the rest (Teresa, 2026-12-02). The lists
+are `ON_SITE` and `NEXT` in `tools/build.mjs`.
 
 ## Case studies
 
@@ -54,7 +57,7 @@ site they copy normally.
 
 1. A public GitHub repo for this folder (GitHub Pages on a free plan needs a public repo), deployed
    from the `main` branch root.
-2. In the repo's Pages settings: custom domain `hawaii.alohateresa.com`, then Enforce HTTPS once the
+2. In the repo's Pages settings: custom domain `maui.alohateresa.com`, then Enforce HTTPS once the
    certificate is ready.
-3. At Porkbun, a DNS record for alohateresa.com: type CNAME, host `hawaii`, answer `t34virus.github.io`.
+3. At Porkbun, a DNS record for alohateresa.com: type CNAME, host `maui`, answer `t34virus.github.io`.
    It takes priority over the existing `*` wildcard record.
